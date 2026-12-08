@@ -1,0 +1,18 @@
+{
+  "name": "todo",
+  "private": true,
+  "type": "module",
+  "description": "Brazilian-market browser-local tools site (Cloudflare Pages, Astro, shadcn/ui)",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
