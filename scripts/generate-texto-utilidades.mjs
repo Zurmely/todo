@@ -3,9 +3,26 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const catalog = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, "texto-utilidades-catalog.json"), "utf8"),
-);
+
+function loadMergedCatalog() {
+  const files = ["texto-utilidades-catalog.json", "texto-utilidades-catalog-batch2.json"];
+  const catalog = [];
+  const seen = new Set();
+  for (const file of files) {
+    const full = path.join(import.meta.dirname, file);
+    if (!fs.existsSync(full)) continue;
+    const rows = JSON.parse(fs.readFileSync(full, "utf8"));
+    for (const tool of rows) {
+      const key = `${tool.category}/${tool.slug}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      catalog.push(tool);
+    }
+  }
+  return catalog;
+}
+
+const catalog = loadMergedCatalog();
 
 function pascal(slug) {
   return slug

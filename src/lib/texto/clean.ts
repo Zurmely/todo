@@ -35,6 +35,28 @@ export function sortLines(text: string, direction: "asc" | "desc"): string {
   return lines.join("\n");
 }
 
+export function reverseLines(text: string): string {
+  return text.split("\n").reverse().join("\n");
+}
+
+export function countWordOccurrences(text: string, word: string): number {
+  if (!word.trim()) return 0;
+  const re = new RegExp(`\\b${escapeRegExp(word.trim())}\\b`, "gi");
+  return (text.match(re) ?? []).length;
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function findDuplicateWords(text: string): string[] {
+  const counts = new Map<string, number>();
+  for (const w of text.toLowerCase().match(/\b[\p{L}\p{N}']+\b/gu) ?? []) {
+    counts.set(w, (counts.get(w) ?? 0) + 1);
+  }
+  return [...counts.entries()].filter(([, n]) => n > 1).map(([w, n]) => `${w} (${n}×)`);
+}
+
 export function uniqueLines(text: string): string {
   const seen = new Set<string>();
   return text

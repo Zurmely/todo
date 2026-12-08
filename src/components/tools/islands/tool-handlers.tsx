@@ -1,4 +1,4 @@
-import { useMemo, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useState, type ComponentType } from "react";
 
 import { CopyButton } from "@/components/tools/CopyButton";
 import { ResultPanel } from "@/components/tools/ResultPanel";
@@ -34,13 +34,51 @@ import { loremIpsum } from "@/lib/texto/lorem";
 import { markdownToHtml, sanitizeToolHtml } from "@/lib/texto/markdown";
 import {
   addDays,
+  addFractions,
+  ageYears,
+  annualToHourly,
+  average,
+  bmi,
+  bytesConvert,
+  cagr,
+  compoundInterest,
   daysBetween,
   discountPrice,
+  electricityCostKwh,
+  emiMonthly,
+  factorial,
+  formatEan13Payload,
+  freelanceHourly,
   fromMeters,
+  fuelCostBrl,
+  gcd,
+  hourlyToAnnual,
+  inflationAdjusted,
+  lcm,
+  minutesBetweenTimes,
+  safeEvalExpression,
   simpleInterest,
   tipTotal,
+  tdeeMifflin,
   convertMeters,
 } from "@/lib/utilidades/calc";
+import { formatMarkdown, htmlToPlainMarkdown } from "@/lib/texto/html";
+import {
+  boldUnicode,
+  bubbleText,
+  fancyToPlain,
+  italicUnicode,
+  rot13,
+  strikethroughText,
+} from "@/lib/texto/fancy";
+import { randomBrazilianNames } from "@/lib/texto/names";
+import { numberToWordsPt } from "@/lib/texto/number-words";
+import {
+  countWordOccurrences,
+  findDuplicateWords,
+  reverseLines,
+  uniqueLines,
+} from "@/lib/texto/clean";
 
 export type ToolHandlerId = string;
 
@@ -411,10 +449,89 @@ export const TOOL_HANDLERS: Record<string, HandlerSpec> = {
   "random-numbers": { component: RandomNumbersTool },
   "date-diff": { component: DateDiffTool },
   "add-days": { component: AddDaysTool },
+  "subtract-days": { component: SubtractDaysTool },
   "simple-interest": { component: SimpleInterestTool },
+  "compound-interest": { component: CompoundInterestTool },
   "discount": { component: DiscountTool },
   "tip": { component: TipTool },
   "unit-length": { component: UnitLengthTool },
+  "area-converter": { component: AreaConverterTool },
+  "fancy-bold": {
+    component: () => (
+      <TextAreaTool inputLabel="Texto" outputLabel="Negrito Unicode" transform={boldUnicode} />
+    ),
+  },
+  "fancy-italic": {
+    component: () => (
+      <TextAreaTool inputLabel="Texto" outputLabel="Itálico Unicode" transform={italicUnicode} />
+    ),
+  },
+  "fancy-bubble": {
+    component: () => (
+      <TextAreaTool inputLabel="Texto" outputLabel="Bolha" transform={bubbleText} />
+    ),
+  },
+  "fancy-strike": {
+    component: () => (
+      <TextAreaTool inputLabel="Texto" outputLabel="Tachado" transform={strikethroughText} />
+    ),
+  },
+  "fancy-plain": {
+    component: () => (
+      <TextAreaTool inputLabel="Texto estilizado" outputLabel="Texto simples" transform={fancyToPlain} />
+    ),
+  },
+  rot13: {
+    component: () => <TextAreaTool inputLabel="Texto" outputLabel="ROT13" transform={rot13} />,
+  },
+  "gerador-nomes": { component: NamesGeneratorTool },
+  "numero-extenso": { component: NumberWordsTool },
+  "html-to-markdown": {
+    component: () => (
+      <TextAreaTool inputLabel="HTML" outputLabel="Markdown" transform={htmlToPlainMarkdown} />
+    ),
+  },
+  "markdown-formatter": {
+    component: () => (
+      <TextAreaTool inputLabel="Markdown" outputLabel="Formatado" transform={formatMarkdown} />
+    ),
+  },
+  "reverse-lines": {
+    component: () => (
+      <TextAreaTool inputLabel="Texto" outputLabel="Linhas invertidas" transform={reverseLines} />
+    ),
+  },
+  "unique-lines": {
+    component: () => (
+      <TextAreaTool inputLabel="Texto" outputLabel="Linhas únicas" transform={uniqueLines} />
+    ),
+  },
+  "duplicate-words": { component: DuplicateWordsTool },
+  "word-occurrence": { component: WordOccurrenceTool },
+  "char-info": { component: CharInfoTool },
+  "spellcheck-text": { component: SpellcheckTool },
+  "scientific-calc": { component: ScientificCalcTool },
+  "bmi-calc": { component: BmiTool },
+  "average-calc": { component: AverageTool },
+  "bytes-converter": { component: BytesTool },
+  "dice-roller": { component: DiceTool },
+  "emi-calc": { component: EmiTool },
+  "factorial-calc": { component: FactorialTool },
+  "gcd-lcm": { component: GcdLcmTool },
+  "age-calc": { component: AgeTool },
+  "amount-words": { component: AmountWordsTool },
+  "cagr-calc": { component: CagrTool },
+  "tdee-calc": { component: TdeeTool },
+  countdown: { component: CountdownTool },
+  "duration-calc": { component: DurationTool },
+  "fraction-calc": { component: FractionTool },
+  "freelance-rate": { component: FreelanceTool },
+  "fuel-cost": { component: FuelCostTool },
+  "inflation-calc": { component: InflationTool },
+  "salary-convert": { component: SalaryTool },
+  "iso-format": { component: IsoTool },
+  "electricity-cost": { component: ElectricityTool },
+  "ean13-display": { component: Ean13Tool },
 };
 
 function DateDiffTool() {
@@ -540,6 +657,637 @@ function TipTool() {
         <Badge variant="secondary">Gorjeta: R$ {tip.toFixed(2)}</Badge>{" "}
         <Badge variant="secondary">Total: R$ {total.toFixed(2)}</Badge>
       </div>
+    </div>
+  );
+}
+
+function SubtractDaysTool() {
+  const [start, setStart] = useState("");
+  const [days, setDays] = useState(7);
+  const out = useMemo(() => {
+    if (!start) return "";
+    const d = new Date(start);
+    if (Number.isNaN(d.getTime())) return "Data inválida.";
+    return addDays(d, -days).toISOString().slice(0, 10);
+  }, [start, days]);
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label>Data inicial</Label>
+          <Input type="date" value={start} onChange={(e) => setStart(e.target.value)} />
+        </div>
+        <div className="space-y-2">
+          <Label>Dias a subtrair</Label>
+          <Input type="number" value={days} onChange={(e) => setDays(Number(e.target.value))} />
+        </div>
+      </div>
+      {out ? <p>{out}</p> : null}
+    </div>
+  );
+}
+
+function CompoundInterestTool() {
+  const [p, setP] = useState(1000);
+  const [r, setR] = useState(10);
+  const [y, setY] = useState(2);
+  const interest = compoundInterest(p, r, y);
+  return (
+    <div className="grid gap-4 sm:grid-cols-3">
+      <div className="space-y-2">
+        <Label>Principal</Label>
+        <Input type="number" value={p} onChange={(e) => setP(Number(e.target.value))} />
+      </div>
+      <div className="space-y-2">
+        <Label>Taxa % a.a.</Label>
+        <Input type="number" value={r} onChange={(e) => setR(Number(e.target.value))} />
+      </div>
+      <div className="space-y-2">
+        <Label>Anos</Label>
+        <Input type="number" value={y} onChange={(e) => setY(Number(e.target.value))} />
+      </div>
+      <p className="sm:col-span-3 text-sm">Juros compostos: R$ {interest.toFixed(2)}</p>
+    </div>
+  );
+}
+
+function NamesGeneratorTool() {
+  const [count, setCount] = useState(5);
+  const [out, setOut] = useState("");
+  return (
+    <div className="space-y-4">
+      <motionNamesControls count={count} setCount={setCount} onGen={() => setOut(randomBrazilianNames(count).join("\n"))} />
+      {out ? (
+        <ResultPanel title="Nomes fictícios">
+          <pre className="text-sm">{out}</pre>
+          <p className="text-muted-foreground text-xs">Dados fictícios para testes. Não representam pessoas reais.</p>
+          <CopyButton text={out} />
+        </ResultPanel>
+      ) : null}
+    </div>
+  );
+}
+
+function motionNamesControls({
+  count,
+  setCount,
+  onGen,
+}: {
+  count: number;
+  setCount: (n: number) => void;
+  onGen: () => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-end gap-4">
+      <div className="space-y-2">
+        <Label>Quantidade</Label>
+        <Input type="number" min={1} max={50} value={count} onChange={(e) => setCount(Number(e.target.value) || 1)} className="w-28" />
+      </div>
+      <Button type="button" onClick={onGen}>
+        Gerar nomes
+      </Button>
+    </div>
+  );
+}
+
+function NumberWordsTool() {
+  const [raw, setRaw] = useState("123");
+  const out = useMemo(() => {
+    try {
+      return numberToWordsPt(Number(raw));
+    } catch {
+      return "";
+    }
+  }, [raw]);
+  return (
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <Label>Número inteiro</Label>
+        <Input value={raw} onChange={(e) => setRaw(e.target.value)} />
+      </div>
+      {out ? (
+        <ResultPanel title="Por extenso">
+          <p>{out}</p>
+          <CopyButton text={out} />
+        </ResultPanel>
+      ) : (
+        <p className="text-muted-foreground text-sm">Informe um inteiro até 999.999.</p>
+      )}
+    </div>
+  );
+}
+
+function DuplicateWordsTool() {
+  return (
+    <TextAreaTool
+      inputLabel="Texto"
+      outputLabel="Palavras repetidas"
+      transform={(t) => findDuplicateWords(t).join("\n")}
+    />
+  );
+}
+
+function WordOccurrenceTool() {
+  const [word, setWord] = useState("");
+  const [text, setText] = useState("");
+  const n = useMemo(() => (word && text ? countWordOccurrences(text, word) : 0), [word, text]);
+  return (
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <Label>Palavra</Label>
+        <Input value={word} onChange={(e) => setWord(e.target.value)} />
+      </div>
+      <div className="space-y-2">
+        <Label>Texto</Label>
+        <textarea className="border-input min-h-32 w-full rounded-md border p-3 text-sm" value={text} onChange={(e) => setText(e.target.value)} spellCheck lang="pt-BR" />
+      </div>
+      {word && text ? <p className="text-sm">Ocorrências: {n}</p> : null}
+    </div>
+  );
+}
+
+function CharInfoTool() {
+  const [ch, setCh] = useState("A");
+  const info = useMemo(() => {
+    const c = [...ch][0];
+    if (!c) return null;
+    const code = c.codePointAt(0)!;
+    return `Caractere: ${c}\nUnicode: U+${code.toString(16).toUpperCase().padStart(4, "0")}\nDecimal: ${code}`;
+  }, [ch]);
+  return (
+    <div className="space-y-2">
+      <Label>Caractere</Label>
+      <Input value={ch} onChange={(e) => setCh(e.target.value)} maxLength={2} />
+      {info ? <pre className="text-sm">{info}</pre> : null}
+    </div>
+  );
+}
+
+function SpellcheckTool() {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor="spell">Texto (ortografia do navegador)</Label>
+      <textarea
+        id="spell"
+        spellCheck
+        lang="pt-BR"
+        className="border-input min-h-48 w-full rounded-md border p-3 text-sm"
+        defaultValue=""
+      />
+      <p className="text-muted-foreground text-xs">Use o corretor integrado do seu navegador; nada é enviado ao servidor.</p>
+    </div>
+  );
+}
+
+function ScientificCalcTool() {
+  const [expr, setExpr] = useState("2*(3+4)");
+  const [out, setOut] = useState<string>("");
+  return (
+    <div className="space-y-4">
+      <h2 className="sr-only">Calculadora científica</h2>
+      <div className="space-y-2">
+        <Label>Expressão</Label>
+        <Input value={expr} onChange={(e) => setExpr(e.target.value)} className="font-mono" />
+      </div>
+      <Button
+        type="button"
+        onClick={() => {
+          try {
+            setOut(String(safeEvalExpression(expr)));
+          } catch (e) {
+            setOut(e instanceof Error ? e.message : "Erro");
+          }
+        }}
+      >
+        Calcular
+      </Button>
+      {out ? <p className="font-mono text-sm">= {out}</p> : null}
+    </div>
+  );
+}
+
+function BmiTool() {
+  const [w, setW] = useState(70);
+  const [h, setH] = useState(1.75);
+  const v = bmi(w, h);
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <motionField label="Peso (kg)" value={w} onChange={setW} />
+      <motionField label="Altura (m)" value={h} onChange={setH} step="0.01" />
+      <p className="sm:col-span-2">IMC: {v.toFixed(1)}</p>
+    </div>
+  );
+}
+
+function AverageTool() {
+  const [raw, setRaw] = useState("10, 20, 30");
+  const avg = useMemo(() => {
+    const nums = raw.split(/[,;\s]+/).map(Number).filter((n) => !Number.isNaN(n));
+    return average(nums);
+  }, [raw]);
+  return (
+    <div className="space-y-2">
+      <Label>Números (separados por vírgula)</Label>
+      <Input value={raw} onChange={(e) => setRaw(e.target.value)} />
+      <p>Média: {avg}</p>
+    </div>
+  );
+}
+
+function motionField({
+  label,
+  value,
+  onChange,
+  step,
+}: {
+  label: string;
+  value: number;
+  onChange: (n: number) => void;
+  step?: string;
+}) {
+  return (
+    <div className="space-y-2">
+      <Label>{label}</Label>
+      <Input type="number" step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </div>
+  );
+}
+
+function BytesTool() {
+  const [v, setV] = useState(1024);
+  const mb = bytesConvert(v, "B", "MB");
+  return (
+    <div className="space-y-2">
+      <Label>Bytes</Label>
+      <Input type="number" value={v} onChange={(e) => setV(Number(e.target.value))} />
+      <p>≈ {mb.toFixed(4)} MB</p>
+    </div>
+  );
+}
+
+function DiceTool() {
+  const [sides, setSides] = useState(6);
+  const [out, setOut] = useState("");
+  return (
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <Label>Lados do dado</Label>
+        <Input type="number" min={2} max={100} value={sides} onChange={(e) => setSides(Number(e.target.value))} />
+      </div>
+      <Button
+        type="button"
+        onClick={() => {
+          const buf = new Uint32Array(1);
+          crypto.getRandomValues(buf);
+          setOut(String((buf[0]! % sides) + 1));
+        }}
+      >
+        Rolar dado
+      </Button>
+      {out ? <p className="text-2xl">{out}</p> : null}
+    </div>
+  );
+}
+
+function EmiTool() {
+  const [p, setP] = useState(100_000);
+  const [rate, setRate] = useState(12);
+  const [months, setMonths] = useState(360);
+  const emi = emiMonthly(p, rate, months);
+  return (
+    <motionThree p={p} setP={setP} rate={rate} setRate={setRate} months={months} setMonths={setMonths} result={`Parcela: R$ ${emi.toFixed(2)}`} labels={["Valor financiado", "Taxa % a.a.", "Meses"]} />
+  );
+}
+
+function FactorialTool() {
+  const [n, setN] = useState(5);
+  let out = "";
+  try {
+    out = String(factorial(n));
+  } catch {
+    out = "—";
+  }
+  return (
+    <div className="space-y-2">
+      <Label>n</Label>
+      <Input type="number" min={0} max={170} value={n} onChange={(e) => setN(Number(e.target.value))} />
+      <p>{n}! = {out}</p>
+    </div>
+  );
+}
+
+function GcdLcmTool() {
+  const [a, setA] = useState(12);
+  const [b, setB] = useState(18);
+  return (
+    <motionThree p={a} setP={setA} rate={b} setRate={setB} months={0} setMonths={() => {}} result={`MDC: ${gcd(a, b)} · MMC: ${lcm(a, b)}`} labels={["a", "b", ""]} hideThird />
+  );
+}
+
+function motionThree({
+  p,
+  setP,
+  rate,
+  setRate,
+  months,
+  setMonths,
+  result,
+  labels,
+  hideThird,
+}: {
+  p: number;
+  setP: (n: number) => void;
+  rate: number;
+  setRate: (n: number) => void;
+  months: number;
+  setMonths: (n: number) => void;
+  result: string;
+  labels: string[];
+  hideThird?: boolean;
+}) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-3">
+      <motionField label={labels[0]!} value={p} onChange={setP} />
+      <motionField label={labels[1]!} value={rate} onChange={setRate} />
+      {!hideThird ? <motionField label={labels[2]!} value={months} onChange={setMonths} /> : null}
+      <p className="sm:col-span-3 text-sm">{result}</p>
+    </div>
+  );
+}
+
+function AgeTool() {
+  const [birth, setBirth] = useState("");
+  const age = useMemo(() => {
+    if (!birth) return null;
+    const d = new Date(birth);
+    if (Number.isNaN(d.getTime())) return null;
+    return ageYears(d, new Date());
+  }, [birth]);
+  return (
+    <div className="space-y-2">
+      <Label>Data de nascimento</Label>
+      <Input type="date" value={birth} onChange={(e) => setBirth(e.target.value)} />
+      {age !== null ? <p>Idade: {age} anos</p> : null}
+    </div>
+  );
+}
+
+function AmountWordsTool() {
+  const [raw, setRaw] = useState("1500");
+  const words = useMemo(() => {
+    try {
+      return numberToWordsPt(Number(raw));
+    } catch {
+      return "";
+    }
+  }, [raw]);
+  const line = words ? `${words} reais` : "";
+  return (
+    <div className="space-y-2">
+      <Label>Valor (R$)</Label>
+      <Input value={raw} onChange={(e) => setRaw(e.target.value)} />
+      {line ? <p className="text-sm">{line}</p> : null}
+    </div>
+  );
+}
+
+function CagrTool() {
+  const [begin, setBegin] = useState(1000);
+  const [end, setEnd] = useState(1500);
+  const [years, setYears] = useState(3);
+  const rate = cagr(begin, end, years);
+  return (
+    <div className="grid gap-4 sm:grid-cols-3">
+      <motionField label="Valor inicial" value={begin} onChange={setBegin} />
+      <motionField label="Valor final" value={end} onChange={setEnd} />
+      <motionField label="Anos" value={years} onChange={setYears} />
+      <p className="sm:col-span-3 text-sm">CAGR: {rate.toFixed(2)}% a.a.</p>
+    </div>
+  );
+}
+
+function TdeeTool() {
+  const [w, setW] = useState(70);
+  const [h, setH] = useState(175);
+  const [age, setAge] = useState(30);
+  const [male, setMale] = useState(true);
+  const tdee = tdeeMifflin(w, h, age, male);
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <motionField label="Peso (kg)" value={w} onChange={setW} />
+        <motionField label="Altura (cm)" value={h} onChange={setH} />
+        <motionField label="Idade" value={age} onChange={setAge} />
+      </div>
+      <label className="flex items-center gap-2 text-sm">
+        <Checkbox checked={male} onCheckedChange={(v) => setMale(v === true)} />
+        Masculino
+      </label>
+      <p>TDEE estimado (sedentário): {tdee} kcal/dia</p>
+    </div>
+  );
+}
+
+function CountdownTool() {
+  const [target, setTarget] = useState("");
+  const [seconds, setSeconds] = useState<number | null>(null);
+  useEffect(() => {
+    if (!target) {
+      setSeconds(null);
+      return;
+    }
+    const tick = () => {
+      const t = new Date(target).getTime();
+      const diff = Math.max(0, Math.floor((t - Date.now()) / 1000));
+      setSeconds(diff);
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [target]);
+  return (
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <Label>Data e hora alvo</Label>
+        <Input type="datetime-local" value={target} onChange={(e) => setTarget(e.target.value)} />
+      </div>
+      {seconds !== null ? (
+        <p className="font-mono text-2xl">
+          {Math.floor(seconds / 3600)}:{String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")}:
+          {String(seconds % 60).padStart(2, "0")}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function DurationTool() {
+  const [a, setA] = useState("09:00");
+  const [b, setB] = useState("17:30");
+  const mins = minutesBetweenTimes(a, b);
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div className="space-y-2">
+        <Label>Início</Label>
+        <Input type="time" value={a} onChange={(e) => setA(e.target.value)} />
+      </div>
+      <div className="space-y-2">
+        <Label>Fim</Label>
+        <Input type="time" value={b} onChange={(e) => setB(e.target.value)} />
+      </div>
+      <p className="sm:col-span-2 text-sm">
+        {Number.isNaN(mins) ? "Horários inválidos." : `Duração: ${mins} minutos (${(mins / 60).toFixed(2)} h)`}
+      </p>
+    </div>
+  );
+}
+
+function FractionTool() {
+  const [a, setA] = useState(1);
+  const [b, setB] = useState(2);
+  const [c, setC] = useState(1);
+  const [d, setD] = useState(3);
+  const line = addFractions(a, b, c, d);
+  return (
+    <div className="grid gap-4 sm:grid-cols-4">
+      <motionField label="a" value={a} onChange={setA} />
+      <motionField label="b" value={b} onChange={setB} />
+      <motionField label="c" value={c} onChange={setC} />
+      <motionField label="d" value={d} onChange={setD} />
+      <p className="sm:col-span-4">
+        {a}/{b} + {c}/{d} = {line}
+      </p>
+    </div>
+  );
+}
+
+function FreelanceTool() {
+  const [target, setTarget] = useState(8000);
+  const [hours, setHours] = useState(128);
+  const h = freelanceHourly(target, hours);
+  return (
+    <motionThree
+      p={target}
+      setP={setTarget}
+      rate={hours}
+      setRate={setHours}
+      months={0}
+      setMonths={() => {}}
+      result={`Hora: R$ ${h.toFixed(2)}`}
+      labels={["Meta mensal (R$)", "Horas/mês", ""]}
+      hideThird
+    />
+  );
+}
+
+function FuelCostTool() {
+  const [km, setKm] = useState(100);
+  const [cons, setCons] = useState(12);
+  const [price, setPrice] = useState(6);
+  const cost = fuelCostBrl(km, cons, price);
+  return (
+    <motionThree
+      p={km}
+      setP={setKm}
+      rate={cons}
+      setRate={setCons}
+      months={price}
+      setMonths={setPrice}
+      result={`Custo estimado: R$ ${cost.toFixed(2)}`}
+      labels={["Distância (km)", "Consumo (L/100km)", "Preço (R$/L)"]}
+    />
+  );
+}
+
+function InflationTool() {
+  const [amount, setAmount] = useState(100);
+  const [pct, setPct] = useState(10);
+  const v = inflationAdjusted(amount, pct);
+  return (
+    <motionThree
+      p={amount}
+      setP={setAmount}
+      rate={pct}
+      setRate={setPct}
+      months={0}
+      setMonths={() => {}}
+      result={`Valor ajustado: R$ ${v.toFixed(2)}`}
+      labels={["Valor (R$)", "Inflação acumulada (%)", ""]}
+      hideThird
+    />
+  );
+}
+
+function SalaryTool() {
+  const [hourly, setHourly] = useState(50);
+  const annual = hourlyToAnnual(hourly);
+  const back = annualToHourly(annual);
+  return (
+    <div className="space-y-2">
+      <Label>Salário por hora (R$)</Label>
+      <Input type="number" value={hourly} onChange={(e) => setHourly(Number(e.target.value))} />
+      <p className="text-sm">Anual (40h/sem): R$ {annual.toFixed(2)}</p>
+      <p className="text-muted-foreground text-xs">Conversão inversa: R$ {back.toFixed(2)}/h</p>
+    </div>
+  );
+}
+
+function IsoTool() {
+  const [raw, setRaw] = useState("");
+  const iso = useMemo(() => {
+    if (!raw) return new Date().toISOString();
+    const d = new Date(raw);
+    return Number.isNaN(d.getTime()) ? "Data inválida" : d.toISOString();
+  }, [raw]);
+  return (
+    <div className="space-y-2">
+      <Label>Data/hora local (opcional)</Label>
+      <Input type="datetime-local" value={raw} onChange={(e) => setRaw(e.target.value)} />
+      <p className="break-all font-mono text-sm">{iso}</p>
+      <CopyButton text={iso} />
+    </div>
+  );
+}
+
+function ElectricityTool() {
+  const [kwh, setKwh] = useState(150);
+  const [rate, setRate] = useState(0.85);
+  const cost = electricityCostKwh(kwh, rate);
+  return (
+    <motionThree
+      p={kwh}
+      setP={setKwh}
+      rate={rate}
+      setRate={setRate}
+      months={0}
+      setMonths={() => {}}
+      result={`Conta: R$ ${cost.toFixed(2)}`}
+      labels={["Consumo (kWh)", "Tarifa (R$/kWh)", ""]}
+      hideThird
+    />
+  );
+}
+
+function Ean13Tool() {
+  const [raw, setRaw] = useState("7891000100103");
+  const out = formatEan13Payload(raw);
+  return (
+    <div className="space-y-2">
+      <Label>Dígitos EAN</Label>
+      <Input value={raw} onChange={(e) => setRaw(e.target.value)} className="font-mono" />
+      <p className="font-mono text-sm">{out}</p>
+      <CopyButton text={out} />
+    </div>
+  );
+}
+
+function AreaConverterTool() {
+  const [sqm, setSqm] = useState(100);
+  return (
+    <div className="space-y-2">
+      <Label>Metros quadrados</Label>
+      <Input type="number" value={sqm} onChange={(e) => setSqm(Number(e.target.value))} />
+      <p>{sqm} m² ≈ {(sqm / 10_000).toFixed(4)} hectares</p>
     </div>
   );
 }
