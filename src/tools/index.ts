@@ -72,6 +72,89 @@ import { CssShadow } from "./design/css-shadow";
 import { SpacingCalculator } from "./design/spacing-calculator";
 import { TextShadowGenerator } from "./design/text-shadow-generator";
 import { TypeScale } from "./design/type-scale";
+import { audioFadeInOutTool } from "./midia/audio-fade-in-out";
+import { audioInspectorTool } from "./midia/audio-inspector";
+import { audioJoinerTool } from "./midia/audio-joiner";
+import { audioSpectrogramTool } from "./midia/audio-spectrogram";
+import { audioToWavConverterTool } from "./midia/audio-to-wav-converter";
+import { audioTrimmerTool } from "./midia/audio-trimmer";
+import { binauralBeatsTool } from "./midia/binaural-beats";
+import { changeAudioSpeedTool } from "./midia/change-audio-speed";
+import { changeAudioVolumeTool } from "./midia/change-audio-volume";
+import { changeTempoKeepPitchTool } from "./midia/change-tempo-keep-pitch";
+import { changeVideoSpeedTool } from "./midia/change-video-speed";
+import { compressVideoTool } from "./midia/compress-video";
+import { cropVideoTool } from "./midia/crop-video";
+import { dtmfToneGeneratorTool } from "./midia/dtmf-tone-generator";
+import { extractAudioFromVideoTool } from "./midia/extract-audio-from-video";
+import { frequencySweepTool } from "./midia/frequency-sweep";
+import { imagesToGifTool } from "./midia/images-to-gif";
+import { normalizeAudioTool } from "./midia/normalize-audio";
+import { pitchShifterTool } from "./midia/pitch-shifter";
+import { removeAudioFromVideoTool } from "./midia/remove-audio-from-video";
+import { removeSilenceTool } from "./midia/remove-silence";
+import { resizeVideoTool } from "./midia/resize-video";
+import { reverseAudioTool } from "./midia/reverse-audio";
+import { rotateFlipVideoTool } from "./midia/rotate-flip-video";
+import { screenRecorderTool } from "./midia/screen-recorder";
+import { stereoMonoTool } from "./midia/stereo-mono";
+import { trimVideoTool } from "./midia/trim-video";
+import { videoConverterWebmMp4Tool } from "./midia/video-converter-webm-mp4";
+import { videoFrameExtractorTool } from "./midia/video-frame-extractor";
+import { videoMetadataTool } from "./midia/video-metadata";
+import { videoThumbnailsTool } from "./midia/video-thumbnails";
+import { videoToGifTool } from "./midia/video-to-gif";
+import { voiceRecorderTool } from "./midia/voice-recorder";
+import { waveformViewerTool } from "./midia/waveform-viewer";
+import { webcamRecorderTool } from "./midia/webcam-recorder";
+import { breakEvenCalculatorTool } from "./negocios/break-even-calculator";
+import { commissionCalculatorTool } from "./negocios/commission-calculator";
+import { conversionRateCalculatorTool } from "./negocios/conversion-rate-calculator";
+import { cpcCalculatorTool } from "./negocios/cpc-calculator";
+import { cpmCalculatorTool } from "./negocios/cpm-calculator";
+import { creditNoteTool } from "./negocios/credit-note";
+import { ctrCalculatorTool } from "./negocios/ctr-calculator";
+import { expenseReportTool } from "./negocios/expense-report";
+import { geradorDeCurriculoTool } from "./negocios/gerador-de-curriculo";
+import { invoiceGeneratorTool } from "./negocios/invoice-generator";
+import { markupCalculatorTool } from "./negocios/markup-calculator";
+import { packingSlipTool } from "./negocios/packing-slip";
+import { profitMarginCalculatorTool } from "./negocios/profit-margin-calculator";
+import { proformaInvoiceTool } from "./negocios/proforma-invoice";
+import { purchaseOrderGeneratorTool } from "./negocios/purchase-order-generator";
+import { quoteEstimateGeneratorTool } from "./negocios/quote-estimate-generator";
+import { receiptGeneratorTool } from "./negocios/receipt-generator";
+import { revenueCalculatorTool } from "./negocios/revenue-calculator";
+import { roasCalculatorTool } from "./negocios/roas-calculator";
+import { simpleBillGeneratorTool } from "./negocios/simple-bill-generator";
+import { timesheetToInvoiceTool } from "./negocios/timesheet-to-invoice";
+import { codificarMd5Tool } from "./seguranca/codificar-md5";
+import { codificarSha1Tool } from "./seguranca/codificar-sha1";
+import { exifRemoverTool } from "./seguranca/exif-remover";
+import { exifViewerTool } from "./seguranca/exif-viewer";
+import { geradorDeSenhaTool } from "./seguranca/gerador-de-senha";
+import { passphraseGeneratorTool } from "./seguranca/passphrase-generator";
+import { pinGeneratorTool } from "./seguranca/pin-generator";
+import { randomBase64KeyGeneratorTool } from "./seguranca/random-base64-key-generator";
+import { randomHexGeneratorTool } from "./seguranca/random-hex-generator";
+import { tokenInspectorTool } from "./seguranca/token-inspector";
+import { captionFormatterTool } from "./social/caption-formatter";
+import { geradorDeNicksTool } from "./social/gerador-de-nicks";
+import { hashtagFormatterTool } from "./social/hashtag-formatter";
+import { instagramPost10801080Tool } from "./social/instagram-post-10801080";
+import { instagramStory10801920Tool } from "./social/instagram-story-10801920";
+import { lineBreakFormatterTool } from "./social/line-break-formatter";
+import { linkedinBanner1584396Tool } from "./social/linkedin-banner-1584396";
+import { linkedinPost1200627Tool } from "./social/linkedin-post-1200627";
+import { profilePictureMakerTool } from "./social/profile-picture-maker";
+import { socialCharacterCounterTool } from "./social/social-character-counter";
+import { socialImageMakerTool } from "./social/social-image-maker";
+import { socialImageResizerTool } from "./social/social-image-resizer";
+import { threadSplitterTool } from "./social/thread-splitter";
+import { xTwitterHeader1500500Tool } from "./social/x-twitter-header-1500500";
+import { xTwitterPostImage1600900Tool } from "./social/x-twitter-post-image-1600900";
+import { youtubeBanner25601440Tool } from "./social/youtube-banner-25601440";
+import { youtubeThumbnail1280720Tool } from "./social/youtube-thumbnail-1280720";
 import { imagensTools } from "./imagens";
 import { pdfTools } from "./pdf";
 import type { CategoryId, ToolDefinition } from "./types";
@@ -201,6 +284,92 @@ const brasilMatematicaTools: ToolDefinition[] = [
   tool_area_setor_circular,
 ];
 
+const midiaNegociosSocialSegurancaTools = [
+  audioFadeInOutTool,
+  audioInspectorTool,
+  audioJoinerTool,
+  audioSpectrogramTool,
+  audioToWavConverterTool,
+  audioTrimmerTool,
+  binauralBeatsTool,
+  changeAudioSpeedTool,
+  changeAudioVolumeTool,
+  changeTempoKeepPitchTool,
+  changeVideoSpeedTool,
+  compressVideoTool,
+  cropVideoTool,
+  dtmfToneGeneratorTool,
+  extractAudioFromVideoTool,
+  frequencySweepTool,
+  imagesToGifTool,
+  normalizeAudioTool,
+  pitchShifterTool,
+  removeAudioFromVideoTool,
+  removeSilenceTool,
+  resizeVideoTool,
+  reverseAudioTool,
+  rotateFlipVideoTool,
+  screenRecorderTool,
+  stereoMonoTool,
+  trimVideoTool,
+  videoConverterWebmMp4Tool,
+  videoFrameExtractorTool,
+  videoMetadataTool,
+  videoThumbnailsTool,
+  videoToGifTool,
+  voiceRecorderTool,
+  waveformViewerTool,
+  webcamRecorderTool,
+  breakEvenCalculatorTool,
+  commissionCalculatorTool,
+  conversionRateCalculatorTool,
+  cpcCalculatorTool,
+  cpmCalculatorTool,
+  creditNoteTool,
+  ctrCalculatorTool,
+  expenseReportTool,
+  geradorDeCurriculoTool,
+  invoiceGeneratorTool,
+  markupCalculatorTool,
+  packingSlipTool,
+  profitMarginCalculatorTool,
+  proformaInvoiceTool,
+  purchaseOrderGeneratorTool,
+  quoteEstimateGeneratorTool,
+  receiptGeneratorTool,
+  revenueCalculatorTool,
+  roasCalculatorTool,
+  simpleBillGeneratorTool,
+  timesheetToInvoiceTool,
+  codificarMd5Tool,
+  codificarSha1Tool,
+  exifRemoverTool,
+  exifViewerTool,
+  geradorDeSenhaTool,
+  passphraseGeneratorTool,
+  pinGeneratorTool,
+  randomBase64KeyGeneratorTool,
+  randomHexGeneratorTool,
+  tokenInspectorTool,
+  captionFormatterTool,
+  geradorDeNicksTool,
+  hashtagFormatterTool,
+  instagramPost10801080Tool,
+  instagramStory10801920Tool,
+  lineBreakFormatterTool,
+  linkedinBanner1584396Tool,
+  linkedinPost1200627Tool,
+  profilePictureMakerTool,
+  socialCharacterCounterTool,
+  socialImageMakerTool,
+  socialImageResizerTool,
+  threadSplitterTool,
+  xTwitterHeader1500500Tool,
+  xTwitterPostImage1600900Tool,
+  youtubeBanner25601440Tool,
+  youtubeThumbnail1280720Tool,
+] as const satisfies ToolDefinition[];
+
 export type { CategoryId, Priority, ToolDefinition, ToolSource } from "./types";
 export { defineTool } from "./define";
 
@@ -287,6 +456,7 @@ export const tools: ToolDefinition[] = [
   ...pdfTools,
   ...brasilMatematicaTools,
   ...designDadosArquivosTools,
+  ...midiaNegociosSocialSegurancaTools,
 ];
 
 const seen = new Set<string>();
