@@ -1,6 +1,11 @@
 /// <reference path="../.astro/types.d.ts" />
 /// <reference types="astro/client" />
 
+declare module "*.svg?url" {
+  const src: string;
+  export default src;
+}
+
 interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL?: string;
   /** Cloudflare Web Analytics site token (beacon). Preferred name. */

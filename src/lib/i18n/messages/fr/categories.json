@@ -1,7 +1,7 @@
 {
   "brasil": {
     "label": "Brésil",
-    "description": "CPF, CNPJ, PIX, boleto et autres documents fictifs pour les tests.",
+    "description": "CPF, CNPJ, PIX, boleto et documents brésiliens.",
     "sections": {
       "geradores": "Generators",
       "validadores": "Validators",
@@ -11,7 +11,7 @@
   },
   "imagens": {
     "label": "Images",
-    "description": "Compresser, convertir et modifier photos et illustrations.",
+    "description": "Alléger, convertir et modifier des photos.",
     "sections": {
       "comprimir-imagens": "Compress",
       "converter-imagens": "Convert",
@@ -24,7 +24,7 @@
   },
   "pdf": {
     "label": "PDF",
-    "description": "Fusionner, découper, convertir et relire des documents PDF.",
+    "description": "Joindre, séparer, convertir et vérifier des PDF.",
     "sections": {
       "converter-para-pdf": "Convert to PDF",
       "converter-do-pdf": "Convert from PDF",
@@ -37,11 +37,11 @@
   },
   "dados": {
     "label": "Données",
-    "description": "Travaillez avec CSV, JSON, YAML et des statistiques tabulaires."
+    "description": "Tableaux à vérifier, joindre et télécharger."
   },
   "desenvolvedor": {
     "label": "Développeur",
-    "description": "Encodeurs, formateurs et utilitaires pour qui programme.",
+    "description": "Formater, convertir et tester du code.",
     "sections": {
       "codificar-dev": "Encode and decode",
       "hash-dev": "Hash and integrity",
@@ -59,23 +59,23 @@
   },
   "texto": {
     "label": "Texte",
-    "description": "Compter, convertir et transformer du texte."
+    "description": "Compter, convertir et transformer du texte en portugais."
   },
   "design": {
     "label": "Design",
-    "description": "Couleurs, typographie et extraits CSS pour les interfaces."
+    "description": "Couleurs, lettres et mesures pour les écrans."
   },
   "arquivos": {
     "label": "Fichiers",
-    "description": "Inspecter, compresser et comparer des fichiers."
+    "description": "Voir, compresser et comparer des fichiers."
   },
   "utilidades": {
     "label": "Utilitaires",
-    "description": "QR codes, minuteries et raccourcis du quotidien."
+    "description": "QR, alarmes et calculs du quotidien."
   },
   "negocios": {
     "label": "Affaires",
-    "description": "Reçus, factures et comptes du quotidien brésilien."
+    "description": "Reçus, notes et comptes du quotidien brésilien."
   },
   "social": {
     "label": "Social",
@@ -83,14 +83,14 @@
   },
   "seguranca": {
     "label": "Sécurité",
-    "description": "Mots de passe, jetons et hachages avec des paramètres sous votre contrôle."
+    "description": "Générez des mots de passe et des codes, puis copiez-les."
   },
   "midia": {
     "label": "Médias",
-    "description": "Audio et vidéo découpés et convertis côté client."
+    "description": "Couper, joindre et convertir audio et vidéo."
   },
   "matematica": {
     "label": "Mathématiques",
-    "description": "Calculatrices et conversions avec les défauts brésiliens."
+    "description": "Calculatrices et conversions en reais et en portugais."
   }
 }

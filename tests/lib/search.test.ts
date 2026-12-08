@@ -30,4 +30,16 @@ describe("search", () => {
       true,
     );
   });
+
+  it("surfaces CPF in the empty palette after categories", () => {
+    const results = defaultSearchResults(items, 20);
+    expect(results.some((item) => item.href === "/brasil/gerador-cpf")).toBe(true);
+  });
+
+  it("keeps prefixed locale paths in the localized index", async () => {
+    const { buildLocalizedSearchIndex } = await import("@/lib/search");
+    const en = await buildLocalizedSearchIndex("en");
+    expect(en.some((item) => item.href === "/en/brasil/gerador-cpf")).toBe(true);
+    expect(en.some((item) => item.href === "/brasil/gerador-cpf")).toBe(false);
+  });
 });

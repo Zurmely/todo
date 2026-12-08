@@ -1,6 +1,16 @@
 import * as React from "react";
+import { Search } from "lucide-react";
 
 import { ToolCardMark } from "@/components/site/ToolCardMark";
+import { Button } from "@/components/ui/button";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import type { ToolCardMarkId } from "@/lib/tool-cards/types";
 import type { CategoryId } from "@/tools/types";
@@ -17,14 +27,16 @@ export function CategoryFilter({
   tools,
   filterLabel,
   emptyLabel,
+  emptyHint,
+  clearLabel,
   sectioned = false,
-  filterHint,
 }: {
   tools: FilterableTool[];
   filterLabel: string;
   emptyLabel: string;
+  emptyHint?: string;
+  clearLabel?: string;
   sectioned?: boolean;
-  filterHint?: string;
 }) {
   const [query, setQuery] = React.useState("");
   const needle = query.trim().toLowerCase();
@@ -41,11 +53,23 @@ export function CategoryFilter({
         placeholder={filterLabel}
         aria-label={filterLabel}
       />
-      {sectioned && !needle && filterHint ? (
-        <p className="text-muted-foreground text-sm">{filterHint}</p>
-      ) : null}
       {needle && visible.length === 0 ? (
-        <p className="text-muted-foreground text-sm">{emptyLabel}</p>
+        <Empty className="border-border border border-dashed">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <Search />
+            </EmptyMedia>
+            <EmptyTitle>{emptyLabel}</EmptyTitle>
+            {emptyHint ? <EmptyDescription>{emptyHint}</EmptyDescription> : null}
+          </EmptyHeader>
+          {clearLabel ? (
+            <EmptyContent>
+              <Button type="button" variant="outline" size="sm" onClick={() => setQuery("")}>
+                {clearLabel}
+              </Button>
+            </EmptyContent>
+          ) : null}
+        </Empty>
       ) : null}
       {visible.length > 0 ? (
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -58,9 +82,11 @@ export function CategoryFilter({
                 <ToolCardMark markId={tool.markId} categoryId={tool.categoryId} />
                 <span className="min-w-0">
                   <span className="font-medium">{tool.title}</span>
-                  <span className="text-muted-foreground mt-1 block text-sm">
-                    {tool.description}
-                  </span>
+                  {tool.description ? (
+                    <span className="text-muted-foreground mt-1 block text-sm">
+                      {tool.description}
+                    </span>
+                  ) : null}
                 </span>
               </a>
             </li>

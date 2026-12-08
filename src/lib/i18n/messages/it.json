@@ -1,16 +1,24 @@
 {
   "siteName": "Ferramentas",
-  "tagline": "Strumenti online che funzionano nel browser.",
+  "tagline": "Strumenti brasiliani nel browser.",
   "localFirst": "Tutto funziona nel browser.",
-  "processedInBrowser": "Elaborato su questo dispositivo.",
+  "processedInBrowser": "Pronto su questo dispositivo.",
   "skipToContent": "Vai al contenuto",
   "language": "Lingua",
   "search": {
-    "placeholder": "Cerca strumenti…",
-    "shortcut": "Cerca",
+    "placeholder": "Cerca CPF, PIX, PDF…",
+    "shortcut": "Cerca strumenti",
     "empty": "Nessuno strumento trovato.",
     "groupCategories": "Categorie",
-    "open": "Apri ricerca"
+    "open": "Apri ricerca",
+    "description": "Cerca per nome o documento. Premi Ctrl K per aprire.",
+    "emptyTitle": "Nessuno strumento con quel nome",
+    "emptyHint": "Prova CPF, CNPJ, PIX, boleto o PDF. La ricerca ignora gli accenti.",
+    "browseHint": "Digita per filtrare o scegli un suggerimento.",
+    "suggestions": "Suggerimenti",
+    "clear": "Cancella ricerca",
+    "popular": "In evidenza",
+    "results": "Risultati di ricerca"
   },
   "nav": {
     "home": "Home",
@@ -31,9 +39,9 @@
   },
   "home": {
     "title": "Strumenti nel browser",
-    "hero": "Trascina un file o cerca uno strumento. Il risultato appare qui, nel browser.",
+    "hero": "Genera CPF, CNPJ, PIX e boleto, comprimi immagini e modifica PDF — su questo dispositivo.",
     "ctaPrivacy": "Come funziona la privacy",
-    "dropHint": "Trascina un file per vedere le categorie suggerite",
+    "dropHint": "Trascina un file per vedere la categoria giusta",
     "mostUsed": "Più usati",
     "mostUsedEmpty": "Gli strumenti più usati appaiono qui quando il catalogo è pubblicato.",
     "brasilShortcuts": "Scorciatoie Brasile",
@@ -42,14 +50,26 @@
     "recentEmpty": "I file aperti negli strumenti appaiono qui. Restano solo nome e miniatura in questo browser.",
     "recentClear": "Cancella recenti",
     "toolsCountOne": "1 strumento",
-    "toolsCountOther": "{n} strumenti"
+    "toolsCountOther": "{n} strumenti",
+    "ctaSearch": "Cerca strumento",
+    "searchHint": "Prova CPF, PIX, boleto o comprimi PDF",
+    "brasilFeatured": "Strumenti brasiliani",
+    "brasilFeaturedLead": "CPF, CNPJ, PIX e boleto nel browser.",
+    "categoriesLead": "Scegli un gruppo o usa la ricerca.",
+    "catalogSizeOne": "1 strumento sul sito",
+    "catalogSizeOther": "{n} strumenti sul sito"
   },
   "category": {
     "empty": "Ancora nessuno strumento in questa categoria.",
-    "filter": "Filtra per nome",
+    "filter": "Filtra gli strumenti di questa categoria",
     "filterHintWhenSectioned": "Digita sopra per cercare in tutti gli strumenti di questa categoria.",
     "featured": "In evidenza",
-    "all": "Tutti"
+    "all": "Tutti",
+    "emptyFilter": "Nessuno strumento corrisponde al filtro.",
+    "filterClear": "Cancella filtro",
+    "filterCountSameOne": "1 strumento",
+    "filterCountSameOther": "{n} strumenti",
+    "filterCountPartial": "{shown} di {total} strumenti"
   },
   "tool": {
     "backToCategory": "Torna alla categoria",
@@ -66,7 +86,8 @@
     "missing": "Strumento non trovato.",
     "loadFailed": "Impossibile caricare lo strumento.",
     "featured": "In evidenza",
-    "limitationsTitle": "Limitazioni"
+    "limitationsTitle": "Limitazioni",
+    "localBadge": "Su questo dispositivo"
   },
   "files": {
     "drop": "Trascina il file qui",
@@ -86,8 +107,9 @@
   },
   "notFound": {
     "title": "Pagina non trovata",
-    "body": "Questo percorso non esiste. Torna alla home o cerca uno strumento.",
-    "home": "Vai alla home"
+    "body": "Questa pagina non esiste. Torna all’inizio o cerca uno strumento.",
+    "home": "Vai alla home",
+    "search": "Cerca strumento"
   },
   "legal": {
     "privacyTitle": "Privacy",
@@ -99,5 +121,32 @@
   "brasilLimitations": [
     "Numeri e documenti generati sono casuali e servono per test software.",
     "La convalida copre formato e cifre di controllo, non i registri civili."
+  ],
+  "breadcrumb": "Percorso",
+  "searchSuggestions": [
+    {
+      "label": "CPF",
+      "query": "cpf"
+    },
+    {
+      "label": "CNPJ",
+      "query": "cnpj"
+    },
+    {
+      "label": "PIX",
+      "query": "pix"
+    },
+    {
+      "label": "Boleto",
+      "query": "boleto"
+    },
+    {
+      "label": "PDF",
+      "query": "pdf"
+    },
+    {
+      "label": "Immagine",
+      "query": "immagine"
+    }
   ]
 }

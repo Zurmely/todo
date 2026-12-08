@@ -22,7 +22,7 @@ export {
   stripLocalePrefix,
   switchLocalePath,
 } from "./path";
-export { interpolate, toolsCountLabel } from "./format-message";
+export { interpolate, toolsCountLabel, catalogSizeLabel, filterCountLabel } from "./format-message";
 export {
   applyToolCopy,
   localizeCategories,

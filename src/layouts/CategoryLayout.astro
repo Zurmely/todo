@@ -1,8 +1,11 @@
 ---
+import Breadcrumbs from "@/components/site/Breadcrumbs.astro";
+import { CategoryIcon } from "@/components/site/CategoryIcon";
+import { Badge } from "@/components/ui/badge";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Category } from "@/lib/categories";
 import { categoryCount } from "@/lib/categories";
-import { formatNumber } from "@/lib/format";
+import { buildCategoryListingIntro } from "@/lib/copy";
 import {
   defaultLocale,
   loadShared,
@@ -23,6 +26,7 @@ const { category } = Astro.props;
 const messages = await loadShared(locale);
 const count = categoryCount(category.id);
 const countLabel = toolsCountLabel(messages, count);
+const intro = buildCategoryListingIntro(category.label, category.description);
 const path = localizePath(`/${category.slug}`, locale);
 const categoryUrl = canonicalUrl(path, Astro.site);
 ---
@@ -36,21 +40,25 @@ const categoryUrl = canonicalUrl(path, Astro.site);
     category.label,
     category.description,
     categoryUrl,
-    canonicalUrl("/", Astro.site),
+    canonicalUrl(localizePath("/", locale), Astro.site),
     messages,
     localeMeta[locale].bcp47,
   )}
 >
-  <div class="space-y-2">
-    <p
-      class="size-2.5 rounded-full"
-      style={`background: var(--category-${category.id})`}
-      aria-hidden="true"
-    >
-    </p>
-    <h1 class="font-heading text-3xl font-semibold tracking-tight">{category.label}</h1>
-    <p class="text-muted-foreground max-w-2xl">{category.description}</p>
-    <p class="text-muted-foreground text-sm">{formatNumber(count, localeMeta[locale].bcp47)} · {countLabel}</p>
+  <div class="space-y-4">
+    <Breadcrumbs
+      label={messages.breadcrumb}
+      items={[
+        { href: localizePath("/", locale), label: messages.nav.home },
+        { label: category.label },
+      ]}
+    />
+    <div class="flex flex-wrap items-center gap-3">
+      <CategoryIcon category={category.id} variant="well" />
+      <h1 class="font-heading text-3xl font-semibold tracking-tight">{category.label}</h1>
+      <Badge variant="secondary">{countLabel}</Badge>
+    </div>
+    <p class="text-muted-foreground max-w-2xl">{intro}</p>
   </div>
   <div class="mt-8">
     <slot />

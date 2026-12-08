@@ -1,35 +1,66 @@
 import * as React from "react";
 import { Search } from "lucide-react";
 
+import { CategoryIcon } from "@/components/site/CategoryIcon";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
+import { Kbd } from "@/components/ui/kbd";
+import { vitrineDescription } from "@/lib/copy";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import type { SharedMessages } from "@/lib/i18n/types";
-import { groupByCategory, searchItems, type SearchItem } from "@/lib/search";
+import {
+  groupByCategory,
+  OPEN_SEARCH_EVENT,
+  searchItems,
+  type SearchItem,
+} from "@/lib/search";
 
 function flatResults(groups: ReturnType<typeof groupByCategory>): SearchItem[] {
   return groups.flatMap((group) => group.items);
 }
 
+function useModKeyLabel() {
+  const [label, setLabel] = React.useState("Ctrl");
+  React.useEffect(() => {
+    const mac = /Mac|iPhone|iPad/i.test(navigator.userAgent);
+    setLabel(mac ? "⌘" : "Ctrl");
+  }, []);
+  return label;
+}
+
 export function SearchPalette({
   items,
   labels,
+  suggestions,
   locale = defaultLocale,
 }: {
   items: SearchItem[];
   labels: SharedMessages["search"];
+  suggestions: SharedMessages["searchSuggestions"];
   locale?: Locale;
 }) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [activeIndex, setActiveIndex] = React.useState(0);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const activeRef = React.useRef<HTMLAnchorElement>(null);
+  const modKey = useModKeyLabel();
 
   React.useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -38,8 +69,13 @@ export function SearchPalette({
         setOpen(true);
       }
     };
+    const onRequest = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener(OPEN_SEARCH_EVENT, onRequest);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_SEARCH_EVENT, onRequest);
+    };
   }, []);
 
   React.useEffect(() => {
@@ -50,13 +86,19 @@ export function SearchPalette({
     }
   }, [open]);
 
+  const trimmed = query.trim();
   const results = searchItems(query, items, locale);
   const groups = groupByCategory(results, labels.groupCategories);
   const flat = flatResults(groups);
+  const noResults = trimmed.length > 0 && groups.length === 0;
 
   React.useEffect(() => {
     setActiveIndex(0);
   }, [query]);
+
+  React.useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex]);
 
   const goToActive = React.useCallback(() => {
     const target = flat[activeIndex];
@@ -82,37 +124,51 @@ export function SearchPalette({
     }
   };
 
+  const applySuggestion = (value: string) => {
+    setQuery(value);
+    setActiveIndex(0);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
   let row = -1;
+
+  const suggestionChips = (
+    <div className="flex flex-wrap gap-1.5">
+      {suggestions.map((item) => (
+        <Button
+          key={item.query}
+          type="button"
+          variant="secondary"
+          size="sm"
+          onClick={() => applySuggestion(item.query)}
+        >
+          {item.label}
+        </Button>
+      ))}
+    </div>
+  );
 
   return (
     <>
       <Button
         type="button"
         variant="outline"
-        className="hidden min-w-48 justify-between text-muted-foreground md:inline-flex"
+        className="text-muted-foreground h-9 w-full min-w-0 max-w-full justify-between gap-2 sm:max-w-md"
         onClick={() => setOpen(true)}
         aria-label={labels.open}
+        aria-keyshortcuts="Control+K Meta+K"
       >
-        <span className="flex items-center gap-2">
+        <span className="flex min-w-0 items-center gap-2">
           <Search />
-          {labels.placeholder}
+          <span className="truncate">{labels.placeholder}</span>
         </span>
-        <kbd className="text-xs">⌘K</kbd>
-      </Button>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        className="md:hidden"
-        onClick={() => setOpen(true)}
-        aria-label={labels.open}
-      >
-        <Search />
+        <Kbd className="hidden sm:inline-flex">{modKey}K</Kbd>
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-lg" aria-describedBy={undefined}>
+        <DialogContent className="gap-3 sm:max-w-lg" aria-describedby="search-description">
           <DialogHeader>
             <DialogTitle>{labels.shortcut}</DialogTitle>
+            <DialogDescription id="search-description">{labels.description}</DialogDescription>
           </DialogHeader>
           <Input
             ref={inputRef}
@@ -128,16 +184,29 @@ export function SearchPalette({
               flat[activeIndex] ? `search-result-${activeIndex}` : undefined
             }
           />
+          {!trimmed ? suggestionChips : null}
           <div
             id="search-results"
             className="max-h-80 overflow-y-auto"
             role="listbox"
-            aria-label={labels.placeholder}
+            aria-label={labels.results}
           >
-            {groups.length === 0 ? (
-              <p className="text-muted-foreground py-6 text-center text-sm">
-                {labels.empty}
-              </p>
+            {noResults ? (
+              <Empty className="border-0 py-4">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <Search />
+                  </EmptyMedia>
+                  <EmptyTitle>{labels.emptyTitle}</EmptyTitle>
+                  <EmptyDescription>{labels.emptyHint}</EmptyDescription>
+                </EmptyHeader>
+                <EmptyContent>
+                  {suggestionChips}
+                  <Button type="button" variant="ghost" size="sm" onClick={() => setQuery("")}>
+                    {labels.clear}
+                  </Button>
+                </EmptyContent>
+              </Empty>
             ) : (
               groups.map((group) => (
                 <div key={group.label} className="mb-3">
@@ -149,9 +218,15 @@ export function SearchPalette({
                       row += 1;
                       const index = row;
                       const selected = index === activeIndex;
+                      const description = vitrineDescription(
+                        item.title,
+                        item.description,
+                        item.category,
+                      );
                       return (
                         <li key={item.href} role="presentation">
                           <a
+                            ref={selected ? activeRef : undefined}
                             id={`search-result-${index}`}
                             href={item.href}
                             role="option"
@@ -162,10 +237,22 @@ export function SearchPalette({
                             onClick={() => setOpen(false)}
                             onMouseEnter={() => setActiveIndex(index)}
                           >
-                            <span className="font-medium">{item.title}</span>
-                            <span className="text-muted-foreground mt-0.5 block text-xs">
-                              {item.description}
+                            <span className="flex items-start justify-between gap-2">
+                              <span className="flex min-w-0 items-start gap-2">
+                                <CategoryIcon category={item.category} className="mt-0.5" />
+                                <span className="font-medium">{item.title}</span>
+                              </span>
+                              {item.kind === "tool" ? (
+                                <Badge variant="outline">{item.categoryLabel}</Badge>
+                              ) : (
+                                <Badge variant="secondary">{labels.groupCategories}</Badge>
+                              )}
                             </span>
+                            {description ? (
+                              <span className="text-muted-foreground mt-0.5 line-clamp-2 block text-xs">
+                                {description}
+                              </span>
+                            ) : null}
                           </a>
                         </li>
                       );

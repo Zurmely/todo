@@ -1,16 +1,24 @@
 {
   "siteName": "Ferramentas",
-  "tagline": "Ferramentas online que rodam no seu navegador.",
+  "tagline": "Ferramentas brasileiras no navegador.",
   "localFirst": "Tudo roda no seu navegador.",
-  "processedInBrowser": "Processamento local no dispositivo.",
+  "processedInBrowser": "Pronto neste aparelho.",
   "skipToContent": "Ir para o conteúdo",
   "language": "Idioma",
   "search": {
-    "placeholder": "Buscar ferramentas…",
-    "shortcut": "Buscar",
+    "placeholder": "Buscar CPF, PIX, PDF…",
+    "shortcut": "Buscar ferramentas",
     "empty": "Nenhuma ferramenta encontrada.",
     "groupCategories": "Categorias",
-    "open": "Abrir busca"
+    "open": "Abrir busca",
+    "description": "Busque por nome ou documento. Aperte Ctrl K para abrir.",
+    "emptyTitle": "Nenhuma ferramenta com esse nome",
+    "emptyHint": "Tente CPF, CNPJ, PIX, boleto ou PDF. A busca ignora acentos.",
+    "browseHint": "Digite para filtrar, ou escolha uma sugestão.",
+    "suggestions": "Sugestões",
+    "clear": "Limpar busca",
+    "popular": "Em destaque",
+    "results": "Resultados da busca"
   },
   "nav": {
     "home": "Início",
@@ -31,9 +39,9 @@
   },
   "home": {
     "title": "Ferramentas no navegador",
-    "hero": "Solte um arquivo ou busque uma ferramenta. Veja o resultado na hora, no navegador.",
+    "hero": "Gere CPF, CNPJ, PIX e boleto, comprima imagens e edite PDFs — tudo neste dispositivo.",
     "ctaPrivacy": "Leia como a privacidade funciona",
-    "dropHint": "Solte um arquivo para ver categorias sugeridas",
+    "dropHint": "Solte um arquivo para ver a categoria certa",
     "mostUsed": "Mais usadas",
     "mostUsedEmpty": "As ferramentas mais usadas aparecem aqui quando o catálogo for publicado.",
     "brasilShortcuts": "Atalhos Brasil",
@@ -42,14 +50,26 @@
     "recentEmpty": "Arquivos que você abrir nas ferramentas aparecem aqui. Só o nome e a miniatura ficam salvos neste navegador.",
     "recentClear": "Limpar recentes",
     "toolsCountOne": "1 ferramenta",
-    "toolsCountOther": "{n} ferramentas"
+    "toolsCountOther": "{n} ferramentas",
+    "ctaSearch": "Buscar ferramenta",
+    "searchHint": "Experimente CPF, PIX, boleto ou comprimir PDF",
+    "brasilFeatured": "Ferramentas brasileiras",
+    "brasilFeaturedLead": "CPF, CNPJ, PIX e boleto no navegador.",
+    "categoriesLead": "Escolha um grupo ou use a busca.",
+    "catalogSizeOne": "1 ferramenta no site",
+    "catalogSizeOther": "{n} ferramentas no site"
   },
   "category": {
     "empty": "Nenhuma ferramenta nesta categoria ainda.",
-    "filter": "Filtrar por nome",
+    "filter": "Filtrar ferramentas desta categoria",
     "filterHintWhenSectioned": "Digite acima para buscar em todas as ferramentas desta categoria.",
     "featured": "Em destaque",
-    "all": "Todas"
+    "all": "Todas",
+    "emptyFilter": "Nenhuma ferramenta corresponde ao filtro.",
+    "filterClear": "Limpar filtro",
+    "filterCountSameOne": "1 ferramenta",
+    "filterCountSameOther": "{n} ferramentas",
+    "filterCountPartial": "{shown} de {total} ferramentas"
   },
   "tool": {
     "backToCategory": "Voltar à categoria",
@@ -66,7 +86,8 @@
     "missing": "Ferramenta não encontrada.",
     "loadFailed": "Não foi possível carregar a ferramenta.",
     "featured": "Destaque",
-    "limitationsTitle": "Limitações"
+    "limitationsTitle": "Limitações",
+    "localBadge": "Neste aparelho"
   },
   "files": {
     "drop": "Solte o arquivo aqui",
@@ -86,8 +107,9 @@
   },
   "notFound": {
     "title": "Página não encontrada",
-    "body": "Essa rota não existe. Volte ao início ou busque uma ferramenta.",
-    "home": "Ir para o início"
+    "body": "Essa página não existe. Volte ao início ou busque uma ferramenta.",
+    "home": "Ir para o início",
+    "search": "Buscar ferramenta"
   },
   "legal": {
     "privacyTitle": "Privacidade",
@@ -99,5 +121,32 @@
   "brasilLimitations": [
     "Números e documentos gerados são aleatórios e servem para testes de software.",
     "A validação cobre formato e dígitos verificadores, não registros civis reais."
+  ],
+  "breadcrumb": "Navegação",
+  "searchSuggestions": [
+    {
+      "label": "CPF",
+      "query": "cpf"
+    },
+    {
+      "label": "CNPJ",
+      "query": "cnpj"
+    },
+    {
+      "label": "PIX",
+      "query": "pix"
+    },
+    {
+      "label": "Boleto",
+      "query": "boleto"
+    },
+    {
+      "label": "PDF",
+      "query": "pdf"
+    },
+    {
+      "label": "Imagem",
+      "query": "imagem"
+    }
   ]
 }

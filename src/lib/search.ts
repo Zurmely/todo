@@ -1,4 +1,5 @@
 import { categories, type Category } from "@/lib/categories";
+import { BRASIL_FEATURED_SLUGS, isBrasilFeatured } from "@/lib/highlights";
 import {
   defaultLocale,
   loadAllToolCopy,
@@ -12,14 +13,22 @@ import {
 import { tools, toolPath } from "@/tools";
 import type { CategoryId, ToolDefinition } from "@/tools/types";
 
+export const OPEN_SEARCH_EVENT = "ferramentas:open-search";
+
+export function requestOpenSearch() {
+  window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
+}
+
 export type SearchItem = {
   kind: "tool" | "category";
   title: string;
   description: string;
   href: string;
+  slug: string;
   category: CategoryId;
   categoryLabel: string;
   keywords: string[];
+  featured?: boolean;
 };
 
 const CATEGORY_SYNONYMS: Record<CategoryId, string[]> = {
@@ -70,6 +79,7 @@ function assembleIndex(
     title: category.label,
     description: category.description,
     href: localizePath(`/${category.slug}`, locale),
+    slug: category.slug,
     category: category.id,
     categoryLabel: category.label,
     keywords: [category.slug, category.label, ...CATEGORY_SYNONYMS[category.id]],
@@ -83,8 +93,10 @@ function assembleIndex(
       title: tool.title,
       description: tool.description,
       href: localizePath(toolPath(tool), locale),
+      slug: tool.slug,
       category: tool.category,
       categoryLabel: category.label,
+      featured: Boolean(tool.featured) || isBrasilFeatured(tool),
       keywords: [
         tool.slug,
         tool.title,
@@ -117,14 +129,25 @@ function scoreItem(item: SearchItem, tokens: string[]): number {
     }
   }
   if (item.kind === "tool") score += 1;
+  if (item.featured) score += 2;
   return score;
 }
 
-/** Default palette listing when the query is empty: categories first, then tools. */
+/** Default palette listing when the query is empty: categories, then featured Brasil tools. */
 export function defaultSearchResults(items: SearchItem[], limit = 16): SearchItem[] {
   const cats = items.filter((item) => item.kind === "category");
   const toolItems = items.filter((item) => item.kind === "tool");
-  return [...cats, ...toolItems].slice(0, limit);
+  const brasilHero = BRASIL_FEATURED_SLUGS.map((slug) =>
+    toolItems.find((item) => item.category === "brasil" && item.slug === slug),
+  ).filter((item): item is SearchItem => Boolean(item));
+  const heroSlugs = new Set(BRASIL_FEATURED_SLUGS as readonly string[]);
+  const otherFeatured = toolItems.filter(
+    (item) => item.featured && !(item.category === "brasil" && heroSlugs.has(item.slug)),
+  );
+  const rest = toolItems.filter(
+    (item) => !item.featured && !(item.category === "brasil" && heroSlugs.has(item.slug)),
+  );
+  return [...cats, ...brasilHero, ...otherFeatured, ...rest].slice(0, limit);
 }
 
 export function searchItems(

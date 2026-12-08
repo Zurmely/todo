@@ -1,16 +1,24 @@
 {
   "siteName": "Ferramentas",
-  "tagline": "Des outils en ligne qui s’exécutent dans votre navigateur.",
+  "tagline": "Outils brésiliens dans le navigateur.",
   "localFirst": "Tout s’exécute dans votre navigateur.",
-  "processedInBrowser": "Traité sur cet appareil.",
+  "processedInBrowser": "Prêt sur cet appareil.",
   "skipToContent": "Aller au contenu",
   "language": "Langue",
   "search": {
-    "placeholder": "Rechercher des outils…",
-    "shortcut": "Rechercher",
+    "placeholder": "Chercher CPF, PIX, PDF…",
+    "shortcut": "Chercher des outils",
     "empty": "Aucun outil trouvé.",
     "groupCategories": "Catégories",
-    "open": "Ouvrir la recherche"
+    "open": "Ouvrir la recherche",
+    "description": "Cherchez par nom ou document. Appuyez sur Ctrl K pour ouvrir.",
+    "emptyTitle": "Aucun outil avec ce nom",
+    "emptyHint": "Essayez CPF, CNPJ, PIX, boleto ou PDF. Les accents sont ignorés.",
+    "browseHint": "Tapez pour filtrer, ou choisissez une suggestion.",
+    "suggestions": "Suggestions",
+    "clear": "Effacer la recherche",
+    "popular": "À la une",
+    "results": "Résultats de recherche"
   },
   "nav": {
     "home": "Accueil",
@@ -31,9 +39,9 @@
   },
   "home": {
     "title": "Outils dans le navigateur",
-    "hero": "Déposez un fichier ou cherchez un outil. Le résultat s’affiche ici, dans le navigateur.",
+    "hero": "Générez CPF, CNPJ, PIX et boleto, compressez des images et éditez des PDF — sur cet appareil.",
     "ctaPrivacy": "Comment fonctionne la confidentialité",
-    "dropHint": "Déposez un fichier pour voir des catégories suggérées",
+    "dropHint": "Déposez un fichier pour voir la bonne catégorie",
     "mostUsed": "Les plus utilisées",
     "mostUsedEmpty": "Les outils les plus utilisés apparaissent ici une fois le catalogue publié.",
     "brasilShortcuts": "Raccourcis Brésil",
@@ -42,14 +50,26 @@
     "recentEmpty": "Les fichiers ouverts dans les outils apparaissent ici. Seuls le nom et la miniature sont enregistrés dans ce navigateur.",
     "recentClear": "Effacer les récents",
     "toolsCountOne": "1 outil",
-    "toolsCountOther": "{n} outils"
+    "toolsCountOther": "{n} outils",
+    "ctaSearch": "Chercher un outil",
+    "searchHint": "Essayez CPF, PIX, boleto ou compresser un PDF",
+    "brasilFeatured": "Outils brésiliens",
+    "brasilFeaturedLead": "CPF, CNPJ, PIX et boleto dans le navigateur.",
+    "categoriesLead": "Choisissez un groupe ou utilisez la recherche.",
+    "catalogSizeOne": "1 outil sur le site",
+    "catalogSizeOther": "{n} outils sur le site"
   },
   "category": {
     "empty": "Aucun outil dans cette catégorie pour le moment.",
-    "filter": "Filtrer par nom",
+    "filter": "Filtrer les outils de cette catégorie",
     "filterHintWhenSectioned": "Saisissez ci-dessus pour parcourir tous les outils de cette catégorie.",
     "featured": "À la une",
-    "all": "Tous"
+    "all": "Tous",
+    "emptyFilter": "Aucun outil ne correspond au filtre.",
+    "filterClear": "Effacer le filtre",
+    "filterCountSameOne": "1 outil",
+    "filterCountSameOther": "{n} outils",
+    "filterCountPartial": "{shown} sur {total} outils"
   },
   "tool": {
     "backToCategory": "Retour à la catégorie",
@@ -66,7 +86,8 @@
     "missing": "Outil introuvable.",
     "loadFailed": "Impossible de charger l’outil.",
     "featured": "À la une",
-    "limitationsTitle": "Limites"
+    "limitationsTitle": "Limites",
+    "localBadge": "Sur cet appareil"
   },
   "files": {
     "drop": "Déposez le fichier ici",
@@ -86,8 +107,9 @@
   },
   "notFound": {
     "title": "Page introuvable",
-    "body": "Cette adresse n’existe pas. Revenez à l’accueil ou cherchez un outil.",
-    "home": "Aller à l’accueil"
+    "body": "Cette page n’existe pas. Revenez à l’accueil ou cherchez un outil.",
+    "home": "Aller à l’accueil",
+    "search": "Chercher un outil"
   },
   "legal": {
     "privacyTitle": "Confidentialité",
@@ -99,5 +121,32 @@
   "brasilLimitations": [
     "Les numéros et documents générés sont aléatoires et destinés aux tests logiciels.",
     "La validation porte sur le format et les clés de contrôle, pas sur l’état civil."
+  ],
+  "breadcrumb": "Fil d’Ariane",
+  "searchSuggestions": [
+    {
+      "label": "CPF",
+      "query": "cpf"
+    },
+    {
+      "label": "CNPJ",
+      "query": "cnpj"
+    },
+    {
+      "label": "PIX",
+      "query": "pix"
+    },
+    {
+      "label": "Boleto",
+      "query": "boleto"
+    },
+    {
+      "label": "PDF",
+      "query": "pdf"
+    },
+    {
+      "label": "Image",
+      "query": "image"
+    }
   ]
 }

@@ -1,5 +1,7 @@
 import { Menu } from "lucide-react";
 
+import { CategoryIcon } from "@/components/site/CategoryIcon";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -8,11 +10,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import type { CategoryId } from "@/tools/types";
 
 export type MobileNavCategory = {
   id: string;
   label: string;
   href: string;
+  count?: number;
 };
 
 export function MobileNav({
@@ -47,9 +51,13 @@ export function MobileNav({
               <li key={category.id}>
                 <a
                   href={category.href}
-                  className="hover:bg-muted block rounded-lg px-2 py-2 text-sm"
+                  className="hover:bg-muted flex items-center gap-2 rounded-lg px-2 py-2 text-sm"
                 >
-                  {category.label}
+                  <CategoryIcon category={category.id as CategoryId} />
+                  <span className="min-w-0 flex-1">{category.label}</span>
+                  {typeof category.count === "number" ? (
+                    <Badge variant="secondary">{category.count}</Badge>
+                  ) : null}
                 </a>
               </li>
             ))}

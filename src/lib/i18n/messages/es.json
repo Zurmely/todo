@@ -1,16 +1,24 @@
 {
   "siteName": "Ferramentas",
-  "tagline": "Herramientas en línea que funcionan en tu navegador.",
+  "tagline": "Herramientas brasileñas en el navegador.",
   "localFirst": "Todo funciona en tu navegador.",
-  "processedInBrowser": "Procesado en este dispositivo.",
+  "processedInBrowser": "Listo en este aparato.",
   "skipToContent": "Ir al contenido",
   "language": "Idioma",
   "search": {
-    "placeholder": "Buscar herramientas…",
-    "shortcut": "Buscar",
+    "placeholder": "Buscar CPF, PIX, PDF…",
+    "shortcut": "Buscar herramientas",
     "empty": "No se encontraron herramientas.",
     "groupCategories": "Categorías",
-    "open": "Abrir búsqueda"
+    "open": "Abrir búsqueda",
+    "description": "Busca por nombre o documento. Pulsa Ctrl K para abrir.",
+    "emptyTitle": "Ninguna herramienta con ese nombre",
+    "emptyHint": "Prueba CPF, CNPJ, PIX, boleto o PDF. La búsqueda ignora acentos.",
+    "browseHint": "Escribe para filtrar o elige una sugerencia.",
+    "suggestions": "Sugerencias",
+    "clear": "Borrar búsqueda",
+    "popular": "Destacadas",
+    "results": "Resultados de búsqueda"
   },
   "nav": {
     "home": "Inicio",
@@ -31,9 +39,9 @@
   },
   "home": {
     "title": "Herramientas en el navegador",
-    "hero": "Suelta un archivo o busca una herramienta. El resultado aparece aquí, en el navegador.",
+    "hero": "Genera CPF, CNPJ, PIX y boleto, comprime imágenes y edita PDFs — en este dispositivo.",
     "ctaPrivacy": "Cómo funciona la privacidad",
-    "dropHint": "Suelta un archivo para ver categorías sugeridas",
+    "dropHint": "Suelta un archivo para ver la categoría adecuada",
     "mostUsed": "Más usadas",
     "mostUsedEmpty": "Las herramientas más usadas aparecen aquí cuando el catálogo esté publicado.",
     "brasilShortcuts": "Atajos Brasil",
@@ -42,14 +50,26 @@
     "recentEmpty": "Los archivos que abras en las herramientas aparecen aquí. Solo se guardan el nombre y la miniatura en este navegador.",
     "recentClear": "Borrar recientes",
     "toolsCountOne": "1 herramienta",
-    "toolsCountOther": "{n} herramientas"
+    "toolsCountOther": "{n} herramientas",
+    "ctaSearch": "Buscar herramienta",
+    "searchHint": "Prueba CPF, PIX, boleto o comprimir PDF",
+    "brasilFeatured": "Herramientas brasileñas",
+    "brasilFeaturedLead": "CPF, CNPJ, PIX y boleto en el navegador.",
+    "categoriesLead": "Elige un grupo o usa la búsqueda.",
+    "catalogSizeOne": "1 herramienta en el sitio",
+    "catalogSizeOther": "{n} herramientas en el sitio"
   },
   "category": {
     "empty": "Aún no hay herramientas en esta categoría.",
-    "filter": "Filtrar por nombre",
+    "filter": "Filtrar herramientas de esta categoría",
     "filterHintWhenSectioned": "Escribe arriba para buscar en todas las herramientas de esta categoría.",
     "featured": "Destacadas",
-    "all": "Todas"
+    "all": "Todas",
+    "emptyFilter": "Ninguna herramienta coincide con el filtro.",
+    "filterClear": "Borrar filtro",
+    "filterCountSameOne": "1 herramienta",
+    "filterCountSameOther": "{n} herramientas",
+    "filterCountPartial": "{shown} de {total} herramientas"
   },
   "tool": {
     "backToCategory": "Volver a la categoría",
@@ -66,7 +86,8 @@
     "missing": "Herramienta no encontrada.",
     "loadFailed": "No se pudo cargar la herramienta.",
     "featured": "Destacada",
-    "limitationsTitle": "Limitaciones"
+    "limitationsTitle": "Limitaciones",
+    "localBadge": "En este aparato"
   },
   "files": {
     "drop": "Suelta el archivo aquí",
@@ -86,8 +107,9 @@
   },
   "notFound": {
     "title": "Página no encontrada",
-    "body": "Esta ruta no existe. Vuelve al inicio o busca una herramienta.",
-    "home": "Ir al inicio"
+    "body": "Esta página no existe. Vuelve al inicio o busca una herramienta.",
+    "home": "Ir al inicio",
+    "search": "Buscar herramienta"
   },
   "legal": {
     "privacyTitle": "Privacidad",
@@ -99,5 +121,32 @@
   "brasilLimitations": [
     "Los números y documentos generados son aleatorios y sirven para pruebas de software.",
     "La validación cubre formato y dígitos verificadores, no registros civiles."
+  ],
+  "breadcrumb": "Navegación",
+  "searchSuggestions": [
+    {
+      "label": "CPF",
+      "query": "cpf"
+    },
+    {
+      "label": "CNPJ",
+      "query": "cnpj"
+    },
+    {
+      "label": "PIX",
+      "query": "pix"
+    },
+    {
+      "label": "Boleto",
+      "query": "boleto"
+    },
+    {
+      "label": "PDF",
+      "query": "pdf"
+    },
+    {
+      "label": "Imagen",
+      "query": "imagen"
+    }
   ]
 }

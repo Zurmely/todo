@@ -1,5 +1,9 @@
 ---
+import Breadcrumbs from "@/components/site/Breadcrumbs.astro";
+import { CategoryIcon } from "@/components/site/CategoryIcon";
+import { Badge } from "@/components/ui/badge";
 import { getCategory } from "@/lib/categories";
+import { titleDescriptionDuplicate } from "@/lib/copy";
 import {
   defaultLocale,
   loadCategoryCopy,
@@ -22,21 +26,27 @@ const category = getCategory(tool.category);
 const categoryLabel = category
   ? (categoryCopy[category.id]?.label ?? category.label)
   : undefined;
+const intro = titleDescriptionDuplicate(tool.title, tool.description)
+  ? undefined
+  : tool.description.trim() || undefined;
 ---
 
-<header class="space-y-3">
-  {
-    category ? (
-      <a
-        class="text-muted-foreground text-sm hover:underline"
-        href={localizePath(`/${category.slug}`, locale)}
-      >
-        {messages.tool.backToCategory}: {categoryLabel}
-      </a>
-    ) : null
-  }
+<header class="space-y-4">
+  <Breadcrumbs
+    label={messages.breadcrumb}
+    items={[
+      { href: localizePath("/", locale), label: messages.nav.home },
+      ...(category
+        ? [{ href: localizePath(`/${category.slug}`, locale), label: categoryLabel ?? category.label }]
+        : []),
+      { label: tool.title },
+    ]}
+  />
   <div class="flex flex-wrap items-center gap-2">
+    {category ? <CategoryIcon category={category.id} variant="well" /> : null}
     <h1 class="font-heading text-3xl font-semibold tracking-tight">{tool.title}</h1>
+    {categoryLabel ? <Badge variant="outline">{categoryLabel}</Badge> : null}
+    {tool.fileInput ? <Badge variant="outline">{messages.tool.localBadge}</Badge> : null}
   </div>
-  <p class="text-muted-foreground max-w-2xl text-base">{tool.description}</p>
+  {intro ? <p class="text-muted-foreground max-w-2xl text-base">{intro}</p> : null}
 </header>
