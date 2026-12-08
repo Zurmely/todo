@@ -17,12 +17,12 @@ export function LimitationsSection({ items, title = "Limitações" }: Limitation
   if (!items.length) return null;
 
   return (
-    <Card className="bg-muted/30 ring-foreground/10">
-      <CardHeader className="pb-0">
-        <CardTitle className="text-base font-medium">{title}</CardTitle>
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <ul className="text-muted-foreground list-disc space-y-1.5 pl-4 text-sm">
+        <ul className="text-muted-foreground flex list-disc flex-col gap-2 pl-4 text-sm leading-relaxed">
           {items.map((item) => (
             <li key={item}>{item}</li>
           ))}
