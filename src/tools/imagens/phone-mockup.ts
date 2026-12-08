@@ -10,5 +10,5 @@ export const phoneMockup = defineImagensTool({
   keywords: ["phone", "mockup"],
   aliases: ["phone mockup"],
   kind: "mockup-phone",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/PhoneMockup.tsx"),
 });

@@ -10,5 +10,5 @@ export const imageFilters = defineImagensTool({
   keywords: ["image", "filters"],
   aliases: ["image filters"],
   kind: "filters-hub",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageFilters.tsx"),
 });

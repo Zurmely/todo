@@ -10,5 +10,5 @@ export const imageMetadata = defineImagensTool({
   keywords: ["image", "metadata"],
   aliases: ["metadados da imagem"],
   kind: "metadata",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageMetadata.tsx"),
 });

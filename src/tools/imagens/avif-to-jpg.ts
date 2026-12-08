@@ -10,5 +10,5 @@ export const avifToJpg = defineImagensTool({
   keywords: ["avif", "to", "jpg"],
   aliases: ["avif para jpg"],
   kind: "format-pair",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/AvifToJpg.tsx"),
 });

@@ -11,5 +11,5 @@ export const thresholdImage = defineImagensTool({
   aliases: ["threshold image"],
   kind: "effect",
   effect: "threshold",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ThresholdImage.tsx"),
 });

@@ -11,5 +11,5 @@ export const duotoneGenerator = defineImagensTool({
   aliases: ["duotone generator"],
   kind: "effect",
   effect: "duotone",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/DuotoneGenerator.tsx"),
 });

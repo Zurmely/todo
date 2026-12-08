@@ -10,5 +10,5 @@ export const imageToBase64 = defineImagensTool({
   keywords: ["image", "to", "base64"],
   aliases: ["imagem para base64"],
   kind: "base64",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageToBase64.tsx"),
 });

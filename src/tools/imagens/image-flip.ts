@@ -10,5 +10,5 @@ export const imageFlip = defineImagensTool({
   keywords: ["image", "flip"],
   aliases: ["espelhar imagem"],
   kind: "flip",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageFlip.tsx"),
 });

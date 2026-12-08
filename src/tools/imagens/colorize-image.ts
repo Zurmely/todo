@@ -11,5 +11,5 @@ export const colorizeImage = defineImagensTool({
   aliases: ["colorize image"],
   kind: "effect",
   effect: "colorize",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ColorizeImage.tsx"),
 });

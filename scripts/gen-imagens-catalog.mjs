@@ -42,6 +42,7 @@ const SLUGS = [
   "gif-to-png",
   "grayscale-image",
   "halftone-generator",
+  "hue-shift",
   "image-border",
   "image-color-blindness",
   "image-combine",
@@ -72,6 +73,7 @@ const SLUGS = [
   "jpg-to-png",
   "jpg-to-webp",
   "laptop-mockup",
+  "meme-generator",
   "noise-texture-generator",
   "pdf-to-images",
   "phone-mockup",
@@ -90,6 +92,9 @@ const SLUGS = [
   "screenshot-stitch-vertical",
   "screenshot-studio",
   "sepia-filter",
+  "signature-extractor",
+  "sprite-sheet-generator",
+  "svg-to-png",
   "sharpen-image",
   "solarize-image",
   "threshold-image",
@@ -140,6 +145,11 @@ function kindFor(slug) {
   if (slug === "image-rotate") return "rotate";
   if (slug === "image-flip") return "flip";
   if (slug.startsWith("batch-")) return slug;
+  if (slug === "svg-to-png") return "convert";
+  if (slug === "hue-shift") return "transform";
+  if (slug === "meme-generator") return "watermark";
+  if (slug === "signature-extractor") return "remove-bg";
+  if (slug === "sprite-sheet-generator") return "contact-sheet";
   if (slug.endsWith("-to-png") || slug.endsWith("-to-jpg") || slug.endsWith("-to-webp"))
     return "format-pair";
   if (slug === "images-to-pdf") return "images-to-pdf";
@@ -282,6 +292,18 @@ for (const slug of SLUGS) {
   const kindLine = `\n  kind: "${kind}",${extra}`;
 
   const pascal = pascalIsland(slug);
+  const islandDir = path.join(root, "src/components/tools/imagens");
+  fs.mkdirSync(islandDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(islandDir, `${pascal}.tsx`),
+    `import { ImagensToolApp } from "./ImagensToolApp";
+
+/** Client island — ${title} */
+export default function ${pascal}() {
+  return <ImagensToolApp slug="${slug}" />;
+}
+`,
+  );
   fs.writeFileSync(
     toolPath,
     `import { defineImagensTool } from "./define";
@@ -295,7 +317,7 @@ export const ${exportName} = defineImagensTool({
   fileInput: ${kind !== "placeholder" && kind !== "background" && kind !== "noise-texture"},
   keywords: ["${slug.replace(/-/g, '", "')}"],
   aliases: ["${title.toLowerCase()}"],${kindLine}
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/${pascal}.tsx"),
 });
 `,
   );

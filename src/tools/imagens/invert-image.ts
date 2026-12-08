@@ -11,5 +11,5 @@ export const invertImage = defineImagensTool({
   aliases: ["invert image"],
   kind: "effect",
   effect: "invert",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/InvertImage.tsx"),
 });

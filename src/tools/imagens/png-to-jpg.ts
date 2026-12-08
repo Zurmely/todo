@@ -10,5 +10,5 @@ export const pngToJpg = defineImagensTool({
   keywords: ["png", "to", "jpg"],
   aliases: ["png para jpg"],
   kind: "format-pair",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/PngToJpg.tsx"),
 });

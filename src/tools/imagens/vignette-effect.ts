@@ -11,5 +11,5 @@ export const vignetteEffect = defineImagensTool({
   aliases: ["vignette effect"],
   kind: "effect",
   effect: "vignette",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/VignetteEffect.tsx"),
 });

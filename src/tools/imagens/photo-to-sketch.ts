@@ -11,5 +11,5 @@ export const photoToSketch = defineImagensTool({
   aliases: ["photo to sketch"],
   kind: "effect",
   effect: "sketch",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/PhotoToSketch.tsx"),
 });

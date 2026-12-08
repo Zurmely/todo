@@ -10,5 +10,5 @@ export const browserMockup = defineImagensTool({
   keywords: ["browser", "mockup"],
   aliases: ["browser mockup"],
   kind: "mockup-browser",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BrowserMockup.tsx"),
 });

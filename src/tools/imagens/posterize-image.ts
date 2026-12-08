@@ -11,5 +11,5 @@ export const posterizeImage = defineImagensTool({
   aliases: ["posterize image"],
   kind: "effect",
   effect: "posterize",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/PosterizeImage.tsx"),
 });

@@ -10,5 +10,5 @@ export const imagesToPdf = defineImagensTool({
   keywords: ["images", "to", "pdf"],
   aliases: ["imagens para pdf"],
   kind: "images-to-pdf",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImagesToPdf.tsx"),
 });

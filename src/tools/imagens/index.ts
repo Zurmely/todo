@@ -29,8 +29,8 @@ import { gammaCorrection } from "./gamma-correction";
 import { gifMaker } from "./gif-maker";
 import { gifToPng } from "./gif-to-png";
 import { grayscaleImage } from "./grayscale-image";
-import { hueShift } from "./hue-shift";
 import { halftoneGenerator } from "./halftone-generator";
+import { hueShift } from "./hue-shift";
 import { imageBorder } from "./image-border";
 import { imageColorBlindness } from "./image-color-blindness";
 import { imageCombine } from "./image-combine";
@@ -43,7 +43,6 @@ import { imageEffects } from "./image-effects";
 import { imageFilters } from "./image-filters";
 import { imageFlip } from "./image-flip";
 import { imageMetadata } from "./image-metadata";
-import { memeGenerator } from "./meme-generator";
 import { imageOptimizer } from "./image-optimizer";
 import { imagePalette } from "./image-palette";
 import { imagePixelate } from "./image-pixelate";
@@ -62,6 +61,7 @@ import { invertImage } from "./invert-image";
 import { jpgToPng } from "./jpg-to-png";
 import { jpgToWebp } from "./jpg-to-webp";
 import { laptopMockup } from "./laptop-mockup";
+import { memeGenerator } from "./meme-generator";
 import { noiseTextureGenerator } from "./noise-texture-generator";
 import { pdfToImages } from "./pdf-to-images";
 import { phoneMockup } from "./phone-mockup";
@@ -79,10 +79,10 @@ import { roundedCorners } from "./rounded-corners";
 import { screenshotStitchHorizontal } from "./screenshot-stitch-horizontal";
 import { screenshotStitchVertical } from "./screenshot-stitch-vertical";
 import { screenshotStudio } from "./screenshot-studio";
+import { sepiaFilter } from "./sepia-filter";
 import { signatureExtractor } from "./signature-extractor";
 import { spriteSheetGenerator } from "./sprite-sheet-generator";
 import { svgToPng } from "./svg-to-png";
-import { sepiaFilter } from "./sepia-filter";
 import { sharpenImage } from "./sharpen-image";
 import { solarizeImage } from "./solarize-image";
 import { thresholdImage } from "./threshold-image";
@@ -139,7 +139,6 @@ export const imagensTools: ToolDefinition[] = [
   imageFilters,
   imageFlip,
   imageMetadata,
-  memeGenerator,
   imageOptimizer,
   imagePalette,
   imagePixelate,
@@ -158,6 +157,7 @@ export const imagensTools: ToolDefinition[] = [
   jpgToPng,
   jpgToWebp,
   laptopMockup,
+  memeGenerator,
   noiseTextureGenerator,
   pdfToImages,
   phoneMockup,
@@ -175,10 +175,10 @@ export const imagensTools: ToolDefinition[] = [
   screenshotStitchHorizontal,
   screenshotStitchVertical,
   screenshotStudio,
+  sepiaFilter,
   signatureExtractor,
   spriteSheetGenerator,
   svgToPng,
-  sepiaFilter,
   sharpenImage,
   solarizeImage,
   thresholdImage,

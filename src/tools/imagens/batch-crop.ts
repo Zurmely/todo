@@ -10,5 +10,5 @@ export const batchCrop = defineImagensTool({
   keywords: ["batch", "crop"],
   aliases: ["batch crop"],
   kind: "batch-crop",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BatchCrop.tsx"),
 });

@@ -10,5 +10,5 @@ export const gifMaker = defineImagensTool({
   keywords: ["gif", "maker"],
   aliases: ["criador de gif"],
   kind: "gif-maker",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/GifMaker.tsx"),
 });

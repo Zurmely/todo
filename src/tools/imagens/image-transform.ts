@@ -10,5 +10,5 @@ export const imageTransform = defineImagensTool({
   keywords: ["image", "transform"],
   aliases: ["image transform"],
   kind: "transform",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageTransform.tsx"),
 });

@@ -10,5 +10,5 @@ export const gifToPng = defineImagensTool({
   keywords: ["gif", "to", "png"],
   aliases: ["gif to png"],
   kind: "format-pair",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/GifToPng.tsx"),
 });

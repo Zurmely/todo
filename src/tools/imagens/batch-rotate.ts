@@ -10,5 +10,5 @@ export const batchRotate = defineImagensTool({
   keywords: ["batch", "rotate"],
   aliases: ["batch rotate"],
   kind: "batch-rotate",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BatchRotate.tsx"),
 });

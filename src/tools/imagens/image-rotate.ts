@@ -10,5 +10,5 @@ export const imageRotate = defineImagensTool({
   keywords: ["image", "rotate"],
   aliases: ["girar imagem"],
   kind: "rotate",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageRotate.tsx"),
 });

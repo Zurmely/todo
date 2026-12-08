@@ -10,5 +10,5 @@ export const avifToPng = defineImagensTool({
   keywords: ["avif", "to", "png"],
   aliases: ["avif para png"],
   kind: "format-pair",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/AvifToPng.tsx"),
 });

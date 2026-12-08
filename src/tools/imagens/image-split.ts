@@ -10,5 +10,5 @@ export const imageSplit = defineImagensTool({
   keywords: ["image", "split"],
   aliases: ["image split"],
   kind: "split",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageSplit.tsx"),
 });

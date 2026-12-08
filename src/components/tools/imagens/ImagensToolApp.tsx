@@ -30,12 +30,22 @@ import {
   type ImageOutputFormat,
 } from "@/lib/client/image";
 import { downloadBlob } from "@/lib/client/download";
+import { readAsArrayBuffer } from "@/lib/client/file";
+import {
+  simulateColorBlindness,
+  type ColorBlindMode,
+} from "@/lib/imagens/color-blindness";
 import { applyEffect, applyVignette, removeNearColorBackground, type EffectId } from "@/lib/imagens/effects";
+import { encodeGif } from "@/lib/imagens/gif-encode";
 import { FORMAT_PAIR_OUTPUT } from "@/lib/imagens/format-pairs";
+import { shiftHueOnImageData } from "@/lib/imagens/hue-shift";
 import {
   canvasToJpegBytes,
   embedJpegInPdf,
 } from "@/lib/imagens/images-to-pdf";
+import { extractPalette, type PaletteColor } from "@/lib/imagens/palette";
+import { stitchCanvases } from "@/lib/imagens/stitch";
+import { pdfPagesToImages } from "@/lib/pdf/export-images";
 import { imagensKinds } from "@/tools/imagens/kinds";
 import { ptBR } from "@/lib/i18n/pt-BR";
 
@@ -85,6 +95,16 @@ function Workspace({
   const [base64Out, setBase64Out] = React.useState("");
   const [dimensions, setDimensions] = React.useState<string>("");
   const [batchFiles, setBatchFiles] = React.useState<File[]>([]);
+  const [file2, setFile2] = React.useState<File | null>(null);
+  const [preview2, setPreview2] = React.useState<string | null>(null);
+  const [palette, setPalette] = React.useState<PaletteColor[]>([]);
+  const [cbMode, setCbMode] = React.useState<ColorBlindMode>("protanopia");
+  const [hueDeg, setHueDeg] = React.useState(45);
+  const [dpiPx, setDpiPx] = React.useState("1920");
+  const [dpiIn, setDpiIn] = React.useState("6");
+  const [gifDelay, setGifDelay] = React.useState(20);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [webcamOn, setWebcamOn] = React.useState(false);
 
   React.useEffect(() => {
     if (!file) {
@@ -95,17 +115,65 @@ function Workspace({
   }, [file]);
 
   const needsFile =
-    kind !== "placeholder" && kind !== "background" && kind !== "noise-texture";
+    kind !== "placeholder" &&
+    kind !== "background" &&
+    kind !== "noise-texture" &&
+    kind !== "webcam";
+
+  const needsSecondFile =
+    kind === "combine" ||
+    kind === "compare" ||
+    slug.includes("stitch");
+
+  const dropAccept =
+    kind === "pdf-to-images"
+      ? "application/pdf"
+      : kind === "svg-to-png"
+        ? "image/svg+xml,.svg"
+        : "image/*";
+
+  React.useEffect(() => {
+    if (!file2) {
+      setPreview2(null);
+      return;
+    }
+    void readFileAsDataUrl(file2).then(setPreview2).catch(() => setPreview2(null));
+  }, [file2]);
+
+  React.useEffect(() => {
+    if (!webcamOn || kind !== "webcam") return;
+    let stream: MediaStream | null = null;
+    void navigator.mediaDevices
+      .getUserMedia({ video: { facingMode: "user" } })
+      .then((s) => {
+        stream = s;
+        if (videoRef.current) {
+          videoRef.current.srcObject = s;
+          void videoRef.current.play();
+        }
+      })
+      .catch(() => toast.error("Não foi possível acessar a webcam."));
+    return () => {
+      stream?.getTracks().forEach((t) => t.stop());
+    };
+  }, [webcamOn, kind]);
 
   const onFiles = (files: File[]) => {
-    if (kind.startsWith("batch-")) {
+    if (
+      kind.startsWith("batch-") ||
+      kind === "gif-maker" ||
+      kind === "contact-sheet"
+    ) {
       setBatchFiles(files);
+      if (files[0]) setFile(files[0]);
       return;
     }
     setFile(files[0] ?? null);
     if (files[0]) {
-      setWidth(String(0));
-      setHeight(String(0));
+      void fileToCanvas(files[0]).then((c) => {
+        setWidth(String(c.width));
+        setHeight(String(c.height));
+      });
     }
   };
 
@@ -167,9 +235,86 @@ function Workspace({
 
   const handlePrimary = async () => {
     if (kind === "pdf-to-images") {
-      toast.error(
-        "PDF para imagens depende do módulo PDF da plataforma. Em breve neste catálogo.",
-      );
+      if (!file) {
+        toast.error(ptBR.tool.emptyInput);
+        return;
+      }
+      setBusy(true);
+      try {
+        const buffer = await readAsArrayBuffer(file);
+        const pages = await pdfPagesToImages(buffer, "png", 2);
+        pages.forEach((blob, i) => {
+          downloadBlob(`pagina-${i + 1}.png`, blob);
+        });
+        toast.success(ptBR.tool.done);
+      } catch {
+        toast.error(ptBR.tool.error);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
+    if (kind === "webcam") {
+      const video = videoRef.current;
+      if (!video || video.videoWidth === 0) {
+        toast.error("Ative a webcam e aguarde a pré-visualização.");
+        return;
+      }
+      setBusy(true);
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext("2d")?.drawImage(video, 0, 0);
+        await downloadFromCanvas(canvas, "image/jpeg");
+        toast.success(ptBR.tool.done);
+      } catch {
+        toast.error(ptBR.tool.error);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
+    if (kind === "gif-maker") {
+      const sources = batchFiles.length > 0 ? batchFiles : file ? [file] : [];
+      if (sources.length < 2) {
+        toast.error("Selecione pelo menos dois quadros (imagens).");
+        return;
+      }
+      setBusy(true);
+      try {
+        const canvases = await Promise.all(sources.map((f) => fileToCanvas(f)));
+        const w = Math.min(...canvases.map((c) => c.width));
+        const h = Math.min(...canvases.map((c) => c.height));
+        const frames = canvases.map((c) => {
+          const sized = resizeCanvas(c, w, h);
+          const ctx = sized.getContext("2d")!;
+          const rgba = ctx.getImageData(0, 0, w, h).data;
+          return { width: w, height: h, rgba, delayCs: gifDelay };
+        });
+        const gif = encodeGif(frames);
+        downloadBlob("animacao.gif", gif);
+        toast.success(ptBR.tool.done);
+      } catch {
+        toast.error(ptBR.tool.error);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
+    if (kind === "dpi-calculator") {
+      const px = Number(dpiPx) || 0;
+      const inches = Number(dpiIn) || 0;
+      if (px <= 0 || inches <= 0) {
+        toast.error("Informe pixels e polegadas válidos.");
+        return;
+      }
+      const dpi = Math.round(px / inches);
+      const cm = inches * 2.54;
+      setDimensions(`${dpi} DPI — ${px} px em ${inches}" (${cm.toFixed(2)} cm de largura)`);
       return;
     }
 
@@ -231,6 +376,26 @@ function Workspace({
       return;
     }
 
+    if (kind === "palette") {
+      if (!file) {
+        toast.error(ptBR.tool.emptyInput);
+        return;
+      }
+      const canvas = await fileToCanvas(file);
+      const ctx = canvas.getContext("2d")!;
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      setPalette(extractPalette(data));
+      return;
+    }
+
+    if (kind === "compare") {
+      if (!file || !file2) {
+        toast.error("Envie duas imagens para comparar.");
+        return;
+      }
+      return;
+    }
+
     if (kind === "dimensions" || kind === "exif-viewer" || kind === "metadata") {
       if (!file) {
         toast.error(ptBR.tool.emptyInput);
@@ -272,6 +437,17 @@ function Workspace({
             out = resizeCanvas(canvas, Number(width), Number(height));
           } else if (kind === "batch-rotate") {
             out = rotateCanvas(canvas, Number(rotateDeg) || 90);
+          } else if (kind === "batch-crop") {
+            const size = Math.min(canvas.width, canvas.height, Number(width) || canvas.width);
+            const x = Math.floor((canvas.width - size) / 2);
+            const y = Math.floor((canvas.height - size) / 2);
+            const c = document.createElement("canvas");
+            c.width = size;
+            c.height = size;
+            c.getContext("2d")?.drawImage(canvas, x, y, size, size, 0, 0, size, size);
+            out = c;
+          } else if (kind === "batch-compress" || kind === "batch-convert") {
+            // export below
           }
           const outFmt =
             kind === "batch-convert" || kind === "format-pair"
@@ -349,6 +525,43 @@ function Workspace({
       if (kind === "flip") {
         out = flipCanvas(canvas, true, false);
         return canvasToBlob(out, { type: format, quality: quality / 100 });
+      }
+      if (kind === "color-blindness") {
+        const ctx = out.getContext("2d")!;
+        const data = ctx.getImageData(0, 0, out.width, out.height);
+        simulateColorBlindness(data, cbMode);
+        ctx.putImageData(data, 0, 0);
+        return canvasToBlob(out, { type: format, quality: quality / 100 });
+      }
+      if (kind === "transform" && slug === "hue-shift") {
+        const ctx = out.getContext("2d")!;
+        const data = ctx.getImageData(0, 0, out.width, out.height);
+        shiftHueOnImageData(data, hueDeg);
+        ctx.putImageData(data, 0, 0);
+        return canvasToBlob(out, { type: format, quality: quality / 100 });
+      }
+      if (kind === "contact-sheet") {
+        const files = batchFiles.length ? batchFiles : file ? [file] : [];
+        if (files.length === 0) return new Blob();
+        const cols = Math.ceil(Math.sqrt(files.length));
+        const thumbs = await Promise.all(files.map((f) => fileToCanvas(f)));
+        const cell = 160;
+        const rows = Math.ceil(files.length / cols);
+        const sheet = document.createElement("canvas");
+        sheet.width = cols * cell;
+        sheet.height = rows * cell;
+        const sctx = sheet.getContext("2d")!;
+        sctx.fillStyle = "#f8fafc";
+        sctx.fillRect(0, 0, sheet.width, sheet.height);
+        thumbs.forEach((c, i) => {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const scale = Math.min(cell / c.width, cell / c.height);
+          const tw = c.width * scale;
+          const th = c.height * scale;
+          sctx.drawImage(c, col * cell + (cell - tw) / 2, row * cell + (cell - th) / 2, tw, th);
+        });
+        return canvasToBlob(sheet, { type: "image/png" });
       }
       if (kind === "remove-metadata" || kind === "remove-metadata") {
         return exportCanvas(out, { type: format, quality: quality / 100 });
@@ -440,8 +653,14 @@ function Workspace({
         return new Blob();
       }
       if (kind === "combine" || kind.includes("stitch")) {
-        toast.info("Use duas imagens em sequência; a primeira define a base.");
-        return canvasToBlob(out, { type: "image/png" });
+        if (!file2) {
+          toast.error("Envie a segunda imagem.");
+          return new Blob();
+        }
+        const second = await fileToCanvas(file2);
+        const direction = slug.includes("vertical") ? "vertical" : "horizontal";
+        const stitched = stitchCanvases(out, second, direction);
+        return canvasToBlob(stitched, { type: "image/png" });
       }
       if (kind === "effect" && effect) {
         const id = effect as EffectId;
@@ -481,8 +700,18 @@ function Workspace({
         return new Blob();
       }
       if (kind === "ico") {
-        const small = resizeCanvas(out, 64, 64);
-        return canvasToBlob(small, { type: "image/png" });
+        const sizes =
+          slug === "app-icon-generator"
+            ? [16, 32, 48, 64, 128, 256]
+            : slug === "favicon-generator"
+              ? [16, 32, 48]
+              : [64];
+        for (const s of sizes) {
+          const small = resizeCanvas(out, s, s);
+          const b = await canvasToBlob(small, { type: "image/png" });
+          downloadBlob(`icone-${s}.png`, b);
+        }
+        return new Blob();
       }
       return canvasToBlob(out, { type: format, quality: quality / 100 });
     });
@@ -492,18 +721,63 @@ function Workspace({
     <div className="space-y-6">
       <p className="text-muted-foreground text-sm">{ptBR.tool.localNotice}</p>
 
-      {needsFile ? (
-        <DropZone accept="image/*" multiple={kind.startsWith("batch-")} onFiles={onFiles} />
+      {kind === "webcam" ? (
+        <Card>
+          <CardContent className="space-y-4 pt-6">
+            <video
+              ref={videoRef}
+              className="mx-auto max-h-80 rounded-md bg-muted"
+              playsInline
+              muted
+            />
+            {!webcamOn ? (
+              <Button type="button" onClick={() => setWebcamOn(true)}>
+                Ativar webcam
+              </Button>
+            ) : null}
+          </CardContent>
+        </Card>
       ) : null}
 
-      {preview ? (
+      {needsFile ? (
+        <DropZone
+          accept={dropAccept}
+          multiple={
+            kind.startsWith("batch-") ||
+            kind === "gif-maker" ||
+            kind === "contact-sheet"
+          }
+          onFiles={onFiles}
+        />
+      ) : null}
+
+      {needsSecondFile ? (
+        <DropZone
+          accept="image/*"
+          label="Segunda imagem"
+          onFiles={(files) => setFile2(files[0] ?? null)}
+        />
+      ) : null}
+
+      {preview || preview2 ? (
         <Card>
-          <CardContent className="pt-6">
-            <img
-              src={preview}
-              alt="Pré-visualização"
-              className="mx-auto max-h-80 rounded-md object-contain"
-            />
+          <CardContent
+            className={`grid gap-4 pt-6 ${kind === "compare" && preview2 ? "sm:grid-cols-2" : ""}`}
+          >
+            {preview ? (
+              <img
+                src={preview}
+                alt="Pré-visualização"
+                className="mx-auto max-h-80 rounded-md object-contain"
+              />
+            ) : null}
+            {preview2 ? (
+              <img
+                src={preview2}
+                alt="Segunda imagem"
+                className="mx-auto max-h-80 rounded-md object-contain"
+              />
+            ) : null}
           </CardContent>
         </Card>
       ) : null}
@@ -555,6 +829,74 @@ function Workspace({
                 </Select>
               </MotionField>
             </>
+          )}
+
+          {(kind === "crop" || kind === "batch-crop") && (
+            <>
+              <MotionField label="Largura do recorte (px)">
+                <Input value={width} onChange={(e) => setWidth(e.target.value)} inputMode="numeric" />
+              </MotionField>
+              <MotionField label="Altura do recorte (px)">
+                <Input value={height} onChange={(e) => setHeight(e.target.value)} inputMode="numeric" />
+              </MotionField>
+            </>
+          )}
+
+          {kind === "format-pair" && (
+            <MotionField label="Formato de saída">
+              <p className="text-muted-foreground text-sm">
+                {(FORMAT_PAIR_OUTPUT[slug] ?? "image/png").replace("image/", "").toUpperCase()}
+              </p>
+            </MotionField>
+          )}
+
+          {kind === "color-blindness" && (
+            <MotionField label="Simulação">
+              <Select value={cbMode} onValueChange={(v) => setCbMode(v as ColorBlindMode)}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="protanopia">Protanopia</SelectItem>
+                  <SelectItem value="deuteranopia">Deuteranopia</SelectItem>
+                  <SelectItem value="tritanopia">Tritanopia</SelectItem>
+                </SelectContent>
+              </Select>
+            </MotionField>
+          )}
+
+          {slug === "hue-shift" && (
+            <MotionField label={`Rotação de matiz (${hueDeg}°)`}>
+              <Slider
+                value={[hueDeg]}
+                min={-180}
+                max={180}
+                step={1}
+                onValueChange={([v]) => setHueDeg(v ?? hueDeg)}
+              />
+            </MotionField>
+          )}
+
+          {kind === "dpi-calculator" && (
+            <>
+              <MotionField label="Pixels (largura)">
+                <Input value={dpiPx} onChange={(e) => setDpiPx(e.target.value)} inputMode="numeric" />
+              </MotionField>
+              <MotionField label="Polegadas">
+                <Input value={dpiIn} onChange={(e) => setDpiIn(e.target.value)} inputMode="decimal" />
+              </MotionField>
+            </>
+          )}
+
+          {kind === "gif-maker" && (
+            <MotionField label={`Atraso entre quadros (${gifDelay} cs)`}>
+              <Slider
+                value={[gifDelay]}
+                min={5}
+                max={100}
+                onValueChange={([v]) => setGifDelay(v ?? gifDelay)}
+              />
+            </MotionField>
           )}
 
           {(kind === "resize" || kind === "batch-resize") && (
@@ -664,8 +1006,35 @@ function Workspace({
         </ResultPanel>
       ) : null}
 
+      {palette.length > 0 ? (
+        <ResultPanel title="Paleta">
+          <div className="flex flex-wrap gap-2">
+            {palette.map((c) => (
+              <div key={c.hex} className="flex items-center gap-2 text-sm">
+                <span
+                  className="inline-block size-8 rounded border"
+                  style={{ backgroundColor: c.hex }}
+                />
+                <span className="font-mono">{c.hex}</span>
+                <span className="text-muted-foreground">
+                  {Math.round(c.weight * 100)}%
+                </span>
+              </div>
+            ))}
+          </div>
+        </ResultPanel>
+      ) : null}
+
       <Button type="button" disabled={busy} onClick={() => void handlePrimary()}>
-        {busy ? "Processando…" : kind === "viewer" ? "Pronto" : "Gerar download"}
+        {busy
+          ? "Processando…"
+          : kind === "viewer" || kind === "compare"
+            ? "Atualizar"
+            : kind === "webcam"
+              ? "Capturar foto"
+              : kind === "palette" || kind === "dpi-calculator"
+                ? "Calcular"
+                : "Gerar download"}
       </Button>
     </div>
   );

@@ -10,5 +10,5 @@ export const faviconGenerator = defineImagensTool({
   keywords: ["favicon", "generator"],
   aliases: ["favicon generator"],
   kind: "ico",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/FaviconGenerator.tsx"),
 });

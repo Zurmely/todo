@@ -10,5 +10,5 @@ export const roundedCorners = defineImagensTool({
   keywords: ["rounded", "corners"],
   aliases: ["rounded corners"],
   kind: "rounded",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/RoundedCorners.tsx"),
 });

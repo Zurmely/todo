@@ -10,5 +10,5 @@ export const screenshotStitchVertical = defineImagensTool({
   keywords: ["screenshot", "stitch", "vertical"],
   aliases: ["screenshot stitch vertical"],
   kind: "combine",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ScreenshotStitchVertical.tsx"),
 });

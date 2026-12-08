@@ -11,5 +11,5 @@ export const halftoneGenerator = defineImagensTool({
   aliases: ["halftone generator"],
   kind: "effect",
   effect: "halftone",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/HalftoneGenerator.tsx"),
 });

@@ -10,5 +10,5 @@ export const imageToIco = defineImagensTool({
   keywords: ["image", "to", "ico"],
   aliases: ["image to ico"],
   kind: "ico",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageToIco.tsx"),
 });

@@ -10,5 +10,5 @@ export const bmpToPng = defineImagensTool({
   keywords: ["bmp", "to", "png"],
   aliases: ["bmp to png"],
   kind: "format-pair",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BmpToPng.tsx"),
 });

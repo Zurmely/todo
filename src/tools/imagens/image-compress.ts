@@ -10,5 +10,5 @@ export const imageCompress = defineImagensTool({
   keywords: ["image", "compress"],
   aliases: ["compressor de imagens"],
   kind: "compress",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageCompress.tsx"),
 });

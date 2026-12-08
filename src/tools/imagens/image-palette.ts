@@ -10,5 +10,5 @@ export const imagePalette = defineImagensTool({
   keywords: ["image", "palette"],
   aliases: ["image palette"],
   kind: "palette",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImagePalette.tsx"),
 });

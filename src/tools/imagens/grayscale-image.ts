@@ -11,5 +11,5 @@ export const grayscaleImage = defineImagensTool({
   aliases: ["grayscale image"],
   kind: "effect",
   effect: "grayscale",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/GrayscaleImage.tsx"),
 });

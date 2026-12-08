@@ -10,5 +10,5 @@ export const placeholderImage = defineImagensTool({
   keywords: ["placeholder", "image"],
   aliases: ["gerador de imagem placeholder"],
   kind: "placeholder",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/PlaceholderImage.tsx"),
 });

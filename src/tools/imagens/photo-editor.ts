@@ -10,5 +10,5 @@ export const photoEditor = defineImagensTool({
   keywords: ["photo", "editor"],
   aliases: ["editor de fotos"],
   kind: "photo-editor",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/PhotoEditor.tsx"),
 });

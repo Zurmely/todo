@@ -10,5 +10,5 @@ export const exifRemover = defineImagensTool({
   keywords: ["exif", "remover"],
   aliases: ["remover exif"],
   kind: "remove-metadata",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ExifRemover.tsx"),
 });

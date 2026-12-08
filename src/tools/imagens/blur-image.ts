@@ -11,5 +11,5 @@ export const blurImage = defineImagensTool({
   aliases: ["blur image"],
   kind: "effect",
   effect: "blur",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BlurImage.tsx"),
 });

@@ -10,5 +10,5 @@ export const imageViewer = defineImagensTool({
   keywords: ["image", "viewer"],
   aliases: ["image viewer"],
   kind: "viewer",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageViewer.tsx"),
 });

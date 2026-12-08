@@ -10,5 +10,5 @@ export const jpgToWebp = defineImagensTool({
   keywords: ["jpg", "to", "webp"],
   aliases: ["jpg para webp"],
   kind: "format-pair",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/JpgToWebp.tsx"),
 });

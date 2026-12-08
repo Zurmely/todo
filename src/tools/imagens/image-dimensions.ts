@@ -10,5 +10,5 @@ export const imageDimensions = defineImagensTool({
   keywords: ["image", "dimensions"],
   aliases: ["image dimensions"],
   kind: "dimensions",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageDimensions.tsx"),
 });
