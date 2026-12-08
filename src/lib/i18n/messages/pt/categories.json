@@ -53,6 +53,10 @@
   },
   "matematica": {
     "label": "Matemática",
-    "description": "Calculadoras e conversões com locale pt-BR."
+    "description": "Calculadoras e conversões com locale pt-BR.",
+    "sections": {
+      "areas": "Áreas",
+      "general": "Outras calculadoras"
+    }
   }
 }

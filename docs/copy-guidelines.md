@@ -61,7 +61,7 @@ export const tool_exemplo = defineTool({
 });
 ```
 
-Cards (`ToolCard`) mostram apenas `title` e `description` — nunca `limitations` nem keywords brutas.
+Cards (`ToolCard`) mostram apenas título de card (forma curta quando há seção), `description` e um marca gráfica (Lucide ou SVG simples) — nunca `limitations`, keywords brutas nem chips de tags. Sem emoji nos marks (incluindo bandeiras).
 
 ## Cards Notion
 

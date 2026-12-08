@@ -1,0 +1,42 @@
+---
+import ToolCard from "@/components/site/ToolCard.astro";
+import { groupToolsBySection, sectionTitleFromCopy } from "@/lib/tool-sections";
+import type { Locale } from "@/lib/i18n";
+import type { ToolCopyMap } from "@/lib/i18n/types";
+import type { Category } from "@/lib/categories";
+import type { LocalizedTool } from "@/lib/i18n/localize";
+
+interface Props {
+  category: Category;
+  tools: LocalizedTool[];
+  locale: Locale;
+  copy: ToolCopyMap;
+  sectionLabels?: Record<string, string>;
+}
+
+const { category, tools, locale, copy, sectionLabels } = Astro.props;
+const groups = groupToolsBySection(category.id, tools);
+---
+
+{
+  groups ? (
+    <div class="space-y-10">
+      {groups.map((group) => (
+        <section class="space-y-3">
+          <h2 class="font-heading text-lg font-medium">
+            {sectionTitleFromCopy(
+              sectionLabels,
+              group.section.id,
+              group.section.id === "areas" ? "Áreas" : "Outras",
+            )}
+          </h2>
+          <div class="grid gap-3 sm:grid-cols-2">
+            {group.tools.map((tool) => (
+              <ToolCard tool={tool} locale={locale} copy={copy[tool.slug]} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  ) : null
+}

@@ -49,6 +49,7 @@ export type SharedMessages = {
   category: {
     empty: string;
     filter: string;
+    filterHintWhenSectioned: string;
     featured: string;
     all: string;
   };
@@ -103,12 +104,16 @@ export type SharedMessages = {
 export type CategoryCopy = {
   label: string;
   description: string;
+  /** Localized section headings for category tool groups (e.g. areas → Áreas). */
+  sections?: Record<string, string>;
 };
 
 export type CategoryCopyMap = Partial<Record<CategoryId, CategoryCopy>>;
 
 export type ToolCopy = {
   title?: string;
+  /** Short title on category/search cards when a section heading carries the shared word. */
+  cardTitle?: string;
   description?: string;
   limitations?: string[];
 };
