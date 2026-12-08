@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const BatchRename = defineTool({
   slug: "batch-rename",
   category: "arquivos",
-  title: "Batch Rename",
-  description: "Batch Rename no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["batch","rename"],
+  title: "Renomear em lote",
+  description: "Aplique um padrão de nomes a vários arquivos de uma vez antes de organizar pastas.",
+  keywords: ["padrão","sequência","ferramenta"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

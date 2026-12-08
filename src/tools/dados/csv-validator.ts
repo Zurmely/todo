@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvValidator = defineTool({
   slug: "csv-validator",
   category: "dados",
-  title: "CSV Validator",
-  description: "CSV Validator no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","validator"],
+  title: "Validador de CSV",
+  description: "Verifica linhas malformadas e colunas com contagem irregular.",
+  keywords: ["validar","erros","malformado","colunas"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const imagesToPdf = defineImagensTool({
   slug: "images-to-pdf",
   title: "Imagens para PDF",
-  description: "Imagens para PDF no navegador. Nada é enviado a um servidor.",
+  description: "Monte um PDF com as imagens na ordem que você definir.",
   priority: "p1",
   featured: true,
   fileInput: true,
-  keywords: ["images", "to", "pdf"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["imagens para pdf"],
   kind: "images-to-pdf",
   island: () => import("../../components/tools/imagens/ImagesToPdf.tsx"),

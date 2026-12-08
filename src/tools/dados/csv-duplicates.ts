@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvDuplicates = defineTool({
   slug: "csv-duplicates",
   category: "dados",
-  title: "Duplicate Row Finder",
-  description: "Duplicate Row Finder no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","duplicates"],
+  title: "Linhas duplicadas",
+  description: "Encontra linhas repetidas para deduplicar bases antes da análise.",
+  keywords: ["deduplicar","repetição","ferramenta"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

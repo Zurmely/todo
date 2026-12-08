@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const colorizeImage = defineImagensTool({
   slug: "colorize-image",
   title: "Colorize Image",
-  description: "Colorize Image no navegador. Nada é enviado a um servidor.",
+  description: "Tinta a imagem com cor dominante escolhida.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["colorize", "image"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["colorize image"],
   kind: "effect",
   effect: "colorize",

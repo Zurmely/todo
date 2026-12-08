@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const DuplicateFiles = defineTool({
   slug: "duplicate-files",
   category: "arquivos",
-  title: "Duplicate File Finder",
-  description: "Duplicate File Finder no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["duplicate","files"],
+  title: "Localizar arquivos duplicados",
+  description: "Compare hashes para achar cópias idênticas na seleção de arquivos.",
+  keywords: ["hash","cópias","comparar"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

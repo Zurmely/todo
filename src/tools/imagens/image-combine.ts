@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const imageCombine = defineImagensTool({
   slug: "image-combine",
   title: "Image Combine",
-  description: "Image Combine no navegador. Nada é enviado a um servidor.",
+  description: "Una imagens lado a lado ou empilhadas em um único arquivo.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["image", "combine"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["image combine"],
   kind: "combine",
   island: () => import("../../components/tools/imagens/ImageCombine.tsx"),

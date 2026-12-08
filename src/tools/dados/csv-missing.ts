@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvMissing = defineTool({
   slug: "csv-missing",
   category: "dados",
-  title: "Missing Value Analyzer",
-  description: "Missing Value Analyzer no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","missing"],
+  title: "Valores ausentes",
+  description: "Aponta células vazias e colunas com muitos dados faltando.",
+  keywords: ["nulos","vazios","qualidade"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

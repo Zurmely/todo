@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const avifToJpg = defineImagensTool({
   slug: "avif-to-jpg",
   title: "AVIF para JPG",
-  description: "AVIF para JPG no navegador. Nada é enviado a um servidor.",
+  description: "Exporta imagens AVIF no formato JPG preservando qualidade visual.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["avif", "to", "jpg"],
+  keywords: ["converter","exportar","transparência","qualidade"],
   aliases: ["avif para jpg"],
   kind: "format-pair",
   island: () => import("../../components/tools/imagens/AvifToJpg.tsx"),

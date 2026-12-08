@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const imagePixelate = defineImagensTool({
   slug: "image-pixelate",
   title: "Image Pixelate",
-  description: "Image Pixelate no navegador. Nada é enviado a um servidor.",
+  description: "Pixeliza para anonimizar ou estilo retro.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["image", "pixelate"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["image pixelate"],
   kind: "effect",
   effect: "pixelate",

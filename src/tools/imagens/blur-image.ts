@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const blurImage = defineImagensTool({
   slug: "blur-image",
   title: "Blur Image",
-  description: "Blur Image no navegador. Nada é enviado a um servidor.",
+  description: "Aplica desfoque gaussiano controlável na imagem inteira.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["blur", "image"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["blur image"],
   kind: "effect",
   effect: "blur",

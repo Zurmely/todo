@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvSplitColumn = defineTool({
   slug: "csv-split-column",
   category: "dados",
-  title: "Column Splitter",
-  description: "Column Splitter no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","split","column"],
+  title: "Dividir coluna",
+  description: "Separa um campo em várias colunas usando delimitador ou posição.",
+  keywords: ["separar","delimitador","ferramenta"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

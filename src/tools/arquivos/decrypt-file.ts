@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const DecryptFile = defineTool({
   slug: "decrypt-file",
   category: "arquivos",
-  title: "Decrypt File",
-  description: "Decrypt File no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["decrypt","file"],
+  title: "Descriptografar arquivo",
+  description: "Abra arquivos protegidos com a senha que você já possui.",
+  keywords: ["senha","aes","ferramenta"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

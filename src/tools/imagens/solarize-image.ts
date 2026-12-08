@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const solarizeImage = defineImagensTool({
   slug: "solarize-image",
   title: "Solarize Image",
-  description: "Solarize Image no navegador. Nada é enviado a um servidor.",
+  description: "Solarização parcial para highlights estilizados.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["solarize", "image"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["solarize image"],
   kind: "effect",
   effect: "solarize",

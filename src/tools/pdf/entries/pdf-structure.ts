@@ -4,9 +4,9 @@ import { PDF_DEPENDS_ON } from "@/lib/pdf/constants";
 export const pdf_structure = defineTool({
   slug: "pdf-structure",
   category: "pdf",
-  title: "Inspetor de estrutura",
-  description: "Resumo técnico: páginas, versão e criptografia. Nada sai do seu dispositivo.",
-  keywords: ["pdf", "structure"],
+  title: "Estrutura do PDF",
+  description: "Resumo técnico com versão, criptografia e contagem de objetos.",
+  keywords: ["versão","criptografia","objetos"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [...PDF_DEPENDS_ON],

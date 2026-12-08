@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvFormatter = defineTool({
   slug: "csv-formatter",
   category: "dados",
-  title: "CSV Formatter",
-  description: "CSV Formatter no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","formatter"],
+  title: "Formatador de CSV",
+  description: "Alinha colunas e padroniza quebras para leitura em editores.",
+  keywords: ["alinhar","colunas","legível","editor"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

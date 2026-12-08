@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvAnalyzer = defineTool({
   slug: "csv-analyzer",
   category: "dados",
-  title: "CSV Analyzer",
-  description: "CSV Analyzer no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","analyzer"],
+  title: "Analisador de CSV",
+  description: "Inspeciona colunas e amostras para validar a estrutura antes de importar.",
+  keywords: ["planilha","colunas","amostra","importação"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

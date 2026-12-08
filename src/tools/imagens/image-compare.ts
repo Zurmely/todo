@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const imageCompare = defineImagensTool({
   slug: "image-compare",
   title: "Image Compare",
-  description: "Image Compare no navegador. Nada é enviado a um servidor.",
+  description: "Veja duas imagens sobrepostas ou lado a lado para comparar edições.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["image", "compare"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["image compare"],
   kind: "compare",
   island: () => import("../../components/tools/imagens/ImageCompare.tsx"),
