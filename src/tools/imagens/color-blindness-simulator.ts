@@ -10,5 +10,5 @@ export const colorBlindnessSimulator = defineImagensTool({
   keywords: ["color", "blindness", "simulator"],
   aliases: ["color blindness simulator"],
   kind: "color-blindness",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ColorBlindnessSimulator.tsx"),
 });

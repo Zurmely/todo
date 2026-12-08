@@ -10,5 +10,5 @@ export const colorExtractor = defineImagensTool({
   keywords: ["color", "extractor"],
   aliases: ["color extractor"],
   kind: "palette",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ColorExtractor.tsx"),
 });

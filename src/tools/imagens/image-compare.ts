@@ -10,5 +10,5 @@ export const imageCompare = defineImagensTool({
   keywords: ["image", "compare"],
   aliases: ["image compare"],
   kind: "compare",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageCompare.tsx"),
 });

@@ -10,5 +10,5 @@ export const imageRedact = defineImagensTool({
   keywords: ["image", "redact"],
   aliases: ["image redact"],
   kind: "redact",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageRedact.tsx"),
 });

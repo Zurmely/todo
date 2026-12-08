@@ -10,5 +10,5 @@ export const addTextToImage = defineImagensTool({
   keywords: ["add", "text", "to", "image"],
   aliases: ["adicionar texto na imagem"],
   kind: "watermark",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/AddTextToImage.tsx"),
 });

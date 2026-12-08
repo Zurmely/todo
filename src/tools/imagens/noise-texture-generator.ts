@@ -10,5 +10,5 @@ export const noiseTextureGenerator = defineImagensTool({
   keywords: ["noise", "texture", "generator"],
   aliases: ["noise texture generator"],
   kind: "noise-texture",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/NoiseTextureGenerator.tsx"),
 });

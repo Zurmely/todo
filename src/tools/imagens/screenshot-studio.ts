@@ -10,5 +10,5 @@ export const screenshotStudio = defineImagensTool({
   keywords: ["screenshot", "studio"],
   aliases: ["estúdio de capturas"],
   kind: "screenshot-studio",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ScreenshotStudio.tsx"),
 });

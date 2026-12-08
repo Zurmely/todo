@@ -10,5 +10,5 @@ export const batchResize = defineImagensTool({
   keywords: ["batch", "resize"],
   aliases: ["batch resize"],
   kind: "batch-resize",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BatchResize.tsx"),
 });

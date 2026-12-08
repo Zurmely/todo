@@ -11,5 +11,5 @@ export const sharpenImage = defineImagensTool({
   aliases: ["sharpen image"],
   kind: "effect",
   effect: "sharpen",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/SharpenImage.tsx"),
 });

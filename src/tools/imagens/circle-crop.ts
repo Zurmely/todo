@@ -10,5 +10,5 @@ export const circleCrop = defineImagensTool({
   keywords: ["circle", "crop"],
   aliases: ["circle crop"],
   kind: "crop",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/CircleCrop.tsx"),
 });

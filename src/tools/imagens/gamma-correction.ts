@@ -11,5 +11,5 @@ export const gammaCorrection = defineImagensTool({
   aliases: ["gamma correction"],
   kind: "effect",
   effect: "gamma",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/GammaCorrection.tsx"),
 });

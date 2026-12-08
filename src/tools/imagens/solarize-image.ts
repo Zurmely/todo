@@ -11,5 +11,5 @@ export const solarizeImage = defineImagensTool({
   aliases: ["solarize image"],
   kind: "effect",
   effect: "solarize",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/SolarizeImage.tsx"),
 });

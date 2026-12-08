@@ -10,5 +10,5 @@ export const imageCrop = defineImagensTool({
   keywords: ["image", "crop"],
   aliases: ["recortar imagem"],
   kind: "crop",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageCrop.tsx"),
 });

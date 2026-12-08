@@ -11,5 +11,5 @@ export const embossImage = defineImagensTool({
   aliases: ["emboss image"],
   kind: "effect",
   effect: "emboss",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/EmbossImage.tsx"),
 });

@@ -11,5 +11,5 @@ export const imagePixelate = defineImagensTool({
   aliases: ["image pixelate"],
   kind: "effect",
   effect: "pixelate",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImagePixelate.tsx"),
 });

@@ -10,5 +10,5 @@ export const imageConvert = defineImagensTool({
   keywords: ["image", "convert"],
   aliases: ["conversor de imagens"],
   kind: "convert",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageConvert.tsx"),
 });

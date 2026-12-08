@@ -10,5 +10,5 @@ export const backgroundGenerator = defineImagensTool({
   keywords: ["background", "generator"],
   aliases: ["gerador de fundos"],
   kind: "background",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BackgroundGenerator.tsx"),
 });

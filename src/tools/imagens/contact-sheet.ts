@@ -10,5 +10,5 @@ export const contactSheet = defineImagensTool({
   keywords: ["contact", "sheet"],
   aliases: ["contact sheet"],
   kind: "contact-sheet",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ContactSheet.tsx"),
 });

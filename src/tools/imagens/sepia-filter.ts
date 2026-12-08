@@ -11,5 +11,5 @@ export const sepiaFilter = defineImagensTool({
   aliases: ["sepia filter"],
   kind: "effect",
   effect: "sepia",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/SepiaFilter.tsx"),
 });

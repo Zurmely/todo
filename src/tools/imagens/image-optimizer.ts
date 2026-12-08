@@ -10,5 +10,5 @@ export const imageOptimizer = defineImagensTool({
   keywords: ["image", "optimizer"],
   aliases: ["image optimizer"],
   kind: "optimizer",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageOptimizer.tsx"),
 });

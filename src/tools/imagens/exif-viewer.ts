@@ -10,5 +10,5 @@ export const exifViewer = defineImagensTool({
   keywords: ["exif", "viewer"],
   aliases: ["visualizador exif"],
   kind: "exif-viewer",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ExifViewer.tsx"),
 });

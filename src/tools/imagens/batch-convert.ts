@@ -10,5 +10,5 @@ export const batchConvert = defineImagensTool({
   keywords: ["batch", "convert"],
   aliases: ["batch convert"],
   kind: "batch-convert",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BatchConvert.tsx"),
 });

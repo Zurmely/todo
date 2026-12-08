@@ -10,5 +10,5 @@ export const dpiCalculator = defineImagensTool({
   keywords: ["dpi", "calculator"],
   aliases: ["dpi calculator"],
   kind: "dimensions",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/DpiCalculator.tsx"),
 });

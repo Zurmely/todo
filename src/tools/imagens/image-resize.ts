@@ -10,5 +10,5 @@ export const imageResize = defineImagensTool({
   keywords: ["image", "resize"],
   aliases: ["redimensionar imagem"],
   kind: "resize",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageResize.tsx"),
 });

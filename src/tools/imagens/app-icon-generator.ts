@@ -10,5 +10,5 @@ export const appIconGenerator = defineImagensTool({
   keywords: ["app", "icon", "generator"],
   aliases: ["app icon generator"],
   kind: "ico",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/AppIconGenerator.tsx"),
 });

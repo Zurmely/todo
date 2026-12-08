@@ -10,5 +10,5 @@ export const imageBorder = defineImagensTool({
   keywords: ["image", "border"],
   aliases: ["image border"],
   kind: "border",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageBorder.tsx"),
 });

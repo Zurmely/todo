@@ -10,5 +10,5 @@ export const imageCombine = defineImagensTool({
   keywords: ["image", "combine"],
   aliases: ["image combine"],
   kind: "combine",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageCombine.tsx"),
 });

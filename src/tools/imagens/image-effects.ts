@@ -10,5 +10,5 @@ export const imageEffects = defineImagensTool({
   keywords: ["image", "effects"],
   aliases: ["image effects"],
   kind: "effects-hub",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageEffects.tsx"),
 });

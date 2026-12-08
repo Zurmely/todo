@@ -10,5 +10,5 @@ export const webcamPhoto = defineImagensTool({
   keywords: ["webcam", "photo"],
   aliases: ["foto pela webcam"],
   kind: "webcam",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/WebcamPhoto.tsx"),
 });

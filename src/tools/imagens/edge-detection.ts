@@ -11,5 +11,5 @@ export const edgeDetection = defineImagensTool({
   aliases: ["edge detection"],
   kind: "effect",
   effect: "edge",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/EdgeDetection.tsx"),
 });

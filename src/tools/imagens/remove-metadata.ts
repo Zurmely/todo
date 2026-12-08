@@ -10,5 +10,5 @@ export const removeMetadata = defineImagensTool({
   keywords: ["remove", "metadata"],
   aliases: ["remover metadados"],
   kind: "remove-metadata",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/RemoveMetadata.tsx"),
 });

@@ -10,5 +10,5 @@ export const batchCompress = defineImagensTool({
   keywords: ["batch", "compress"],
   aliases: ["batch compress"],
   kind: "batch-compress",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/BatchCompress.tsx"),
 });

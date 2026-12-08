@@ -10,5 +10,5 @@ export const laptopMockup = defineImagensTool({
   keywords: ["laptop", "mockup"],
   aliases: ["laptop mockup"],
   kind: "mockup-laptop",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/LaptopMockup.tsx"),
 });

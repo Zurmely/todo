@@ -11,5 +11,5 @@ export const filmGrain = defineImagensTool({
   aliases: ["film grain"],
   kind: "effect",
   effect: "film-grain",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/FilmGrain.tsx"),
 });

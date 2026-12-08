@@ -11,5 +11,5 @@ export const pixelArtMaker = defineImagensTool({
   aliases: ["pixel art maker"],
   kind: "effect",
   effect: "pixelate",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/PixelArtMaker.tsx"),
 });

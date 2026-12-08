@@ -10,5 +10,5 @@ export const imageToAscii = defineImagensTool({
   keywords: ["image", "to", "ascii"],
   aliases: ["image to ascii"],
   kind: "ascii",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageToAscii.tsx"),
 });

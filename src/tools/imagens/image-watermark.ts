@@ -10,5 +10,5 @@ export const imageWatermark = defineImagensTool({
   keywords: ["image", "watermark"],
   aliases: ["image watermark"],
   kind: "watermark",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/ImageWatermark.tsx"),
 });

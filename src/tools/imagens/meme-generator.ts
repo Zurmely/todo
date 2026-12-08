@@ -3,12 +3,12 @@ import { defineImagensTool } from "./define";
 export const memeGenerator = defineImagensTool({
   slug: "meme-generator",
   title: "Meme Generator",
-  description: "Adicione texto em imagens estilo meme, 100% local.",
+  description: "Meme Generator no navegador. Nada é enviado a um servidor.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["meme", "imagem", "texto"],
+  keywords: ["meme", "generator"],
   aliases: ["meme generator"],
   kind: "watermark",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/MemeGenerator.tsx"),
 });

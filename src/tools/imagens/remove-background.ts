@@ -10,5 +10,5 @@ export const removeBackground = defineImagensTool({
   keywords: ["remove", "background"],
   aliases: ["remover fundo"],
   kind: "remove-bg",
-  island: () => import("../../components/tools/RegistryPlaceholder.tsx"),
+  island: () => import("../../components/tools/imagens/RemoveBackground.tsx"),
 });
