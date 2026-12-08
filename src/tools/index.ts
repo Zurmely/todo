@@ -1,6 +1,7 @@
 import { desenvolvedorTools } from "./desenvolvedor/bundle";
 import type { CategoryId, ToolDefinition } from "./types";
 import { imagensTools } from "./imagens";
+import { pdfTools } from "./pdf";
 import { textoUtilidadesTools } from "./texto-utilidades.generated";
 
 export type { CategoryId, Priority, ToolDefinition, ToolSource } from "./types";
@@ -10,6 +11,7 @@ export const tools: ToolDefinition[] = [
   ...textoUtilidadesTools,
   ...imagensTools,
   ...desenvolvedorTools,
+  ...pdfTools,
 ];
 
 const seen = new Set<string>();
