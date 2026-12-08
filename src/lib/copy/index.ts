@@ -16,3 +16,4 @@ export {
   listKeywordPolicyViolations,
   type KeywordPolicyInput,
 } from "./keywords";
+export { vitrineBadge, vitrineDescription } from "./vitrine";

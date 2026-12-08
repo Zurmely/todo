@@ -11,6 +11,8 @@ import {
   stripTitleMatchingTags,
   titleDescriptionDuplicate,
   validateDescriptionLength,
+  vitrineBadge,
+  vitrineDescription,
 } from "@/lib/copy";
 
 describe("copy normalize", () => {
@@ -74,5 +76,31 @@ describe("category intro", () => {
     expect(buildCategoryListingIntro("Brasil", "CPF, CNPJ e documentos")).toMatch(
       /Ferramentas de Brasil/,
     );
+  });
+});
+
+describe("vitrine display helpers", () => {
+  it("omits duplicate title and negative privacy hooks on cards", () => {
+    expect(vitrineDescription("Gerador de CPF", "Gerador de CPF")).toBeUndefined();
+    expect(
+      vitrineDescription("Gerador de CPF", "Gera CPF fictícios só para testes."),
+    ).toBeUndefined();
+    expect(vitrineDescription("Editor Markdown", "Nada é enviado a um servidor.")).toBeUndefined();
+    expect(vitrineDescription("Gerador de CPF", "Gere um CPF para conferir e copiar.")).toBe(
+      "Gere um CPF para conferir e copiar.",
+    );
+    expect(
+      vitrineDescription(
+        "Gerador de senhas",
+        "Gere senhas aleatórias fortes com estimativa de entropia. Processamento local com Web Crypto.",
+        "seguranca",
+      ),
+    ).toBeUndefined();
+    expect(
+      vitrineDescription("Gerador de hash", "Gere um hash SHA-256 do texto.", "desenvolvedor"),
+    ).toBe("Gere um hash SHA-256 do texto.");
+    expect(vitrineBadge("Gerador de CPF", "Gerador de CPF", "gerador-cpf")).toBeUndefined();
+    expect(vitrineBadge("Gerador de CPF", "gerador-cpf", "gerador-cpf")).toBeUndefined();
+    expect(vitrineBadge("Gerador de CPF", "CPF", "gerador-cpf")).toBe("CPF");
   });
 });

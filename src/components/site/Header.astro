@@ -1,8 +1,10 @@
 ---
+import { CategoryNav } from "@/components/site/CategoryNav";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 import { MobileNav } from "@/components/site/MobileNav";
 import { SearchPalette } from "@/components/site/SearchPalette";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { categoryCount } from "@/lib/categories";
 import {
   defaultLocale,
   loadShared,
@@ -31,41 +33,42 @@ const localeOptions = locales.map((id) => ({
   href: switchLocalePath(path, id),
   nativeName: localeMeta[id].nativeName,
 }));
+const navItems = navCategories.map((category) => ({
+  slug: category.slug,
+  href: localizePath(`/${category.slug}`, locale),
+  label: category.label,
+  description: category.description,
+  count: categoryCount(category.id),
+}));
 ---
 
 <header class="border-border bg-background/80 sticky top-0 z-40 border-b backdrop-blur">
-  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-    <a href={homeHref} class="font-heading text-base font-semibold tracking-tight">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 md:flex-nowrap md:py-4">
+    <a href={homeHref} class="font-heading shrink-0 text-base font-semibold tracking-tight">
       {messages.siteName}
     </a>
-    <nav class="hidden min-w-0 flex-1 md:block" aria-label={messages.nav.categories}>
-      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        {
-          navCategories.map((category) => (
-            <li>
-              <a
-                class="text-muted-foreground hover:text-foreground"
-                href={localizePath(`/${category.slug}`, locale)}
-              >
-                {category.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <div class="ml-auto flex items-center gap-1">
-      <SearchPalette client:idle items={searchItems} labels={messages.search} locale={locale} />
+    <div class="order-last w-full min-w-0 md:order-none md:flex-1">
+      <SearchPalette
+        client:idle
+        items={searchItems}
+        labels={messages.search}
+        suggestions={messages.searchSuggestions}
+        locale={locale}
+      />
+    </div>
+    <div class="ml-auto flex shrink-0 items-center gap-1">
+      <CategoryNav client:idle categories={navItems} label={messages.nav.categories} />
       <LocaleSwitcher client:load locale={locale} label={messages.language} options={localeOptions} />
       <ThemeToggle client:load label={messages.theme.toggle} />
       <MobileNav
         client:load
         menuLabel={messages.nav.menu}
         categoriesLabel={messages.nav.categories}
-        categories={navCategories.map((category) => ({
-          id: category.id,
+        categories={navItems.map((category) => ({
+          id: category.slug,
           label: category.label,
-          href: localizePath(`/${category.slug}`, locale),
+          href: category.href,
+          count: category.count,
         }))}
       />
     </div>

@@ -1,16 +1,24 @@
 {
   "siteName": "Ferramentas",
-  "tagline": "Online tools that run in your browser.",
+  "tagline": "Brazilian tools in the browser.",
   "localFirst": "Everything runs in your browser.",
-  "processedInBrowser": "Processed on this device.",
+  "processedInBrowser": "Ready on this device.",
   "skipToContent": "Skip to content",
   "language": "Language",
   "search": {
-    "placeholder": "Search tools…",
-    "shortcut": "Search",
+    "placeholder": "Search CPF, PIX, PDF…",
+    "shortcut": "Search tools",
     "empty": "No tools found.",
     "groupCategories": "Categories",
-    "open": "Open search"
+    "open": "Open search",
+    "description": "Search by name or document. Press Ctrl K to open.",
+    "emptyTitle": "No tool with that name",
+    "emptyHint": "Try CPF, CNPJ, PIX, boleto, or PDF. Accents are ignored.",
+    "browseHint": "Type to filter, or pick a suggestion.",
+    "suggestions": "Suggestions",
+    "clear": "Clear search",
+    "popular": "Featured",
+    "results": "Search results"
   },
   "nav": {
     "home": "Home",
@@ -27,13 +35,13 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "about": "About",
-    "localNotice": "Generated files and documents stay on this device."
+    "copyright": "© {year} {siteName}"
   },
   "home": {
-    "title": "Tools in the browser",
-    "hero": "Drop a file or search for a tool. See the result here, in the browser.",
+    "title": "Everything your day needs",
+    "hero": "Generate, compress, and convert in this browser — CPF, PIX, and PDF included.",
     "ctaPrivacy": "How privacy works",
-    "dropHint": "Drop a file to see suggested categories",
+    "dropHint": "Drop a file here or choose one on this device to see the right category",
     "mostUsed": "Most used",
     "mostUsedEmpty": "Popular tools show up here once the catalog is published.",
     "brasilShortcuts": "Brazil shortcuts",
@@ -42,14 +50,23 @@
     "recentEmpty": "Files you open in tools appear here. Only the name and thumbnail are stored in this browser.",
     "recentClear": "Clear recent",
     "toolsCountOne": "1 tool",
-    "toolsCountOther": "{n} tools"
+    "toolsCountOther": "{n} tools",
+    "ctaSearch": "Search tools",
+    "searchHint": "Try CPF, PIX, boleto, or compress PDF",
+    "catalogSizeOne": "1 tool on the site",
+    "catalogSizeOther": "{n} tools on the site"
   },
   "category": {
     "empty": "No tools in this category yet.",
-    "filter": "Filter by name",
+    "filter": "Filter tools in this category",
     "filterHintWhenSectioned": "Type above to search all tools in this category.",
     "featured": "Featured",
-    "all": "All"
+    "all": "All",
+    "emptyFilter": "No tools match this filter.",
+    "filterClear": "Clear filter",
+    "filterCountSameOne": "1 tool",
+    "filterCountSameOther": "{n} tools",
+    "filterCountPartial": "{shown} of {total} tools"
   },
   "tool": {
     "backToCategory": "Back to category",
@@ -66,7 +83,8 @@
     "missing": "Tool not found.",
     "loadFailed": "The tool could not be loaded.",
     "featured": "Featured",
-    "limitationsTitle": "Limitations"
+    "limitationsTitle": "Limitations",
+    "localBadge": "On this device"
   },
   "files": {
     "drop": "Drop the file here",
@@ -76,9 +94,6 @@
     "invalidType": "This file type is not accepted here.",
     "readFailed": "The file could not be read."
   },
-  "offline": {
-    "ready": "Available offline on pages you have already visited."
-  },
   "sponsors": {
     "home": "Sponsors",
     "tool": "Sponsor",
@@ -86,8 +101,9 @@
   },
   "notFound": {
     "title": "Page not found",
-    "body": "This route does not exist. Go home or search for a tool.",
-    "home": "Go to home"
+    "body": "This page does not exist. Go home or search for a tool.",
+    "home": "Go to home",
+    "search": "Search tools"
   },
   "legal": {
     "privacyTitle": "Privacy",
@@ -99,5 +115,32 @@
   "brasilLimitations": [
     "Generated numbers and documents are random and intended for software tests.",
     "Validation covers format and check digits, not civil registry records."
+  ],
+  "breadcrumb": "Breadcrumb",
+  "searchSuggestions": [
+    {
+      "label": "CPF",
+      "query": "cpf"
+    },
+    {
+      "label": "CNPJ",
+      "query": "cnpj"
+    },
+    {
+      "label": "PIX",
+      "query": "pix"
+    },
+    {
+      "label": "Boleto",
+      "query": "boleto"
+    },
+    {
+      "label": "PDF",
+      "query": "pdf"
+    },
+    {
+      "label": "Image",
+      "query": "image"
+    }
   ]
 }

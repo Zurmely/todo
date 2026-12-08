@@ -7,13 +7,23 @@ export type SharedMessages = {
   processedInBrowser: string;
   skipToContent: string;
   language: string;
+  breadcrumb: string;
   search: {
     placeholder: string;
     shortcut: string;
+    description: string;
     empty: string;
+    emptyTitle: string;
+    emptyHint: string;
+    browseHint: string;
+    suggestions: string;
+    clear: string;
     groupCategories: string;
+    popular: string;
     open: string;
+    results: string;
   };
+  searchSuggestions: { label: string; query: string }[];
   nav: {
     home: string;
     categories: string;
@@ -29,17 +39,21 @@ export type SharedMessages = {
     privacy: string;
     terms: string;
     about: string;
-    localNotice: string;
+    copyright: string;
   };
   home: {
     title: string;
     hero: string;
     ctaPrivacy: string;
+    ctaSearch: string;
+    searchHint: string;
     dropHint: string;
     mostUsed: string;
     mostUsedEmpty: string;
     brasilShortcuts: string;
     categories: string;
+    catalogSizeOne: string;
+    catalogSizeOther: string;
     recent: string;
     recentEmpty: string;
     recentClear: string;
@@ -48,12 +62,18 @@ export type SharedMessages = {
   };
   category: {
     empty: string;
+    emptyFilter: string;
     filter: string;
     filterHintWhenSectioned: string;
+    filterClear: string;
+    filterCountSameOne: string;
+    filterCountSameOther: string;
+    filterCountPartial: string;
     featured: string;
     all: string;
   };
   tool: {
+    localBadge: string;
     backToCategory: string;
     related: string;
     download: string;
@@ -78,9 +98,6 @@ export type SharedMessages = {
     invalidType: string;
     readFailed: string;
   };
-  offline: {
-    ready: string;
-  };
   sponsors: {
     home: string;
     tool: string;
@@ -90,6 +107,7 @@ export type SharedMessages = {
     title: string;
     body: string;
     home: string;
+    search: string;
   };
   legal: {
     privacyTitle: string;

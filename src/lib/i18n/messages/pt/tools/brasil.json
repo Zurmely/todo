@@ -1,7 +1,7 @@
 {
   "boleto-linha-digitavel": {
-    "title": "Boleto: linha digitável e código de barras",
-    "description": "Gere linha digitável e código de barras de boleto a partir dos campos bancários."
+    "title": "Boleto: linha e código de barras",
+    "description": "Gere a linha do boleto e o código de barras para copiar ou conferir."
   },
   "calculadora-clt": {
     "title": "Calculadora CLT",
@@ -53,7 +53,7 @@
   },
   "gerador-cnpj": {
     "title": "Gerador de CNPJ",
-    "description": "Gere CNPJ com máscara e dígitos verificadores válidos para testes e protótipos empresariais."
+    "description": "Gere um CNPJ para conferir e copiar."
   },
   "gerador-conta-bancaria": {
     "title": "Gerador de conta bancária",
@@ -61,7 +61,7 @@
   },
   "gerador-cpf": {
     "title": "Gerador de CPF",
-    "description": "Gere CPF com máscara e dígitos verificadores válidos para testes de software e protótipos."
+    "description": "Gere um CPF para conferir e copiar."
   },
   "gerador-empresas": {
     "title": "Gerador de empresas",
@@ -100,8 +100,8 @@
     "description": "Monte registro de veículo (placa, RENAVAM, modelo) para massa de testes."
   },
   "pix-payload-qr": {
-    "title": "PIX: payload e QR (BR Code)",
-    "description": "Monte payload PIX e QR no padrão BR Code a partir de chave, valor e descrição."
+    "title": "PIX: código e QR",
+    "description": "Gere o código PIX e o QR a partir da chave, valor e descrição."
   },
   "salario-liquido": {
     "title": "Salário líquido",

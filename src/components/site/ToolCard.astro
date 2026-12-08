@@ -2,15 +2,16 @@
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
+  CardAction,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { vitrineDescription } from "@/lib/copy";
 import { resolveToolCardMark, resolveToolCardTitle } from "@/lib/tool-cards";
 import { sectionForSlug } from "@/lib/tool-sections";
 import {
   defaultLocale,
-  loadShared,
   localizedToolPath,
   type Locale,
 } from "@/lib/i18n";
@@ -22,32 +23,38 @@ interface Props {
   tool: ToolDefinition;
   locale?: Locale;
   copy?: ToolCopy;
+  /** Destination label on homepage Brasil shortcuts (not a keyword tag). */
+  shortcut?: string;
+  /** When false, keep the full tool title (homepage / related). Default true for sectioned listings. */
+  sectioned?: boolean;
 }
 
 const locale = Astro.props.locale ?? defaultLocale;
-const { tool } = Astro.props;
-const messages = await loadShared(locale);
+const { tool, shortcut, sectioned = true } = Astro.props;
 const copy = Astro.props.copy;
-const section = sectionForSlug(tool.category, tool.slug);
+const section = sectioned ? sectionForSlug(tool.category, tool.slug) : undefined;
 const cardTitle = resolveToolCardTitle(tool, copy, section?.id);
 const markId = resolveToolCardMark(tool);
+const description = vitrineDescription(tool.title, tool.description, tool.category);
 ---
 
-<a href={localizedToolPath(tool, locale)} class="block">
-  <Card className="h-full transition-colors hover:bg-muted/40">
+<a href={localizedToolPath(tool, locale)} class="block h-full">
+  <Card size="sm" className="h-full transition-colors hover:bg-muted/50">
     <CardHeader>
       <div class="flex items-start gap-3">
         <ToolCardMark markId={markId} categoryId={tool.category} />
-        <div class="min-w-0 flex-1 space-y-1">
-          <div class="flex items-center gap-2">
-            <CardTitle className="text-base">{cardTitle}</CardTitle>
-            {tool.featured ? (
-              <Badge variant="secondary">{messages.tool.featured}</Badge>
-            ) : null}
-          </div>
-          <CardDescription>{tool.description}</CardDescription>
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <CardTitle className="text-pretty">{cardTitle}</CardTitle>
+          {description ? (
+            <CardDescription className="line-clamp-2">{description}</CardDescription>
+          ) : null}
         </div>
       </div>
+      {shortcut ? (
+        <CardAction>
+          <Badge variant="secondary">{shortcut}</Badge>
+        </CardAction>
+      ) : null}
     </CardHeader>
   </Card>
 </a>

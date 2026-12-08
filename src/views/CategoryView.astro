@@ -1,0 +1,79 @@
+---
+import CategoryToolSections from "@/components/site/CategoryToolSections.astro";
+import { CategoryFilter } from "@/components/site/CategoryFilter";
+import ToolCard from "@/components/site/ToolCard.astro";
+import type { Category } from "@/lib/categories";
+import { toolCardViewModel } from "@/lib/tool-cards/listing";
+import { groupToolsBySection } from "@/lib/tool-sections";
+import {
+  loadShared,
+  loadToolCopy,
+  loadCategoryCopy,
+  localizePath,
+  localizeTool,
+  type Locale,
+} from "@/lib/i18n";
+import CategoryLayout from "@/layouts/CategoryLayout.astro";
+import { toolsIn } from "@/tools";
+
+interface Props {
+  category: Category;
+  locale: Locale;
+}
+
+const { category, locale } = Astro.props;
+const messages = await loadShared(locale);
+const categoryCopyMap = await loadCategoryCopy(locale);
+const copy = await loadToolCopy(locale, category.id);
+const tools = toolsIn(category.id).map((tool) => localizeTool(tool, copy));
+const featured = tools.filter((tool) => tool.featured);
+const sectionGroups = groupToolsBySection(category.id, tools);
+const sectionLabels = categoryCopyMap[category.id]?.sections;
+const filterable = tools.map((tool) =>
+  toolCardViewModel(tool, localizePath(`/${tool.category}/${tool.slug}`, locale), copy[tool.slug]),
+);
+---
+
+<CategoryLayout category={category} locale={locale}>
+  {
+    tools.length === 0 ? (
+      <p class="text-muted-foreground">{messages.category.empty}</p>
+    ) : (
+      <div class="space-y-10">
+        {featured.length > 0 ? (
+          <section class="space-y-3">
+            <h2 class="font-heading text-lg font-medium">{messages.category.featured}</h2>
+            <div class="grid gap-3 sm:grid-cols-2">
+              {featured.map((tool) => (
+                <ToolCard tool={tool} locale={locale} copy={copy[tool.slug]} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+        {sectionGroups ? (
+          <CategoryToolSections
+            category={category}
+            tools={tools}
+            locale={locale}
+            copy={copy}
+            sectionLabels={sectionLabels}
+          />
+        ) : null}
+        <section class="space-y-3">
+          <h2 class="font-heading text-lg font-medium">
+            {sectionGroups ? messages.category.filter : messages.category.all}
+          </h2>
+          <CategoryFilter
+            client:idle
+            tools={filterable}
+            filterLabel={messages.category.filter}
+            emptyLabel={messages.category.emptyFilter}
+            emptyHint={messages.search.emptyHint}
+            clearLabel={messages.category.filterClear}
+            sectioned={sectionGroups !== null}
+          />
+        </section>
+      </div>
+    )
+  }
+</CategoryLayout>

@@ -22,9 +22,10 @@ export function DropSuggest({
 
   return (
     <I18nProvider locale={locale} messages={messages}>
-      <div className="space-y-3">
+      <div className="flex flex-col gap-3">
         <DropZone
           multiple
+          compact
           onFiles={async (files) => {
             const file = files[0];
             if (!file) return;

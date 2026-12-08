@@ -30,6 +30,15 @@ describe("i18n locales", () => {
     }
   });
 
+  it("maps locales to ISO codes for the flag-icons package", () => {
+    expect(localeMeta.pt.flagIso).toBe("br");
+    expect(localeMeta.en.flagIso).toBe("us");
+    expect(localeMeta.es.flagIso).toBe("es");
+    expect(localeMeta.fr.flagIso).toBe("fr");
+    expect(localeMeta.de.flagIso).toBe("de");
+    expect(localeMeta.it.flagIso).toBe("it");
+  });
+
   it("keeps Portuguese unprefixed and prefixes the others", () => {
     expect(localizePath("/brasil/gerador-cpf", "pt")).toBe("/brasil/gerador-cpf");
     expect(localizePath("/brasil/gerador-cpf", "en")).toBe("/en/brasil/gerador-cpf");
@@ -57,8 +66,8 @@ describe("i18n locales", () => {
   it("loads only the requested shared dictionary", async () => {
     const en = await loadShared("en");
     const pt = await loadShared("pt");
-    expect(en.search.placeholder).toBe("Search tools…");
-    expect(pt.search.placeholder).toBe("Buscar ferramentas…");
+    expect(en.search.placeholder).toBe("Search CPF, PIX, PDF…");
+    expect(pt.search.placeholder).toBe("Buscar CPF, PIX, PDF…");
     expect(en.home.hero.includes("upload")).toBe(false);
     expect(pt.home.hero.includes("upload")).toBe(false);
   });
