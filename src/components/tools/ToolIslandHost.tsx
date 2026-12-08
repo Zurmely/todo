@@ -1,9 +1,21 @@
-import { useEffect, useState, type ComponentType } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ComponentType,
+} from "react";
 
 import { ImagensToolApp } from "@/components/tools/imagens/ImagensToolApp";
 import { PdfIsland } from "@/components/tools/pdf/PdfIsland";
 import { getTool } from "@/tools";
 import type { CategoryId } from "@/tools/types";
+
+export const ToolIslandSlugContext = createContext<string>("");
+
+export function useToolIslandSlug(): string {
+  return useContext(ToolIslandSlugContext);
+}
 
 export default function ToolIslandHost({
   category,
@@ -18,7 +30,11 @@ export default function ToolIslandHost({
   if (category === "pdf") {
     return <PdfIsland slug={slug} />;
   }
-  return <DynamicToolIsland category={category} slug={slug} />;
+  return (
+    <ToolIslandSlugContext.Provider value={slug}>
+      <DynamicToolIsland category={category} slug={slug} />
+    </ToolIslandSlugContext.Provider>
+  );
 }
 
 function DynamicToolIsland({
