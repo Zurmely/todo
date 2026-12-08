@@ -5,7 +5,7 @@ export const linkedinPost1200627Tool = defineTool({
   category: "social",
   title: "LinkedIn Post (1200×627)",
   description: "LinkedIn Post (1200×627): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["linkedin-post-1200627","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

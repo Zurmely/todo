@@ -5,7 +5,7 @@ export const binauralBeatsTool = defineTool({
   category: "midia",
   title: "Binaural Beats",
   description: "Binaural Beats: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["binaural-beats","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

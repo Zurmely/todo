@@ -5,7 +5,7 @@ export const geradorDeCurriculoTool = defineTool({
   category: "negocios",
   title: "Gerador de currículo",
   description: "Gerador de currículo: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["gerador-de-curriculo","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "4devs",
   priority: "p1",
   dependsOn: [

@@ -5,7 +5,7 @@ export const voiceRecorderTool = defineTool({
   category: "midia",
   title: "Voice Recorder",
   description: "Voice Recorder: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["voice-recorder","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

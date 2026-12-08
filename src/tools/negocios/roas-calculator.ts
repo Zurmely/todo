@@ -5,7 +5,7 @@ export const roasCalculatorTool = defineTool({
   category: "negocios",
   title: "ROAS Calculator",
   description: "ROAS Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["roas-calculator","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

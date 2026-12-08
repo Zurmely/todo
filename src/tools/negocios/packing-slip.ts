@@ -5,7 +5,7 @@ export const packingSlipTool = defineTool({
   category: "negocios",
   title: "Packing Slip",
   description: "Packing Slip: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["packing-slip","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

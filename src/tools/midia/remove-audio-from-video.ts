@@ -5,7 +5,7 @@ export const removeAudioFromVideoTool = defineTool({
   category: "midia",
   title: "Remove Audio from Video",
   description: "Remove Audio from Video: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["remove-audio-from-video","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

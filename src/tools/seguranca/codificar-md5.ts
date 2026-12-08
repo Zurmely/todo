@@ -5,7 +5,7 @@ export const codificarMd5Tool = defineTool({
   category: "seguranca",
   title: "Codificar MD5",
   description: "Codificar MD5: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["codificar-md5","seguranca","ferramenta","pt-BR"],
+  keywords: ["seguranca", "ferramenta", "pt-BR"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

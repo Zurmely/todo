@@ -5,7 +5,7 @@ export const dtmfToneGeneratorTool = defineTool({
   category: "midia",
   title: "DTMF Tone Generator",
   description: "DTMF Tone Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["dtmf-tone-generator","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

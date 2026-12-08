@@ -5,7 +5,7 @@ export const randomBase64KeyGeneratorTool = defineTool({
   category: "seguranca",
   title: "Random Base64 / Key Generator",
   description: "Random Base64 / Key Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["random-base64-key-generator","seguranca","ferramenta","pt-BR"],
+  keywords: ["seguranca", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -5,7 +5,7 @@ export const exifRemoverTool = defineTool({
   category: "seguranca",
   title: "EXIF Remover",
   description: "EXIF Remover: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["exif-remover","seguranca","ferramenta","pt-BR"],
+  keywords: ["seguranca", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

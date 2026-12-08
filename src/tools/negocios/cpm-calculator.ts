@@ -5,7 +5,7 @@ export const cpmCalculatorTool = defineTool({
   category: "negocios",
   title: "CPM Calculator",
   description: "CPM Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["cpm-calculator","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -5,7 +5,7 @@ export const audioJoinerTool = defineTool({
   category: "midia",
   title: "Audio Joiner",
   description: "Audio Joiner: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["audio-joiner","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

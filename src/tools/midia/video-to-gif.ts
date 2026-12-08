@@ -5,7 +5,7 @@ export const videoToGifTool = defineTool({
   category: "midia",
   title: "Video to GIF",
   description: "Video to GIF: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["video-to-gif","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

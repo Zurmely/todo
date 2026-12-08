@@ -5,7 +5,7 @@ export const passphraseGeneratorTool = defineTool({
   category: "seguranca",
   title: "Passphrase Generator",
   description: "Passphrase Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["passphrase-generator","seguranca","ferramenta","pt-BR"],
+  keywords: ["seguranca", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -5,7 +5,7 @@ export const videoFrameExtractorTool = defineTool({
   category: "midia",
   title: "Video Frame Extractor",
   description: "Video Frame Extractor: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["video-frame-extractor","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p1",
   dependsOn: [

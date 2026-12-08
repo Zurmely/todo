@@ -5,7 +5,7 @@ export const frequencySweepTool = defineTool({
   category: "midia",
   title: "Frequency Sweep",
   description: "Frequency Sweep: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["frequency-sweep","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

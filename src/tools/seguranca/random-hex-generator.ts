@@ -5,7 +5,7 @@ export const randomHexGeneratorTool = defineTool({
   category: "seguranca",
   title: "Random Hex Generator",
   description: "Random Hex Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["random-hex-generator","seguranca","ferramenta","pt-BR"],
+  keywords: ["seguranca", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -5,7 +5,7 @@ export const codificarSha1Tool = defineTool({
   category: "seguranca",
   title: "Codificar SHA1",
   description: "Codificar SHA1: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["codificar-sha1","seguranca","ferramenta","pt-BR"],
+  keywords: ["seguranca", "ferramenta", "pt-BR"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

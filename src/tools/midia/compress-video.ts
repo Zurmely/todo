@@ -5,7 +5,7 @@ export const compressVideoTool = defineTool({
   category: "midia",
   title: "Compress Video",
   description: "Compress Video: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["compress-video","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

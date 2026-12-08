@@ -5,7 +5,7 @@ export const trimVideoTool = defineTool({
   category: "midia",
   title: "Trim Video",
   description: "Trim Video: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["trim-video","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p1",
   dependsOn: [

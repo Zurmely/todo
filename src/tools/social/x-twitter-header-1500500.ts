@@ -5,7 +5,7 @@ export const xTwitterHeader1500500Tool = defineTool({
   category: "social",
   title: "X / Twitter Header (1500×500)",
   description: "X / Twitter Header (1500×500): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["x-twitter-header-1500500","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

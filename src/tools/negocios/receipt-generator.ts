@@ -5,7 +5,7 @@ export const receiptGeneratorTool = defineTool({
   category: "negocios",
   title: "Gerador de recibo",
   description: "Gerador de recibo: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["receipt-generator","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p0",
   dependsOn: [

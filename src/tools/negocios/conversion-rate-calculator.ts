@@ -5,7 +5,7 @@ export const conversionRateCalculatorTool = defineTool({
   category: "negocios",
   title: "Conversion Rate Calculator",
   description: "Conversion Rate Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["conversion-rate-calculator","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

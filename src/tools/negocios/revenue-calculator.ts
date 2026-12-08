@@ -5,7 +5,7 @@ export const revenueCalculatorTool = defineTool({
   category: "negocios",
   title: "Revenue Calculator",
   description: "Revenue Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["revenue-calculator","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

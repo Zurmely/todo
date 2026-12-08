@@ -5,7 +5,7 @@ export const videoConverterWebmMp4Tool = defineTool({
   category: "midia",
   title: "Video Converter (WebM / MP4)",
   description: "Video Converter (WebM / MP4): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["video-converter-webm-mp4","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

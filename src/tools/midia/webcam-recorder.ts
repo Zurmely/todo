@@ -5,7 +5,7 @@ export const webcamRecorderTool = defineTool({
   category: "midia",
   title: "Webcam Recorder",
   description: "Webcam Recorder: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["webcam-recorder","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

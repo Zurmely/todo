@@ -5,7 +5,7 @@ export const imagesToGifTool = defineTool({
   category: "midia",
   title: "Images to GIF",
   description: "Images to GIF: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["images-to-gif","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

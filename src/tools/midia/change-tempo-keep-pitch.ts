@@ -5,7 +5,7 @@ export const changeTempoKeepPitchTool = defineTool({
   category: "midia",
   title: "Change Tempo (Keep Pitch)",
   description: "Change Tempo (Keep Pitch): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["change-tempo-keep-pitch","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

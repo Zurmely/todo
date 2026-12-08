@@ -5,7 +5,7 @@ export const instagramStory10801920Tool = defineTool({
   category: "social",
   title: "Instagram Story (1080×1920)",
   description: "Instagram Story (1080×1920): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["instagram-story-10801920","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

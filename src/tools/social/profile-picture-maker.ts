@@ -5,7 +5,7 @@ export const profilePictureMakerTool = defineTool({
   category: "social",
   title: "Profile Picture Maker",
   description: "Profile Picture Maker: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["profile-picture-maker","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

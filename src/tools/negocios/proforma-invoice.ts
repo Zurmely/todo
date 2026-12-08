@@ -5,7 +5,7 @@ export const proformaInvoiceTool = defineTool({
   category: "negocios",
   title: "Proforma Invoice",
   description: "Proforma Invoice: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["proforma-invoice","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

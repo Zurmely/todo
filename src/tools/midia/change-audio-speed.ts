@@ -5,7 +5,7 @@ export const changeAudioSpeedTool = defineTool({
   category: "midia",
   title: "Change Audio Speed",
   description: "Change Audio Speed: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["change-audio-speed","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -5,7 +5,7 @@ export const pitchShifterTool = defineTool({
   category: "midia",
   title: "Pitch Shifter",
   description: "Pitch Shifter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["pitch-shifter","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

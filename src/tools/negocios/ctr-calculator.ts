@@ -5,7 +5,7 @@ export const ctrCalculatorTool = defineTool({
   category: "negocios",
   title: "CTR Calculator",
   description: "CTR Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["ctr-calculator","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

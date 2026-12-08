@@ -5,7 +5,7 @@ export const geradorDeNicksTool = defineTool({
   category: "social",
   title: "Gerador de nicks",
   description: "Gerador de nicks: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["gerador-de-nicks","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "4devs",
   priority: "p1",
   dependsOn: [

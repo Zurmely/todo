@@ -5,7 +5,7 @@ export const rotateFlipVideoTool = defineTool({
   category: "midia",
   title: "Rotate / Flip Video",
   description: "Rotate / Flip Video: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["rotate-flip-video","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

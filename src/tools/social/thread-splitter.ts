@@ -5,7 +5,7 @@ export const threadSplitterTool = defineTool({
   category: "social",
   title: "Thread Splitter",
   description: "Thread Splitter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["thread-splitter","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

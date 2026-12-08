@@ -5,7 +5,7 @@ export const audioTrimmerTool = defineTool({
   category: "midia",
   title: "Audio Trimmer",
   description: "Audio Trimmer: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["audio-trimmer","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p1",
   dependsOn: [

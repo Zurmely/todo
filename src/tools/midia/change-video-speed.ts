@@ -5,7 +5,7 @@ export const changeVideoSpeedTool = defineTool({
   category: "midia",
   title: "Change Video Speed",
   description: "Change Video Speed: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["change-video-speed","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [
