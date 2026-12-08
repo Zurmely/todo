@@ -34,10 +34,10 @@ export function HomeSearch({
       aria-keyshortcuts="Control+K Meta+K"
     >
       <span className="flex min-w-0 items-center gap-3">
-        <Search />
+        <Search data-icon="inline-start" />
         <span className="truncate">{placeholder}</span>
       </span>
-      <Kbd>{modKey}K</Kbd>
+      <Kbd className="hidden sm:inline-flex">{modKey}K</Kbd>
     </Button>
   );
 }

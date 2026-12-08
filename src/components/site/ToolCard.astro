@@ -2,18 +2,16 @@
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
+  CardAction,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getCategory } from "@/lib/categories";
 import { vitrineDescription } from "@/lib/copy";
 import { resolveToolCardMark, resolveToolCardTitle } from "@/lib/tool-cards";
 import { sectionForSlug } from "@/lib/tool-sections";
 import {
   defaultLocale,
-  loadCategoryCopy,
-  loadShared,
   localizedToolPath,
   type Locale,
 } from "@/lib/i18n";
@@ -27,45 +25,36 @@ interface Props {
   copy?: ToolCopy;
   /** Destination label on homepage Brasil shortcuts (not a keyword tag). */
   shortcut?: string;
-  showCategory?: boolean;
+  /** When false, keep the full tool title (homepage / related). Default true for sectioned listings. */
+  sectioned?: boolean;
 }
 
 const locale = Astro.props.locale ?? defaultLocale;
-const { tool, shortcut, showCategory = false } = Astro.props;
-const messages = await loadShared(locale);
+const { tool, shortcut, sectioned = true } = Astro.props;
 const copy = Astro.props.copy;
-const section = sectionForSlug(tool.category, tool.slug);
+const section = sectioned ? sectionForSlug(tool.category, tool.slug) : undefined;
 const cardTitle = resolveToolCardTitle(tool, copy, section?.id);
 const markId = resolveToolCardMark(tool);
 const description = vitrineDescription(tool.title, tool.description, tool.category);
-const categoryCopy = showCategory ? await loadCategoryCopy(locale) : undefined;
-const category = showCategory ? getCategory(tool.category) : undefined;
-const categoryLabel = category
-  ? (categoryCopy?.[category.id]?.label ?? category.label)
-  : undefined;
 ---
 
 <a href={localizedToolPath(tool, locale)} class="block h-full">
-  <Card className="h-full transition-colors hover:bg-muted/40">
+  <Card size="sm" className="h-full transition-colors hover:bg-muted/50">
     <CardHeader>
       <div class="flex items-start gap-3">
         <ToolCardMark markId={markId} categoryId={tool.category} />
-        <div class="min-w-0 flex-1 space-y-1">
-          <div class="flex items-start justify-between gap-2">
-            <CardTitle className="text-pretty text-base">{cardTitle}</CardTitle>
-            <div class="flex shrink-0 flex-wrap justify-end gap-1">
-              {shortcut ? <Badge variant="secondary">{shortcut}</Badge> : null}
-              {categoryLabel ? <Badge variant="outline">{categoryLabel}</Badge> : null}
-              {!shortcut && !categoryLabel && tool.featured ? (
-                <Badge variant="secondary">{messages.tool.featured}</Badge>
-              ) : null}
-            </div>
-          </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <CardTitle className="text-pretty">{cardTitle}</CardTitle>
           {description ? (
             <CardDescription className="line-clamp-2">{description}</CardDescription>
           ) : null}
         </div>
       </div>
+      {shortcut ? (
+        <CardAction>
+          <Badge variant="secondary">{shortcut}</Badge>
+        </CardAction>
+      ) : null}
     </CardHeader>
   </Card>
 </a>

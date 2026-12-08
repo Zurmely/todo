@@ -1,4 +1,10 @@
 ---
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { defaultLocale, loadShared, type Locale } from "@/lib/i18n";
 import sponsors from "@/data/sponsors.json";
 
@@ -17,21 +23,29 @@ const items = (sponsors[slot] ?? []) as Sponsor[];
 const label = slot === "home" ? messages.sponsors.home : messages.sponsors.tool;
 ---
 
-<aside class="border-border bg-muted/40 rounded-xl border px-4 py-3" aria-label={label}>
-  <p class="text-muted-foreground mb-2 text-xs font-medium uppercase">{label}</p>
-  {
-    items.length === 0 ? (
-      <p class="text-muted-foreground text-sm">{messages.sponsors.placeholder}</p>
-    ) : (
-      <ul class="flex flex-wrap items-center gap-4">
-        {items.map((item) => (
-          <li>
-            <a href={item.href} rel="noopener sponsored" class="text-sm font-medium underline-offset-4 hover:underline">
-              {item.name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+<aside aria-label={label}>
+  <Card>
+    <CardHeader>
+      <CardDescription>{label}</CardDescription>
+      {
+        items.length === 0 ? (
+          <CardTitle>{messages.sponsors.placeholder}</CardTitle>
+        ) : (
+          <ul class="flex flex-wrap items-center gap-4">
+            {items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  rel="noopener sponsored"
+                  class="text-sm font-medium underline-offset-4 hover:underline"
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </CardHeader>
+  </Card>
 </aside>

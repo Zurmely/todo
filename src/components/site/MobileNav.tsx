@@ -1,7 +1,6 @@
 import { Menu } from "lucide-react";
 
 import { CategoryIcon } from "@/components/site/CategoryIcon";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -55,9 +54,6 @@ export function MobileNav({
                 >
                   <CategoryIcon category={category.id as CategoryId} />
                   <span className="min-w-0 flex-1">{category.label}</span>
-                  {typeof category.count === "number" ? (
-                    <Badge variant="secondary">{category.count}</Badge>
-                  ) : null}
                 </a>
               </li>
             ))}

@@ -9,8 +9,8 @@ const locale = Astro.props.locale ?? defaultLocale;
 const messages = await loadShared(locale);
 ---
 
-<footer class="border-border mt-16 border-t">
-  <div class="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+<footer class="border-border mt-8 border-t">
+  <div class="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm sm:flex-row sm:items-center sm:justify-between">
     <p>{messages.footer.localNotice}</p>
     <nav aria-label="Legal">
       <ul class="flex flex-wrap gap-4">

@@ -22,7 +22,7 @@ export function DropSuggest({
 
   return (
     <I18nProvider locale={locale} messages={messages}>
-      <div className="space-y-3">
+      <div className="flex flex-col gap-3">
         <DropZone
           multiple
           onFiles={async (files) => {

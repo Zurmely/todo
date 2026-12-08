@@ -1,11 +1,11 @@
 import { ChevronDown } from "lucide-react";
 
 import { CategoryIcon } from "@/components/site/CategoryIcon";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
@@ -32,31 +32,26 @@ export function CategoryNav({
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="ghost" className="hidden md:inline-flex">
           {label}
-          <ChevronDown />
+          <ChevronDown data-icon="inline-end" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80">
         <DropdownMenuLabel>{label}</DropdownMenuLabel>
-        {categories.map((category) => (
-          <DropdownMenuItem
-            key={category.slug}
-            className="items-start gap-2"
-            onSelect={() => {
-              window.location.assign(category.href);
-            }}
-          >
-            <CategoryIcon category={category.slug} className="mt-0.5" />
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="flex items-center justify-between gap-2">
-                <span className="font-medium">{category.label}</span>
-                <Badge variant="secondary">{category.count}</Badge>
-              </span>
-              <span className="text-muted-foreground line-clamp-2 text-xs">
-                {category.description}
-              </span>
-            </span>
-          </DropdownMenuItem>
-        ))}
+        <DropdownMenuGroup>
+          {categories.map((category) => (
+            <DropdownMenuItem key={category.slug} className="items-start gap-2" asChild>
+              <a href={category.href}>
+                <CategoryIcon category={category.slug} className="mt-0.5" />
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="font-medium">{category.label}</span>
+                  <span className="text-muted-foreground line-clamp-2 text-xs">
+                    {category.description}
+                  </span>
+                </span>
+              </a>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -3,10 +3,16 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardAction,
   CardContent,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import {
   clearRecentFiles,
   listRecentFiles,
@@ -35,27 +41,33 @@ export function RecentFiles({
 
   return (
     <Card>
-      <CardHeader className="flex-row items-center justify-between">
+      <CardHeader>
         <CardTitle>{title}</CardTitle>
         {items.length > 0 ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={async () => {
-              await clearRecentFiles();
-              refresh();
-            }}
-          >
-            {clearLabel}
-          </Button>
+          <CardAction>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={async () => {
+                await clearRecentFiles();
+                refresh();
+              }}
+            >
+              {clearLabel}
+            </Button>
+          </CardAction>
         ) : null}
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (
-          <p className="text-muted-foreground text-sm">{empty}</p>
+          <Empty className="py-2">
+            <EmptyHeader>
+              <EmptyTitle>{empty}</EmptyTitle>
+            </EmptyHeader>
+          </Empty>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-2 sm:grid-cols-2">
             {items.map((item) => (
               <li key={item.id}>
                 <a
@@ -73,8 +85,8 @@ export function RecentFiles({
                   ) : (
                     <span className="bg-muted size-10 rounded-md" />
                   )}
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium">{item.name}</span>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="truncate text-sm font-medium">{item.name}</span>
                     <span className="text-muted-foreground text-xs">
                       {formatBytes(item.size)}
                     </span>
