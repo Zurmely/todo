@@ -231,3 +231,11 @@ export {
   type GenerateRenavamOptions,
 } from "./renavam";
 export { generateVeiculo, type GenerateVeiculoOptions, type Veiculo } from "./veiculos";
+
+export {
+  generateCreditCard,
+  isValidCreditCard,
+  type CreditCardBrand,
+  type GeneratedCard,
+} from "./cartao";
+export { generatePerson, type GeneratedPerson } from "./pessoas";
