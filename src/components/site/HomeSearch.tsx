@@ -28,12 +28,12 @@ export function HomeSearch({
       type="button"
       variant="outline"
       size="lg"
-      className="text-muted-foreground h-11 w-full max-w-xl justify-between gap-3 rounded-xl px-4"
+      className="text-muted-foreground h-11 w-full max-w-xl justify-between gap-2 rounded-xl px-4 font-normal"
       onClick={() => requestOpenSearch()}
       aria-label={openLabel}
       aria-keyshortcuts="Control+K Meta+K"
     >
-      <span className="flex min-w-0 items-center gap-3">
+      <span className="flex min-w-0 items-center gap-2">
         <Search data-icon="inline-start" />
         <span className="truncate">{placeholder}</span>
       </span>
