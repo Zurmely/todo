@@ -3,20 +3,6 @@ import * as React from "react";
 import { HomeToolCard, type HomeCardTool } from "@/components/site/HomeToolCard";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = React.useState(false);
-
-  React.useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-
-  return reduced;
-}
-
 export function HomeMostUsed({
   title,
   empty,
@@ -26,15 +12,60 @@ export function HomeMostUsed({
   empty: string;
   tools: HomeCardTool[];
 }) {
-  const reduced = usePrefersReducedMotion();
-  const [mounted, setMounted] = React.useState(false);
-
+  const scrollerRef = React.useRef<HTMLDivElement>(null);
+  const dragRef = React.useRef<{
+    pointerId: number;
+    startX: number;
+    startLeft: number;
+    moved: boolean;
+  } | null>(null);
   React.useEffect(() => {
-    setMounted(true);
+    const onMove = (event: PointerEvent) => {
+      const node = scrollerRef.current;
+      const drag = dragRef.current;
+      if (!node || !drag || drag.pointerId !== event.pointerId) return;
+      const delta = event.clientX - drag.startX;
+      if (Math.abs(delta) > 4) drag.moved = true;
+      if (drag.moved) {
+        node.scrollLeft = drag.startLeft - delta;
+        event.preventDefault();
+      }
+    };
+
+    const onUp = (event: PointerEvent) => {
+      const drag = dragRef.current;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      if (drag.moved) {
+        const swallow = (clickEvent: MouseEvent) => {
+          clickEvent.preventDefault();
+          clickEvent.stopPropagation();
+        };
+        window.addEventListener("click", swallow, { capture: true, once: true });
+      }
+      dragRef.current = null;
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
   }, []);
 
-  const animate = mounted && !reduced && tools.length > 1;
-  const groups = animate ? [tools, tools] : [tools];
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const node = scrollerRef.current;
+    if (!node) return;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startLeft: node.scrollLeft,
+      moved: false,
+    };
+  };
 
   return (
     <section className="flex flex-col gap-6">
@@ -46,27 +77,18 @@ export function HomeMostUsed({
           </EmptyHeader>
         </Empty>
       ) : (
-        <div className="home-marquee" data-reduced={reduced ? "true" : undefined}>
-          <div
-            className="home-marquee-track"
-            data-animate={animate ? "true" : "false"}
-          >
-            {groups.map((group, index) => (
-              <div
-                key={index}
-                className="flex shrink-0 gap-4 pr-4"
-                aria-hidden={index > 0 || undefined}
-              >
-                {group.map((tool) => (
-                  <HomeToolCard
-                    key={`${index}-${tool.category}-${tool.slug}`}
-                    tool={tool}
-                    className="w-72 shrink-0"
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
+        <div
+          ref={scrollerRef}
+          className="home-most-used-scroller cursor-grab active:cursor-grabbing"
+          onPointerDown={onPointerDown}
+        >
+          {tools.map((tool) => (
+            <HomeToolCard
+              key={`${tool.category}-${tool.slug}`}
+              tool={tool}
+              className="w-80 shrink-0 snap-start"
+            />
+          ))}
         </div>
       )}
     </section>

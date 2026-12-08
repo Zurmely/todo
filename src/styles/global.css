@@ -171,39 +171,23 @@
     }
 }
 
-@keyframes home-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.home-marquee {
-  overflow: hidden;
+.home-most-used-scroller {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding-block: 0.25rem;
   mask-image: linear-gradient(
     to right,
     transparent,
-    black 1.25rem,
-    black calc(100% - 1.25rem),
+    black 1.5rem,
+    black calc(100% - 1.5rem),
     transparent
   );
 }
 
-.home-marquee[data-reduced="true"] {
-  overflow-x: auto;
-}
-
-.home-marquee-track {
-  display: flex;
-  width: max-content;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-marquee-track[data-animate="true"] {
-    animation: home-marquee 48s linear infinite;
-  }
-
-  .home-marquee:hover .home-marquee-track[data-animate="true"],
-  .home-marquee:focus-within .home-marquee-track[data-animate="true"] {
-    animation-play-state: paused;
-  }
+[data-home-card] {
+  background-color: color-mix(in srgb, var(--category-accent) 18%, var(--card)) !important;
 }

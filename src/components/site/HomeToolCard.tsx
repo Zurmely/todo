@@ -20,24 +20,31 @@ export function HomeToolCard({
   tool: HomeCardTool;
   className?: string;
 }) {
-  const accent = `var(--category-${tool.category})`;
-
   return (
-    <a href={tool.href} className={cn("block h-full", className)}>
+    <a
+      href={tool.href}
+      draggable={false}
+      onDragStart={(event) => event.preventDefault()}
+      className={cn("flex self-stretch", className)}
+    >
       <Card
-        size="sm"
-        className="h-full bg-transparent transition-colors"
-        style={{
-          background: `color-mix(in oklch, ${accent} 14%, var(--card))`,
-        }}
+        data-home-card=""
+        className="h-full min-h-[11.25rem] w-full overflow-visible py-6"
+        style={
+          {
+            "--category-accent": `var(--category-${tool.category})`,
+          } as React.CSSProperties
+        }
       >
-        <CardHeader>
+        <CardHeader className="gap-3">
           <div className="flex items-start gap-3">
             <ToolCardMark markId={tool.markId} categoryId={tool.category} />
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <CardTitle className="text-pretty">{tool.title}</CardTitle>
+            <div className="flex min-w-0 flex-1 flex-col gap-2">
+              <CardTitle className="text-pretty leading-snug">{tool.title}</CardTitle>
               {tool.description ? (
-                <CardDescription className="line-clamp-2">{tool.description}</CardDescription>
+                <CardDescription className="line-clamp-3 leading-relaxed">
+                  {tool.description}
+                </CardDescription>
               ) : null}
             </div>
           </div>
