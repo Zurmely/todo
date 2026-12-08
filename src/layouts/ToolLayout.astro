@@ -1,0 +1,40 @@
+---
+import RelatedTools from "@/components/site/RelatedTools.astro";
+import SponsorSlot from "@/components/site/SponsorSlot.astro";
+import ToolHeader from "@/components/site/ToolHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { canonicalUrl, toolJsonLd } from "@/lib/seo";
+import { ptBR } from "@/lib/i18n/pt-BR";
+import { toolPath, type ToolDefinition } from "@/tools";
+
+interface Props {
+  tool: ToolDefinition;
+}
+
+const { tool } = Astro.props;
+const path = toolPath(tool);
+const url = canonicalUrl(path, Astro.site);
+---
+
+<BaseLayout
+  title={tool.title}
+  description={tool.description}
+  path={path}
+  jsonLd={toolJsonLd(tool, url)}
+>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+    <div class="space-y-8">
+      <ToolHeader tool={tool} />
+      <slot />
+      {
+        tool.category === "brasil" ? (
+          <p class="text-muted-foreground text-sm">{ptBR.brasilDisclaimer}</p>
+        ) : null
+      }
+      <RelatedTools tool={tool} />
+    </div>
+    <div class="space-y-4">
+      <SponsorSlot slot="tool" />
+    </div>
+  </div>
+</BaseLayout>

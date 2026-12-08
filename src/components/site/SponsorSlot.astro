@@ -1,0 +1,34 @@
+---
+import { ptBR } from "@/lib/i18n/pt-BR";
+import sponsors from "@/data/sponsors.json";
+
+type Slot = "home" | "tool";
+type Sponsor = { name: string; href: string; src?: string };
+
+interface Props {
+  slot: Slot;
+}
+
+const { slot } = Astro.props;
+const items = (sponsors[slot] ?? []) as Sponsor[];
+const label = slot === "home" ? ptBR.sponsors.home : ptBR.sponsors.tool;
+---
+
+<aside class="border-border bg-muted/40 rounded-xl border px-4 py-3" aria-label={label}>
+  <p class="text-muted-foreground mb-2 text-xs font-medium uppercase">{label}</p>
+  {
+    items.length === 0 ? (
+      <p class="text-muted-foreground text-sm">{ptBR.sponsors.placeholder}</p>
+    ) : (
+      <ul class="flex flex-wrap items-center gap-4">
+        {items.map((item) => (
+          <li>
+            <a href={item.href} rel="noopener sponsored" class="text-sm font-medium underline-offset-4 hover:underline">
+              {item.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</aside>

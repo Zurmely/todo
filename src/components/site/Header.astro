@@ -1,0 +1,37 @@
+---
+import { categories } from "@/lib/categories";
+import { ptBR } from "@/lib/i18n/pt-BR";
+import { buildSearchIndex } from "@/lib/search";
+import { MobileNav } from "@/components/site/MobileNav";
+import { SearchPalette } from "@/components/site/SearchPalette";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
+
+const searchItems = buildSearchIndex();
+const navCategories = categories;
+---
+
+<header class="border-border bg-background/80 sticky top-0 z-40 border-b backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+    <a href="/" class="font-heading text-base font-semibold tracking-tight">
+      {ptBR.siteName}
+    </a>
+    <nav class="hidden min-w-0 flex-1 md:block" aria-label={ptBR.nav.categories}>
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        {
+          navCategories.map((category) => (
+            <li>
+              <a class="text-muted-foreground hover:text-foreground" href={`/${category.slug}`}>
+                {category.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="ml-auto flex items-center gap-1">
+      <SearchPalette client:idle items={searchItems} />
+      <ThemeToggle client:load />
+      <MobileNav client:load categories={navCategories} />
+    </div>
+  </div>
+</header>

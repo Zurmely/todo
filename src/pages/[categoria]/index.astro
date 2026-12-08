@@ -1,0 +1,50 @@
+---
+import { CategoryFilter } from "@/components/site/CategoryFilter";
+import ToolCard from "@/components/site/ToolCard.astro";
+import { categories, getCategory } from "@/lib/categories";
+import { ptBR } from "@/lib/i18n/pt-BR";
+import CategoryLayout from "@/layouts/CategoryLayout.astro";
+import { toolsIn, toolPath } from "@/tools";
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { categoria: category.slug },
+  }));
+}
+
+const category = getCategory(Astro.params.categoria!);
+if (!category) return Astro.redirect("/404");
+
+const tools = toolsIn(category.id);
+const featured = tools.filter((tool) => tool.featured);
+const filterable = tools.map((tool) => ({
+  href: toolPath(tool),
+  title: tool.title,
+  description: tool.description,
+}));
+---
+
+<CategoryLayout category={category}>
+  {
+    tools.length === 0 ? (
+      <p class="text-muted-foreground">{ptBR.category.empty}</p>
+    ) : (
+      <div class="space-y-10">
+        {featured.length > 0 ? (
+          <section class="space-y-3">
+            <h2 class="font-heading text-lg font-medium">{ptBR.category.featured}</h2>
+            <div class="grid gap-3 sm:grid-cols-2">
+              {featured.map((tool) => (
+                <ToolCard tool={tool} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+        <section class="space-y-3">
+          <h2 class="font-heading text-lg font-medium">{ptBR.category.all}</h2>
+          <CategoryFilter client:idle tools={filterable} />
+        </section>
+      </div>
+    )
+  }
+</CategoryLayout>

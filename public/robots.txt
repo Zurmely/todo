@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Do not advertise preview hosts.
+# Sitemap is emitted at /sitemap.xml when PUBLIC_SITE_URL is set.

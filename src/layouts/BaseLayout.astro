@@ -1,0 +1,80 @@
+---
+import Analytics from "@/components/site/Analytics.astro";
+import Footer from "@/components/site/Footer.astro";
+import Header from "@/components/site/Header.astro";
+import { OfflineBanner } from "@/components/site/OfflineBanner";
+import { ToasterHost } from "@/components/site/ToasterHost";
+import { canonicalUrl, pageTitle, webAppJsonLd } from "@/lib/seo";
+import { ptBR } from "@/lib/i18n/pt-BR";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  jsonLd?: unknown;
+}
+
+const { title, description, path, jsonLd } = Astro.props;
+const canonical = canonicalUrl(path, Astro.site);
+const fullTitle = pageTitle(title);
+const json = jsonLd ?? webAppJsonLd(canonical);
+const ogImage = canonicalUrl("/favicon.svg", Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    {canonical ? <meta property="og:url" content={canonical} /> : null}
+    {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem("ferramentas-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const dark = stored === "dark" || (stored !== "light" && prefersDark);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch {}
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(json)} />
+    <Analytics />
+  </head>
+  <body class="bg-background text-foreground min-h-screen antialiased">
+    <a
+      href="#conteudo"
+      class="bg-primary text-primary-foreground sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-md focus:px-3 focus:py-2"
+    >
+      {ptBR.skipToContent}
+    </a>
+    <OfflineBanner client:idle />
+    <Header />
+    <main id="conteudo" class="mx-auto w-full max-w-6xl px-4 py-8">
+      <slot />
+    </main>
+    <Footer />
+    <ToasterHost client:load />
+    <script is:inline>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").then(() => {
+            window.dispatchEvent(new Event("sw-ready"));
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

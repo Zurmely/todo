@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ptBR } from "@/lib/i18n/pt-BR";
+import Content from "@/content/legal/sobre.md";
+---
+
+<BaseLayout
+  title={ptBR.legal.aboutTitle}
+  description={`${ptBR.tagline} ${ptBR.localFirst}`}
+  path="/sobre"
+>
+  <article class="max-w-2xl space-y-4 [&_h1]:text-3xl [&_h1]:font-semibold [&_p]:text-muted-foreground">
+    <Content />
+  </article>
+</BaseLayout>
