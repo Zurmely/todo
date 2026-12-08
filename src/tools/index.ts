@@ -1,13 +1,10 @@
 import type { CategoryId, ToolDefinition } from "./types";
+import { textoUtilidadesTools } from "./texto-utilidades.generated";
 
 export type { CategoryId, Priority, ToolDefinition, ToolSource } from "./types";
 export { defineTool } from "./define";
 
-/**
- * Build-time registry. Tool cards append entries here; this PR ships the
- * contract with an empty list so later agents can land islands separately.
- */
-export const tools: ToolDefinition[] = [];
+export const tools: ToolDefinition[] = [...textoUtilidadesTools];
 
 const seen = new Set<string>();
 for (const tool of tools) {
