@@ -1,0 +1,86 @@
+{
+  "break-even-calculator": {
+    "title": "Calculadora de ponto de equilíbrio",
+    "description": "Calcule o ponto de equilíbrio entre custos fixos, variáveis e preço de venda."
+  },
+  "commission-calculator": {
+    "title": "Calculadora de comissão",
+    "description": "Estime comissões sobre vendas com percentual e base informados."
+  },
+  "conversion-rate-calculator": {
+    "title": "Calculadora de taxa de conversão",
+    "description": "Converta visitas em vendas calculando taxa de conversão e funil básico."
+  },
+  "cpc-calculator": {
+    "title": "Calculadora de CPC",
+    "description": "Descubra o custo por clique a partir do investimento e dos cliques."
+  },
+  "cpm-calculator": {
+    "title": "Calculadora de CPM",
+    "description": "Calcule CPM com base em impressões e valor gasto em mídia."
+  },
+  "credit-note": {
+    "title": "Nota de crédito",
+    "description": "Monte nota de crédito com itens e totais e exporte para impressão."
+  },
+  "ctr-calculator": {
+    "title": "Calculadora de CTR",
+    "description": "Meça cliques sobre impressões para acompanhar CTR de campanhas."
+  },
+  "expense-report": {
+    "title": "Relatório de despesas",
+    "description": "Organize despesas por período e categoria em relatório exportável."
+  },
+  "gerador-de-curriculo": {
+    "title": "Gerador de currículo",
+    "description": "Preencha seções profissionais e gere currículo em layout pronto para PDF."
+  },
+  "invoice-generator": {
+    "title": "Gerador de fatura",
+    "description": "Emita fatura com itens, impostos e totais e baixe o documento."
+  },
+  "markup-calculator": {
+    "title": "Calculadora de markup",
+    "description": "Calcule markup sobre custo para chegar ao preço de venda desejado."
+  },
+  "packing-slip": {
+    "title": "Romaneio de envio",
+    "description": "Liste produtos do envio em romaneio para conferência e entrega."
+  },
+  "profit-margin-calculator": {
+    "title": "Calculadora de margem de lucro",
+    "description": "Veja margem de lucro bruta e líquida a partir de custo e preço."
+  },
+  "proforma-invoice": {
+    "title": "Fatura proforma",
+    "description": "Gere fatura proforma para cotações e processos aduaneiros."
+  },
+  "purchase-order-generator": {
+    "title": "Gerador de ordem de compra",
+    "description": "Crie ordem de compra com fornecedor, itens e condições."
+  },
+  "quote-estimate-generator": {
+    "title": "Gerador de orçamento",
+    "description": "Produza orçamento detalhado com validade e totais para enviar ao cliente."
+  },
+  "receipt-generator": {
+    "title": "Gerador de recibo",
+    "description": "Emita recibo simples com valor, pagador e descrição do serviço."
+  },
+  "revenue-calculator": {
+    "title": "Calculadora de receita",
+    "description": "Projete receita multiplicando preço, volume e período informados."
+  },
+  "roas-calculator": {
+    "title": "Calculadora de ROAS",
+    "description": "Calcule retorno sobre gasto em anúncios (ROAS) com receita atribuída."
+  },
+  "simple-bill-generator": {
+    "title": "Gerador de conta simples",
+    "description": "Gere conta simplificada para cobranças informais entre partes."
+  },
+  "timesheet-to-invoice": {
+    "title": "Planilha de horas para fatura",
+    "description": "Transforme horas registradas em fatura com taxa horária e totais."
+  }
+}

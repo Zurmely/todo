@@ -7,11 +7,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ptBR } from "@/lib/i18n/pt-BR";
 import { resolveTheme, toggleTheme } from "@/scripts/theme";
 import * as React from "react";
 
-export function ThemeToggle() {
+export function ThemeToggle({ label }: { label: string }) {
   const [theme, setTheme] = React.useState<"light" | "dark">("light");
 
   React.useEffect(() => {
@@ -26,13 +25,13 @@ export function ThemeToggle() {
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={ptBR.theme.toggle}
+            aria-label={label}
             onClick={() => setTheme(toggleTheme())}
           >
             {theme === "dark" ? <Sun /> : <Moon />}
           </Button>
         </TooltipTrigger>
-        <TooltipContent>{ptBR.theme.toggle}</TooltipContent>
+        <TooltipContent>{label}</TooltipContent>
       </Tooltip>
     </TooltipProvider>
   );

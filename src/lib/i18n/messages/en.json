@@ -1,0 +1,102 @@
+{
+  "siteName": "Ferramentas",
+  "tagline": "Online tools that run in your browser.",
+  "localFirst": "Everything runs in your browser.",
+  "processedInBrowser": "Processed on this device.",
+  "skipToContent": "Skip to content",
+  "language": "Language",
+  "search": {
+    "placeholder": "Search tools…",
+    "shortcut": "Search",
+    "empty": "No tools found.",
+    "groupCategories": "Categories",
+    "open": "Open search"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Categories",
+    "menu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "about": "About",
+    "localNotice": "Generated files and documents stay on this device."
+  },
+  "home": {
+    "title": "Tools in the browser",
+    "hero": "Drop a file or search for a tool. See the result here, in the browser.",
+    "ctaPrivacy": "How privacy works",
+    "dropHint": "Drop a file to see suggested categories",
+    "mostUsed": "Most used",
+    "mostUsedEmpty": "Popular tools show up here once the catalog is published.",
+    "brasilShortcuts": "Brazil shortcuts",
+    "categories": "Categories",
+    "recent": "Recent on this device",
+    "recentEmpty": "Files you open in tools appear here. Only the name and thumbnail are stored in this browser.",
+    "recentClear": "Clear recent",
+    "toolsCountOne": "1 tool",
+    "toolsCountOther": "{n} tools"
+  },
+  "category": {
+    "empty": "No tools in this category yet.",
+    "filter": "Filter by name",
+    "featured": "Featured",
+    "all": "All"
+  },
+  "tool": {
+    "backToCategory": "Back to category",
+    "related": "Related tools",
+    "download": "Download",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Allow clipboard access and try again.",
+    "emptyInput": "Choose a file to start.",
+    "done": "Download started.",
+    "error": "This file could not be processed.",
+    "localNotice": "Processed in this browser.",
+    "loading": "Loading tool…",
+    "missing": "Tool not found.",
+    "loadFailed": "The tool could not be loaded.",
+    "featured": "Featured",
+    "limitationsTitle": "Limitations"
+  },
+  "files": {
+    "drop": "Drop the file here",
+    "orBrowse": "or choose from this device",
+    "browse": "Choose file",
+    "tooLarge": "This file is too large to process in the browser.",
+    "invalidType": "This file type is not accepted here.",
+    "readFailed": "The file could not be read."
+  },
+  "offline": {
+    "ready": "Available offline on pages you have already visited."
+  },
+  "sponsors": {
+    "home": "Sponsors",
+    "tool": "Sponsor",
+    "placeholder": "Sponsor slot."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This route does not exist. Go home or search for a tool.",
+    "home": "Go to home"
+  },
+  "legal": {
+    "privacyTitle": "Privacy",
+    "privacyDescription": "Files stay on this device. Processing happens in the browser.",
+    "termsTitle": "Terms of use",
+    "termsDescription": "Terms of use for the in-browser tools.",
+    "aboutTitle": "About"
+  },
+  "brasilLimitations": [
+    "Generated numbers and documents are random and intended for software tests.",
+    "Validation covers format and check digits, not civil registry records."
+  ]
+}

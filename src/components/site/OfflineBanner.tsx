@@ -1,8 +1,6 @@
 import * as React from "react";
 
-import { ptBR } from "@/lib/i18n/pt-BR";
-
-export function OfflineBanner() {
+export function OfflineBanner({ message }: { message: string }) {
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
@@ -20,7 +18,7 @@ export function OfflineBanner() {
 
   return (
     <p className="bg-muted text-muted-foreground px-4 py-1.5 text-center text-xs">
-      {ptBR.offline.ready}
+      {message}
     </p>
   );
 }

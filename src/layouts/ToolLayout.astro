@@ -4,37 +4,51 @@ import SponsorSlot from "@/components/site/SponsorSlot.astro";
 import ToolHeader from "@/components/site/ToolHeader.astro";
 import { LimitationsSection } from "@/components/LimitationsSection";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  defaultLocale,
+  loadShared,
+  localeMeta,
+  localizedToolPath,
+  type Locale,
+  type LocalizedTool,
+} from "@/lib/i18n";
 import { canonicalUrl, toolJsonLd } from "@/lib/seo";
-import { toolPath, type ToolDefinition } from "@/tools";
 
 interface Props {
-  tool: ToolDefinition;
+  tool: LocalizedTool;
+  locale?: Locale;
 }
 
+const locale = Astro.props.locale ?? defaultLocale;
 const { tool } = Astro.props;
-const path = toolPath(tool);
+const messages = await loadShared(locale);
+const path = localizedToolPath(tool, locale);
 const url = canonicalUrl(path, Astro.site);
+const limitations =
+  tool.limitations ??
+  (tool.category === "brasil" ? messages.brasilLimitations : undefined);
 ---
 
 <BaseLayout
   title={tool.title}
   description={tool.description}
   path={path}
-  jsonLd={toolJsonLd(tool, url)}
+  locale={locale}
+  jsonLd={toolJsonLd(tool, url, localeMeta[locale].bcp47)}
 >
   <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
     <div class="space-y-8">
-      <ToolHeader tool={tool} />
+      <ToolHeader tool={tool} locale={locale} />
       <slot />
       {
-        tool.limitations?.length ? (
-          <LimitationsSection items={tool.limitations} />
+        limitations?.length ? (
+          <LimitationsSection items={limitations} title={messages.tool.limitationsTitle} />
         ) : null
       }
-      <RelatedTools tool={tool} />
+      <RelatedTools tool={tool} locale={locale} />
     </div>
     <div class="space-y-4">
-      <SponsorSlot slot="tool" />
+      <SponsorSlot slot="tool" locale={locale} />
     </div>
   </div>
 </BaseLayout>

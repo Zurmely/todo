@@ -1,22 +1,22 @@
-const locale = "pt-BR";
+const defaultNumberLocale = "pt-BR";
 
-export function formatNumber(value: number): string {
+export function formatNumber(value: number, locale = defaultNumberLocale): string {
   return new Intl.NumberFormat(locale).format(value);
 }
 
 export function formatCurrency(value: number): string {
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(defaultNumberLocale, {
     style: "currency",
     currency: "BRL",
   }).format(value);
 }
 
 export function formatDate(value: Date): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: "short" }).format(value);
+  return new Intl.DateTimeFormat(defaultNumberLocale, { dateStyle: "short" }).format(value);
 }
 
 export function formatDateTime(value: Date): string {
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(defaultNumberLocale, {
     dateStyle: "short",
     timeStyle: "short",
   }).format(value);
@@ -31,5 +31,5 @@ export function formatBytes(bytes: number): string {
     size /= 1024;
     unit += 1;
   }
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(size)} ${units[unit]}`;
+  return `${new Intl.NumberFormat(defaultNumberLocale, { maximumFractionDigits: 1 }).format(size)} ${units[unit]}`;
 }

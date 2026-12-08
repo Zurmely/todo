@@ -1,0 +1,58 @@
+{
+  "brasil": {
+    "label": "Brasil",
+    "description": "CPF, CNPJ, PIX, boleto y otros documentos ficticios para pruebas."
+  },
+  "imagens": {
+    "label": "Imágenes",
+    "description": "Comprimir, convertir y editar fotos e ilustraciones."
+  },
+  "pdf": {
+    "label": "PDF",
+    "description": "Unir, dividir, convertir y revisar documentos PDF."
+  },
+  "dados": {
+    "label": "Datos",
+    "description": "Trabaja con CSV, JSON, YAML y estadísticas en tablas."
+  },
+  "desenvolvedor": {
+    "label": "Desarrollador",
+    "description": "Codificadores, formateadores y utilidades para quien programa."
+  },
+  "texto": {
+    "label": "Texto",
+    "description": "Contar, convertir y transformar texto."
+  },
+  "design": {
+    "label": "Diseño",
+    "description": "Colores, tipografía y fragmentos CSS para interfaces."
+  },
+  "arquivos": {
+    "label": "Archivos",
+    "description": "Inspeccionar, comprimir y comparar archivos."
+  },
+  "utilidades": {
+    "label": "Utilidades",
+    "description": "Códigos QR, temporizadores y atajos del día a día."
+  },
+  "negocios": {
+    "label": "Negocios",
+    "description": "Recibos, facturas y cuentas del día a día brasileño."
+  },
+  "social": {
+    "label": "Social",
+    "description": "Formatear leyendas, imágenes y contadores de caracteres."
+  },
+  "seguranca": {
+    "label": "Seguridad",
+    "description": "Contraseñas, tokens y hashes con parámetros bajo tu control."
+  },
+  "midia": {
+    "label": "Medios",
+    "description": "Audio y vídeo recortados y convertidos en el cliente."
+  },
+  "matematica": {
+    "label": "Matemáticas",
+    "description": "Calculadoras y conversiones con valores brasileños."
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "csv-analyzer": {
+    "title": "Analisador de CSV",
+    "description": "Inspeciona colunas e amostras para validar a estrutura antes de importar."
+  },
+  "csv-chart": {
+    "title": "Gráficos a partir de CSV",
+    "description": "Monta gráficos simples a partir de colunas numéricas do arquivo."
+  },
+  "csv-cleaner": {
+    "title": "Limpeza de CSV",
+    "description": "Remove linhas vazias, espaços sobrando e caracteres indesejados."
+  },
+  "csv-delimiter-converter": {
+    "title": "Converter delimitador CSV",
+    "description": "Troca vírgula, ponto e vírgula ou tabulação conforme o destino."
+  },
+  "csv-duplicates": {
+    "title": "Linhas duplicadas",
+    "description": "Encontra linhas repetidas para deduplicar bases antes da análise."
+  },
+  "csv-formatter": {
+    "title": "Formatador de CSV",
+    "description": "Alinha colunas e padroniza quebras para leitura em editores."
+  },
+  "csv-merge-columns": {
+    "title": "Mesclar colunas",
+    "description": "Une campos em uma coluna com separador que você define."
+  },
+  "csv-missing": {
+    "title": "Valores ausentes",
+    "description": "Aponta células vazias e colunas com muitos dados faltando."
+  },
+  "csv-sort-filter": {
+    "title": "Ordenar e filtrar",
+    "description": "Ordena linhas e filtra por valor sem abrir planilha desktop."
+  },
+  "csv-split-column": {
+    "title": "Dividir coluna",
+    "description": "Separa um campo em várias colunas usando delimitador ou posição."
+  },
+  "csv-studio": {
+    "title": "Estúdio CSV",
+    "description": "Edite, visualize e exporte planilhas CSV em um painel único."
+  },
+  "csv-to-json": {
+    "title": "CSV para JSON",
+    "description": "Transforma linhas da planilha em arrays JSON para APIs e scripts."
+  },
+  "csv-to-sql": {
+    "title": "CSV para SQL INSERT",
+    "description": "Gera comandos INSERT a partir das linhas importadas."
+  },
+  "csv-to-tsv": {
+    "title": "CSV para TSV",
+    "description": "Converte separadores para tabulação usada em BI e planilhas."
+  },
+  "csv-validator": {
+    "title": "Validador de CSV",
+    "description": "Verifica linhas malformadas e colunas com contagem irregular."
+  },
+  "json-diff": {
+    "title": "Comparar JSON",
+    "description": "Mostra adições e remoções entre dois documentos JSON."
+  },
+  "json-escape": {
+    "title": "Escapar JSON",
+    "description": "Escapa aspas e caracteres especiais para usar JSON dentro de strings."
+  },
+  "json-flatten": {
+    "title": "Achatamento JSON",
+    "description": "Transforma objetos aninhados em chaves com caminho completo."
+  },
+  "json-formatter": {
+    "title": "Formatador JSON",
+    "description": "Indenta e organiza JSON para revisar configs e respostas de API."
+  },
+  "json-minifier": {
+    "title": "Minificar JSON",
+    "description": "Remove espaços e quebras para payloads menores em produção."
+  },
+  "json-path": {
+    "title": "Testar JSONPath",
+    "description": "Avalia expressões JSONPath e destaca o trecho encontrado."
+  },
+  "json-schema": {
+    "title": "Gerar JSON Schema",
+    "description": "Sugere esquema a partir de um exemplo de dados JSON."
+  },
+  "json-sort-keys": {
+    "title": "Ordenar chaves JSON",
+    "description": "Reorganiza chaves em ordem alfabética para diffs previsíveis."
+  },
+  "json-studio": {
+    "title": "Estúdio JSON",
+    "description": "Formate, valide e converta JSON em um espaço de trabalho único."
+  },
+  "json-to-csv": {
+    "title": "JSON para CSV",
+    "description": "Expande listas JSON em linhas de planilha com colunas derivadas."
+  },
+  "json-to-sql": {
+    "title": "JSON para SQL INSERT",
+    "description": "Cria INSERTs SQL a partir de objetos ou arrays JSON."
+  },
+  "json-to-typescript": {
+    "title": "JSON para TypeScript",
+    "description": "Gera interfaces TypeScript espelhando a estrutura do JSON."
+  },
+  "json-unescape": {
+    "title": "Desescapar JSON",
+    "description": "Reverte sequências escapadas para JSON legível novamente."
+  },
+  "json-unflatten": {
+    "title": "Desachatar JSON",
+    "description": "Reconstrói objetos aninhados a partir de chaves achatadas."
+  },
+  "json-validator": {
+    "title": "Validador JSON",
+    "description": "Confirma sintaxe e indica onde o documento quebra."
+  },
+  "json-viewer": {
+    "title": "Visualizador JSON",
+    "description": "Navegue pela árvore com expansão de nós e busca rápida."
+  },
+  "mock-csv": {
+    "title": "Gerador de CSV fictício",
+    "description": "Cria planilhas de exemplo com colunas e tipos que você escolhe."
+  },
+  "mock-data-generator": {
+    "title": "Gerador de dados fictícios",
+    "description": "Produz registros aleatórios em JSON ou CSV para testes de interface."
+  },
+  "percentile-calculator": {
+    "title": "Calculadora de percentil",
+    "description": "Calcula percentis de uma lista numérica colada na ferramenta."
+  },
+  "standard-deviation": {
+    "title": "Desvio padrão",
+    "description": "Desvio padrão e variância amostral de valores informados."
+  },
+  "statistics-calculator": {
+    "title": "Estatísticas descritivas",
+    "description": "Média, mediana, moda e resumo numérico em um só resultado."
+  },
+  "tsv-to-csv": {
+    "title": "TSV para CSV",
+    "description": "Converte tabulações em CSV com vírgula para Excel e editores."
+  },
+  "yaml-json": {
+    "title": "YAML e JSON",
+    "description": "Converte entre YAML e JSON preservando a hierarquia dos dados."
+  }
+}

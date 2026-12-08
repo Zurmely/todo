@@ -1,6 +1,16 @@
 import { categories, type Category } from "@/lib/categories";
+import {
+  defaultLocale,
+  loadAllToolCopy,
+  loadCategoryCopy,
+  localizeCategories,
+  localizePath,
+  localizeTool,
+  localeMeta,
+  type Locale,
+} from "@/lib/i18n";
 import { tools, toolPath } from "@/tools";
-import type { CategoryId } from "@/tools/types";
+import type { CategoryId, ToolDefinition } from "@/tools/types";
 
 export type SearchItem = {
   kind: "tool" | "category";
@@ -38,28 +48,47 @@ function normalize(value: string): string {
 }
 
 export function buildSearchIndex(): SearchItem[] {
-  const categoryItems: SearchItem[] = categories.map((category) => ({
+  return assembleIndex(defaultLocale, categories, tools);
+}
+
+export async function buildLocalizedSearchIndex(locale: Locale): Promise<SearchItem[]> {
+  const localizedCats = localizeCategories(locale, await loadCategoryCopy(locale));
+  const copyByCategory = await loadAllToolCopy(locale);
+  const localizedTools = tools.map((tool) =>
+    localizeTool(tool, copyByCategory[tool.category] ?? {}),
+  );
+  return assembleIndex(locale, localizedCats, localizedTools);
+}
+
+function assembleIndex(
+  locale: Locale,
+  categoryList: Category[],
+  toolList: ToolDefinition[],
+): SearchItem[] {
+  const categoryItems: SearchItem[] = categoryList.map((category) => ({
     kind: "category",
     title: category.label,
     description: category.description,
-    href: `/${category.slug}`,
+    href: localizePath(`/${category.slug}`, locale),
     category: category.id,
     categoryLabel: category.label,
     keywords: [category.slug, category.label, ...CATEGORY_SYNONYMS[category.id]],
   }));
 
-  const toolItems: SearchItem[] = tools.map((tool) => {
-    const category = categories.find((entry) => entry.id === tool.category) as Category;
+  const toolItems: SearchItem[] = toolList.map((tool) => {
+    const category = categoryList.find((entry) => entry.id === tool.category) as Category;
+    const original = tools.find((entry) => entry.category === tool.category && entry.slug === tool.slug);
     return {
       kind: "tool",
       title: tool.title,
       description: tool.description,
-      href: toolPath(tool),
+      href: localizePath(toolPath(tool), locale),
       category: tool.category,
       categoryLabel: category.label,
       keywords: [
         tool.slug,
         tool.title,
+        original?.title ?? tool.title,
         ...(tool.keywords ?? []),
         ...(tool.aliases ?? []),
       ],
@@ -93,12 +122,16 @@ function scoreItem(item: SearchItem, tokens: string[]): number {
 
 /** Default palette listing when the query is empty: categories first, then tools. */
 export function defaultSearchResults(items: SearchItem[], limit = 16): SearchItem[] {
-  const categories = items.filter((item) => item.kind === "category");
-  const tools = items.filter((item) => item.kind === "tool");
-  return [...categories, ...tools].slice(0, limit);
+  const cats = items.filter((item) => item.kind === "category");
+  const toolItems = items.filter((item) => item.kind === "tool");
+  return [...cats, ...toolItems].slice(0, limit);
 }
 
-export function searchItems(query: string, items: SearchItem[]): SearchItem[] {
+export function searchItems(
+  query: string,
+  items: SearchItem[],
+  locale: Locale = defaultLocale,
+): SearchItem[] {
   const trimmed = query.trim();
   if (!trimmed) return defaultSearchResults(items);
 
@@ -106,23 +139,28 @@ export function searchItems(query: string, items: SearchItem[]): SearchItem[] {
     .split(/\s+/)
     .filter(Boolean);
 
+  const collator = localeMeta[locale].bcp47;
+
   return items
     .map((item) => ({ item, score: scoreItem(item, tokens) }))
     .filter((entry) => entry.score > 0)
     .sort(
       (a, b) =>
         b.score - a.score ||
-        a.item.title.localeCompare(b.item.title, "pt-BR", { sensitivity: "base" }),
+        a.item.title.localeCompare(b.item.title, collator, { sensitivity: "base" }),
     )
     .map((entry) => entry.item)
     .slice(0, 24);
 }
 
-export function groupByCategory(items: SearchItem[]): { label: string; items: SearchItem[] }[] {
+export function groupByCategory(
+  items: SearchItem[],
+  categoryGroupLabel = "Categorias",
+): { label: string; items: SearchItem[] }[] {
   const order: string[] = [];
   const groups = new Map<string, SearchItem[]>();
   for (const item of items) {
-    const label = item.kind === "category" ? "Categorias" : item.categoryLabel;
+    const label = item.kind === "category" ? categoryGroupLabel : item.categoryLabel;
     if (!groups.has(label)) {
       groups.set(label, []);
       order.push(label);

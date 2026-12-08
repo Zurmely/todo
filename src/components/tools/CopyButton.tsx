@@ -1,16 +1,19 @@
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n/context";
 import { copyText } from "@/lib/client/clipboard";
-import { ptBR } from "@/lib/i18n/pt-BR";
 
 export function CopyButton({
   text,
-  label = ptBR.tool.copy,
+  label,
 }: {
   text: string;
   label?: string;
 }) {
+  const { messages } = useI18n();
+  const resolved = label ?? messages.tool.copy;
+
   return (
     <Button
       type="button"
@@ -18,13 +21,13 @@ export function CopyButton({
       onClick={async () => {
         try {
           await copyText(text);
-          toast.success(ptBR.tool.copied);
+          toast.success(messages.tool.copied);
         } catch {
-          toast.error(ptBR.tool.copyFailed);
+          toast.error(messages.tool.copyFailed);
         }
       }}
     >
-      {label}
+      {resolved}
     </Button>
   );
 }

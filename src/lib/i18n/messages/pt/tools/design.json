@@ -1,0 +1,94 @@
+{
+  "aspect-ratio": {
+    "title": "Proporção de tela",
+    "description": "Calcula largura e altura mantendo a mesma razão entre formatos."
+  },
+  "border-radius": {
+    "title": "Raio de borda CSS",
+    "description": "Monte cantos arredondados e copie o snippet pronto para o CSS."
+  },
+  "color-picker-4devs": {
+    "title": "Seletor de cores (4Devs)",
+    "description": "Escolha cores no modelo usado por geradores 4Devs e copie HEX/RGB."
+  },
+  "color-tools": {
+    "title": "Seletor de cores",
+    "description": "Converta entre HEX, RGB e HSL e ajuste matiz, saturação e brilho."
+  },
+  "css-blob-generator": {
+    "title": "Blob em CSS",
+    "description": "Gere formas orgânicas com gradiente para fundos e hero sections."
+  },
+  "css-button-generator": {
+    "title": "Botão em CSS",
+    "description": "Ajuste cores, borda e sombra e exporte o CSS do botão."
+  },
+  "css-noise-generator": {
+    "title": "Ruído em CSS",
+    "description": "Crie texturas granuladas leves para fundos sem imagem pesada."
+  },
+  "css-shadow": {
+    "title": "Sombra em CSS",
+    "description": "Combine camadas de box-shadow e copie o valor final."
+  },
+  "dpi-calculator": {
+    "title": "DPI e tamanho de impressão",
+    "description": "Relaciona pixels, DPI e centímetros para arte de impressão."
+  },
+  "font-inspector": {
+    "title": "Pré-visualização de fontes",
+    "description": "Teste famílias, pesos e tamanhos com texto de exemplo."
+  },
+  "font-pairing": {
+    "title": "Pares de fontes",
+    "description": "Combine títulos e corpo com harmonias sugeridas para interfaces."
+  },
+  "glassmorphism-generator": {
+    "title": "Glassmorphism",
+    "description": "Fundo fosco com desfoque e borda semitransparente prontos para copiar."
+  },
+  "gradient-generator": {
+    "title": "Gerador de gradientes",
+    "description": "Crie gradientes lineares ou radiais e exporte CSS ou SVG."
+  },
+  "neo-brutalism-generator": {
+    "title": "Neo-brutalismo",
+    "description": "Cartões com bordas grossas, sombra sólida e cores contrastantes."
+  },
+  "neumorphism-generator": {
+    "title": "Neumorfismo",
+    "description": "Sombras internas e externas suaves para controles em relevo."
+  },
+  "palette-generator": {
+    "title": "Gerador de paleta",
+    "description": "Extraia ou gere paletas harmoniosas e copie tokens de cor."
+  },
+  "responsive-font-calculator": {
+    "title": "Fonte responsiva",
+    "description": "Calcule clamp() entre tamanhos mínimo e máximo por breakpoint."
+  },
+  "spacing-calculator": {
+    "title": "Escala de espaçamento",
+    "description": "Monte ritmo vertical com múltiplos de uma unidade base."
+  },
+  "svg-inspector": {
+    "title": "Inspetor SVG",
+    "description": "Liste nós, atributos e caixas delimitadoras do vetor."
+  },
+  "svg-optimizer": {
+    "title": "Otimizar SVG",
+    "description": "Remova metadados e simplifique paths para SVG mais leve."
+  },
+  "svg-tools": {
+    "title": "Visualizador SVG",
+    "description": "Pré-visualize e inspecione SVG com zoom e fundo configurável."
+  },
+  "text-shadow-generator": {
+    "title": "Sombra de texto",
+    "description": "Empilhe sombras coloridas em títulos e copie o CSS gerado."
+  },
+  "type-scale": {
+    "title": "Escala tipográfica",
+    "description": "Progride tamanhos de fonte com razão modular para hierarquia clara."
+  }
+}

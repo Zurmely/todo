@@ -9,14 +9,23 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { ptBR } from "@/lib/i18n/pt-BR";
+import { defaultLocale, type Locale } from "@/lib/i18n/locales";
+import type { SharedMessages } from "@/lib/i18n/types";
 import { groupByCategory, searchItems, type SearchItem } from "@/lib/search";
 
 function flatResults(groups: ReturnType<typeof groupByCategory>): SearchItem[] {
   return groups.flatMap((group) => group.items);
 }
 
-export function SearchPalette({ items }: { items: SearchItem[] }) {
+export function SearchPalette({
+  items,
+  labels,
+  locale = defaultLocale,
+}: {
+  items: SearchItem[];
+  labels: SharedMessages["search"];
+  locale?: Locale;
+}) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [activeIndex, setActiveIndex] = React.useState(0);
@@ -41,8 +50,8 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
     }
   }, [open]);
 
-  const results = searchItems(query, items);
-  const groups = groupByCategory(results);
+  const results = searchItems(query, items, locale);
+  const groups = groupByCategory(results, labels.groupCategories);
   const flat = flatResults(groups);
 
   React.useEffect(() => {
@@ -82,11 +91,11 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
         variant="outline"
         className="hidden min-w-48 justify-between text-muted-foreground md:inline-flex"
         onClick={() => setOpen(true)}
-        aria-label={ptBR.search.open}
+        aria-label={labels.open}
       >
         <span className="flex items-center gap-2">
           <Search />
-          {ptBR.search.placeholder}
+          {labels.placeholder}
         </span>
         <kbd className="text-xs">⌘K</kbd>
       </Button>
@@ -96,22 +105,22 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
         size="icon"
         className="md:hidden"
         onClick={() => setOpen(true)}
-        aria-label={ptBR.search.open}
+        aria-label={labels.open}
       >
         <Search />
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-lg" aria-describedBy={undefined}>
           <DialogHeader>
-            <DialogTitle>{ptBR.search.shortcut}</DialogTitle>
+            <DialogTitle>{labels.shortcut}</DialogTitle>
           </DialogHeader>
           <Input
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onInputKeyDown}
-            placeholder={ptBR.search.placeholder}
-            aria-label={ptBR.search.placeholder}
+            placeholder={labels.placeholder}
+            aria-label={labels.placeholder}
             role="combobox"
             aria-expanded={open}
             aria-controls="search-results"
@@ -123,11 +132,11 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
             id="search-results"
             className="max-h-80 overflow-y-auto"
             role="listbox"
-            aria-label={ptBR.search.placeholder}
+            aria-label={labels.placeholder}
           >
             {groups.length === 0 ? (
               <p className="text-muted-foreground py-6 text-center text-sm">
-                {ptBR.search.empty}
+                {labels.empty}
               </p>
             ) : (
               groups.map((group) => (

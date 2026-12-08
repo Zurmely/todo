@@ -1,0 +1,13 @@
+---
+import HomeView from "@/views/HomeView.astro";
+import { isPrefixedLocale, prefixedLocales } from "@/lib/i18n";
+
+export function getStaticPaths() {
+  return prefixedLocales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale;
+if (!isPrefixedLocale(locale)) return Astro.redirect("/404");
+---
+
+<HomeView locale={locale} />

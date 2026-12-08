@@ -47,7 +47,7 @@ import { extractPalette, type PaletteColor } from "@/lib/imagens/palette";
 import { stitchCanvases } from "@/lib/imagens/stitch";
 import { pdfPagesToImages } from "@/lib/pdf/export-images";
 import { imagensKinds } from "@/tools/imagens/kinds";
-import { ptBR } from "@/lib/i18n/pt-BR";
+import { useI18n } from "@/lib/i18n/context";
 
 type Props = { slug: string };
 
@@ -73,6 +73,7 @@ function Workspace({
   kind: string;
   effect?: string;
 }) {
+  const { messages } = useI18n();
   const [file, setFile] = React.useState<File | null>(null);
   const [preview, setPreview] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
@@ -179,7 +180,7 @@ function Workspace({
 
   const runSingle = async (processor: (canvas: HTMLCanvasElement) => Promise<Blob> | Blob) => {
     if (!file) {
-      toast.error(ptBR.tool.emptyInput);
+      toast.error(messages.tool.emptyInput);
       return;
     }
     setBusy(true);
@@ -195,9 +196,9 @@ function Workspace({
             ? "jpg"
             : (blob.type.split("/")[1] ?? "png");
       downloadBlob(`${name}-${slug}.${ext}`, blob);
-      toast.success(ptBR.tool.done);
+      toast.success(messages.tool.done);
     } catch {
-      toast.error(ptBR.tool.error);
+      toast.error(messages.tool.error);
     } finally {
       setBusy(false);
     }
@@ -236,7 +237,7 @@ function Workspace({
   const handlePrimary = async () => {
     if (kind === "pdf-to-images") {
       if (!file) {
-        toast.error(ptBR.tool.emptyInput);
+        toast.error(messages.tool.emptyInput);
         return;
       }
       setBusy(true);
@@ -246,9 +247,9 @@ function Workspace({
         pages.forEach((blob, i) => {
           downloadBlob(`pagina-${i + 1}.png`, blob);
         });
-        toast.success(ptBR.tool.done);
+        toast.success(messages.tool.done);
       } catch {
-        toast.error(ptBR.tool.error);
+        toast.error(messages.tool.error);
       } finally {
         setBusy(false);
       }
@@ -268,9 +269,9 @@ function Workspace({
         canvas.height = video.videoHeight;
         canvas.getContext("2d")?.drawImage(video, 0, 0);
         await downloadFromCanvas(canvas, "image/jpeg");
-        toast.success(ptBR.tool.done);
+        toast.success(messages.tool.done);
       } catch {
-        toast.error(ptBR.tool.error);
+        toast.error(messages.tool.error);
       } finally {
         setBusy(false);
       }
@@ -296,9 +297,9 @@ function Workspace({
         });
         const gif = encodeGif(frames);
         downloadBlob("animacao.gif", gif);
-        toast.success(ptBR.tool.done);
+        toast.success(messages.tool.done);
       } catch {
-        toast.error(ptBR.tool.error);
+        toast.error(messages.tool.error);
       } finally {
         setBusy(false);
       }
@@ -342,9 +343,9 @@ function Workspace({
         ctx.textBaseline = "middle";
         ctx.fillText(placeholderText, w / 2, h / 2);
         await downloadFromCanvas(canvas, format);
-        toast.success(ptBR.tool.done);
+        toast.success(messages.tool.done);
       } catch {
-        toast.error(ptBR.tool.error);
+        toast.error(messages.tool.error);
       } finally {
         setBusy(false);
       }
@@ -367,9 +368,9 @@ function Workspace({
         }
         ctx.putImageData(img, 0, 0);
         await downloadFromCanvas(canvas, "image/png");
-        toast.success(ptBR.tool.done);
+        toast.success(messages.tool.done);
       } catch {
-        toast.error(ptBR.tool.error);
+        toast.error(messages.tool.error);
       } finally {
         setBusy(false);
       }
@@ -378,7 +379,7 @@ function Workspace({
 
     if (kind === "palette") {
       if (!file) {
-        toast.error(ptBR.tool.emptyInput);
+        toast.error(messages.tool.emptyInput);
         return;
       }
       const canvas = await fileToCanvas(file);
@@ -398,7 +399,7 @@ function Workspace({
 
     if (kind === "dimensions" || kind === "exif-viewer" || kind === "metadata") {
       if (!file) {
-        toast.error(ptBR.tool.emptyInput);
+        toast.error(messages.tool.emptyInput);
         return;
       }
       const canvas = await fileToCanvas(file);
@@ -411,7 +412,7 @@ function Workspace({
 
     if (kind === "base64") {
       if (!file) {
-        toast.error(ptBR.tool.emptyInput);
+        toast.error(messages.tool.emptyInput);
         return;
       }
       const data = await readFileAsDataUrl(file);
@@ -425,7 +426,7 @@ function Workspace({
 
     if (kind.startsWith("batch-")) {
       if (batchFiles.length === 0) {
-        toast.error(ptBR.tool.emptyInput);
+        toast.error(messages.tool.emptyInput);
         return;
       }
       setBusy(true);
@@ -460,9 +461,9 @@ function Workspace({
           });
           downloadBlob(outputName(f.name, outFmt), blob);
         }
-        toast.success(ptBR.tool.done);
+        toast.success(messages.tool.done);
       } catch {
-        toast.error(ptBR.tool.error);
+        toast.error(messages.tool.error);
       } finally {
         setBusy(false);
       }
@@ -719,7 +720,7 @@ function Workspace({
 
   return (
     <div className="space-y-6">
-      <p className="text-muted-foreground text-sm">{ptBR.tool.localNotice}</p>
+      <p className="text-muted-foreground text-sm">{messages.tool.localNotice}</p>
 
       {kind === "webcam" ? (
         <Card>

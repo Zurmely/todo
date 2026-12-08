@@ -1,5 +1,8 @@
+import type { Locale } from "@/lib/i18n/locales";
+import { defaultLocale, localeMeta, locales } from "@/lib/i18n/locales";
+import { localizePath, stripLocalePrefix } from "@/lib/i18n/path";
+import type { SharedMessages } from "@/lib/i18n/types";
 import type { ToolDefinition } from "@/tools/types";
-import { ptBR } from "@/lib/i18n/pt-BR";
 
 export type SeoInput = {
   title: string;
@@ -19,12 +22,28 @@ export function defaultOgImage(site?: URL | string): string | undefined {
   return canonicalUrl("/og.svg", site);
 }
 
-export function pageTitle(title: string): string {
-  if (title === ptBR.siteName) return title;
-  return `${title} · ${ptBR.siteName}`;
+export function pageTitle(title: string, siteName: string): string {
+  if (title === siteName) return title;
+  return `${title} · ${siteName}`;
 }
 
-export function toolJsonLd(tool: ToolDefinition, url: string | undefined) {
+export function alternateLinks(
+  path: string,
+  site?: URL | string,
+): { locale: Locale; href: string | undefined; ogLocale: string }[] {
+  const bare = stripLocalePrefix(path);
+  return locales.map((locale) => ({
+    locale,
+    href: canonicalUrl(localizePath(bare, locale), site),
+    ogLocale: localeMeta[locale].ogLocale,
+  }));
+}
+
+export function toolJsonLd(
+  tool: Pick<ToolDefinition, "title" | "description">,
+  url: string | undefined,
+  inLanguage: string,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -32,7 +51,7 @@ export function toolJsonLd(tool: ToolDefinition, url: string | undefined) {
     description: tool.description,
     applicationCategory: "BrowserApplication",
     operatingSystem: "Any",
-    inLanguage: "pt-BR",
+    inLanguage,
     url,
     offers: {
       "@type": "Offer",
@@ -42,15 +61,19 @@ export function toolJsonLd(tool: ToolDefinition, url: string | undefined) {
   };
 }
 
-export function webAppJsonLd(url: string | undefined) {
+export function webAppJsonLd(
+  url: string | undefined,
+  messages: SharedMessages,
+  inLanguage: string,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: ptBR.siteName,
-    description: `${ptBR.tagline} ${ptBR.localFirst}`,
+    name: messages.siteName,
+    description: `${messages.tagline} ${messages.localFirst}`,
     applicationCategory: "BrowserApplication",
     operatingSystem: "Any",
-    inLanguage: "pt-BR",
+    inLanguage,
     url,
   };
 }
@@ -60,18 +83,24 @@ export function collectionPageJsonLd(
   description: string,
   pageUrl: string | undefined,
   siteUrl: string | undefined,
+  messages: SharedMessages,
+  inLanguage: string,
 ) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name,
     description,
-    inLanguage: "pt-BR",
+    inLanguage,
     url: pageUrl,
     isPartOf: {
       "@type": "WebSite",
-      name: ptBR.siteName,
+      name: messages.siteName,
       url: siteUrl,
     },
   };
+}
+
+export function htmlLangFor(locale: Locale = defaultLocale): string {
+  return localeMeta[locale].htmlLang;
 }

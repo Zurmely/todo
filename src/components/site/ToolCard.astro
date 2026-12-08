@@ -6,22 +6,30 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  defaultLocale,
+  loadShared,
+  localizedToolPath,
+  type Locale,
+} from "@/lib/i18n";
 import type { ToolDefinition } from "@/tools/types";
-import { toolPath } from "@/tools";
 
 interface Props {
   tool: ToolDefinition;
+  locale?: Locale;
 }
 
+const locale = Astro.props.locale ?? defaultLocale;
 const { tool } = Astro.props;
+const messages = await loadShared(locale);
 ---
 
-<a href={toolPath(tool)} class="block">
+<a href={localizedToolPath(tool, locale)} class="block">
   <Card className="h-full transition-colors hover:bg-muted/40">
     <CardHeader>
       <div class="flex items-center gap-2">
         <CardTitle>{tool.title}</CardTitle>
-        {tool.featured ? <Badge variant="secondary">Destaque</Badge> : null}
+        {tool.featured ? <Badge variant="secondary">{messages.tool.featured}</Badge> : null}
       </div>
       <CardDescription>{tool.description}</CardDescription>
     </CardHeader>

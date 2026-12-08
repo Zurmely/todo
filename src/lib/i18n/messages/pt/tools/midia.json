@@ -1,0 +1,142 @@
+{
+  "audio-fade-in-out": {
+    "title": "Fade de áudio",
+    "description": "Aplique fade de entrada e saída em áudio e exporte o arquivo ajustado."
+  },
+  "audio-inspector": {
+    "title": "Inspetor de áudio",
+    "description": "Veja duração, canais e metadados básicos do áudio selecionado."
+  },
+  "audio-joiner": {
+    "title": "Unir áudios",
+    "description": "Una vários trechos de áudio em uma única faixa na ordem escolhida."
+  },
+  "audio-spectrogram": {
+    "title": "Espectrograma de áudio",
+    "description": "Visualize o espectrograma do áudio para analisar frequências ao longo do tempo."
+  },
+  "audio-to-wav-converter": {
+    "title": "Converter áudio para WAV",
+    "description": "Converta áudio gravado ou importado para WAV com parâmetros de saída."
+  },
+  "audio-trimmer": {
+    "title": "Cortar áudio",
+    "description": "Recorte início e fim de um áudio e baixe só o trecho necessário."
+  },
+  "binaural-beats": {
+    "title": "Batidas binaurais",
+    "description": "Gere tons binaurais com frequências configuráveis para testes de áudio."
+  },
+  "change-audio-speed": {
+    "title": "Velocidade do áudio",
+    "description": "Altere a velocidade de reprodução do áudio mantendo o tom ou não."
+  },
+  "change-audio-volume": {
+    "title": "Volume do áudio",
+    "description": "Normalize ou amplie o volume do áudio com controle de ganho."
+  },
+  "change-tempo-keep-pitch": {
+    "title": "Tempo do áudio (manter tom)",
+    "description": "Ajuste o andamento do áudio preservando o tom original."
+  },
+  "change-video-speed": {
+    "title": "Velocidade do vídeo",
+    "description": "Acelere ou desacelere um vídeo e exporte a nova versão."
+  },
+  "compress-video": {
+    "title": "Comprimir vídeo",
+    "description": "Reduza o tamanho do vídeo ajustando resolução e taxa de bits."
+  },
+  "crop-video": {
+    "title": "Recortar vídeo",
+    "description": "Recorte a área visível do vídeo e exporte no formato desejado."
+  },
+  "dtmf-tone-generator": {
+    "title": "Gerador de tons DTMF",
+    "description": "Gere tons DTMF para testes de telefonia e URA."
+  },
+  "extract-audio-from-video": {
+    "title": "Extrair áudio do vídeo",
+    "description": "Extraia a trilha de áudio de um vídeo em formato exportável."
+  },
+  "frequency-sweep": {
+    "title": "Varredura de frequência",
+    "description": "Reproduza varreduras de frequência para testar alto-falantes e equipamentos."
+  },
+  "images-to-gif": {
+    "title": "Imagens para GIF",
+    "description": "Monte um GIF animado a partir de uma sequência de imagens."
+  },
+  "normalize-audio": {
+    "title": "Normalizar áudio",
+    "description": "Nivela picos de volume para deixar o áudio mais uniforme."
+  },
+  "pitch-shifter": {
+    "title": "Alterar tom do áudio",
+    "description": "Transponha o tom do áudio sem alterar necessariamente a duração."
+  },
+  "remove-audio-from-video": {
+    "title": "Remover áudio do vídeo",
+    "description": "Gere uma versão muda do vídeo removendo a faixa de áudio."
+  },
+  "remove-silence": {
+    "title": "Remover silêncio",
+    "description": "Detecte e corte trechos silenciosos no início, meio ou fim do áudio."
+  },
+  "resize-video": {
+    "title": "Redimensionar vídeo",
+    "description": "Altere largura e altura do vídeo para outra resolução."
+  },
+  "reverse-audio": {
+    "title": "Reverter áudio",
+    "description": "Inverta a ordem de reprodução do áudio para efeitos ou análise."
+  },
+  "rotate-flip-video": {
+    "title": "Girar ou espelhar vídeo",
+    "description": "Gire ou espelhe o vídeo para corrigir orientação."
+  },
+  "screen-recorder": {
+    "title": "Gravador de tela",
+    "description": "Grave a tela ou uma janela e salve a captura em arquivo de vídeo."
+  },
+  "stereo-mono": {
+    "title": "Estéreo e mono",
+    "description": "Converta áudio estéreo em mono ou duplique mono em dois canais."
+  },
+  "trim-video": {
+    "title": "Cortar vídeo",
+    "description": "Corte início e fim de um vídeo e exporte apenas o intervalo escolhido."
+  },
+  "video-converter-webm-mp4": {
+    "title": "Converter vídeo WebM / MP4",
+    "description": "Converta vídeo entre WebM e MP4 conforme o destino de publicação."
+  },
+  "video-frame-extractor": {
+    "title": "Extrair quadros do vídeo",
+    "description": "Extraia quadros individuais do vídeo como imagens."
+  },
+  "video-metadata": {
+    "title": "Metadados do vídeo",
+    "description": "Liste duração, resolução e demais metadados embutidos no vídeo."
+  },
+  "video-thumbnails": {
+    "title": "Miniaturas de vídeo",
+    "description": "Gere miniaturas em grade a partir de pontos do vídeo."
+  },
+  "video-to-gif": {
+    "title": "Vídeo para GIF",
+    "description": "Transforme um trecho de vídeo em GIF animado."
+  },
+  "voice-recorder": {
+    "title": "Gravador de voz",
+    "description": "Grave voz pelo microfone e baixe o áudio capturado."
+  },
+  "waveform-viewer": {
+    "title": "Visualizador de forma de onda",
+    "description": "Exiba a forma de onda do áudio para revisar cortes e níveis."
+  },
+  "webcam-recorder": {
+    "title": "Gravador de webcam",
+    "description": "Capture vídeo pela webcam e salve o arquivo gravado."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "siteName": "Ferramentas",
+  "tagline": "Des outils en ligne qui s’exécutent dans votre navigateur.",
+  "localFirst": "Tout s’exécute dans votre navigateur.",
+  "processedInBrowser": "Traité sur cet appareil.",
+  "skipToContent": "Aller au contenu",
+  "language": "Langue",
+  "search": {
+    "placeholder": "Rechercher des outils…",
+    "shortcut": "Rechercher",
+    "empty": "Aucun outil trouvé.",
+    "groupCategories": "Catégories",
+    "open": "Ouvrir la recherche"
+  },
+  "nav": {
+    "home": "Accueil",
+    "categories": "Catégories",
+    "menu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "footer": {
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "about": "À propos",
+    "localNotice": "Les fichiers et documents générés restent sur cet appareil."
+  },
+  "home": {
+    "title": "Outils dans le navigateur",
+    "hero": "Déposez un fichier ou cherchez un outil. Le résultat s’affiche ici, dans le navigateur.",
+    "ctaPrivacy": "Comment fonctionne la confidentialité",
+    "dropHint": "Déposez un fichier pour voir des catégories suggérées",
+    "mostUsed": "Les plus utilisées",
+    "mostUsedEmpty": "Les outils les plus utilisés apparaissent ici une fois le catalogue publié.",
+    "brasilShortcuts": "Raccourcis Brésil",
+    "categories": "Catégories",
+    "recent": "Récents sur cet appareil",
+    "recentEmpty": "Les fichiers ouverts dans les outils apparaissent ici. Seuls le nom et la miniature sont enregistrés dans ce navigateur.",
+    "recentClear": "Effacer les récents",
+    "toolsCountOne": "1 outil",
+    "toolsCountOther": "{n} outils"
+  },
+  "category": {
+    "empty": "Aucun outil dans cette catégorie pour le moment.",
+    "filter": "Filtrer par nom",
+    "featured": "À la une",
+    "all": "Tous"
+  },
+  "tool": {
+    "backToCategory": "Retour à la catégorie",
+    "related": "Outils liés",
+    "download": "Télécharger",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Autorisez le presse-papiers puis réessayez.",
+    "emptyInput": "Choisissez un fichier pour commencer.",
+    "done": "Téléchargement lancé.",
+    "error": "Ce fichier n’a pas pu être traité.",
+    "localNotice": "Traité dans ce navigateur.",
+    "loading": "Chargement de l’outil…",
+    "missing": "Outil introuvable.",
+    "loadFailed": "Impossible de charger l’outil.",
+    "featured": "À la une",
+    "limitationsTitle": "Limites"
+  },
+  "files": {
+    "drop": "Déposez le fichier ici",
+    "orBrowse": "ou choisissez-le sur cet appareil",
+    "browse": "Choisir un fichier",
+    "tooLarge": "Ce fichier est trop volumineux pour être traité dans le navigateur.",
+    "invalidType": "Ce type de fichier n’est pas accepté ici.",
+    "readFailed": "Le fichier n’a pas pu être lu."
+  },
+  "offline": {
+    "ready": "Disponible hors ligne sur les pages déjà visitées."
+  },
+  "sponsors": {
+    "home": "Sponsors",
+    "tool": "Sponsor",
+    "placeholder": "Emplacement sponsor."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette adresse n’existe pas. Revenez à l’accueil ou cherchez un outil.",
+    "home": "Aller à l’accueil"
+  },
+  "legal": {
+    "privacyTitle": "Confidentialité",
+    "privacyDescription": "Les fichiers restent sur cet appareil. Le traitement a lieu dans le navigateur.",
+    "termsTitle": "Conditions d’utilisation",
+    "termsDescription": "Conditions d’utilisation des outils dans le navigateur.",
+    "aboutTitle": "À propos"
+  },
+  "brasilLimitations": [
+    "Les numéros et documents générés sont aléatoires et destinés aux tests logiciels.",
+    "La validation porte sur le format et les clés de contrôle, pas sur l’état civil."
+  ]
+}

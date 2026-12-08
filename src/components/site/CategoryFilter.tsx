@@ -1,7 +1,6 @@
 import * as React from "react";
 
 import { Input } from "@/components/ui/input";
-import { ptBR } from "@/lib/i18n/pt-BR";
 
 export type FilterableTool = {
   href: string;
@@ -9,7 +8,15 @@ export type FilterableTool = {
   description: string;
 };
 
-export function CategoryFilter({ tools }: { tools: FilterableTool[] }) {
+export function CategoryFilter({
+  tools,
+  filterLabel,
+  emptyLabel,
+}: {
+  tools: FilterableTool[];
+  filterLabel: string;
+  emptyLabel: string;
+}) {
   const [query, setQuery] = React.useState("");
   const needle = query.trim().toLowerCase();
   const visible = tools.filter((tool) => {
@@ -22,11 +29,11 @@ export function CategoryFilter({ tools }: { tools: FilterableTool[] }) {
       <Input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder={ptBR.category.filter}
-        aria-label={ptBR.category.filter}
+        placeholder={filterLabel}
+        aria-label={filterLabel}
       />
       {visible.length === 0 ? (
-        <p className="text-muted-foreground text-sm">{ptBR.category.empty}</p>
+        <p className="text-muted-foreground text-sm">{emptyLabel}</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {visible.map((tool) => (

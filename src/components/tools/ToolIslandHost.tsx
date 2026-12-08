@@ -7,6 +7,9 @@ import {
 } from "react";
 
 import { PdfIsland } from "@/components/tools/pdf/PdfIsland";
+import { I18nProvider, useI18n } from "@/lib/i18n/context";
+import type { Locale } from "@/lib/i18n/locales";
+import type { SharedMessages } from "@/lib/i18n/types";
 import { getTool } from "@/tools";
 import type { CategoryId } from "@/tools/types";
 
@@ -19,17 +22,24 @@ export function useToolIslandSlug(): string {
 export default function ToolIslandHost({
   category,
   slug,
+  locale,
+  messages,
 }: {
   category: CategoryId;
   slug: string;
+  locale: Locale;
+  messages: SharedMessages;
 }) {
-  if (category === "pdf") {
-    return <PdfIsland slug={slug} />;
-  }
   return (
-    <ToolIslandSlugContext.Provider value={slug}>
-      <DynamicToolIsland category={category} slug={slug} />
-    </ToolIslandSlugContext.Provider>
+    <I18nProvider locale={locale} messages={messages}>
+      {category === "pdf" ? (
+        <PdfIsland slug={slug} />
+      ) : (
+        <ToolIslandSlugContext.Provider value={slug}>
+          <DynamicToolIsland category={category} slug={slug} />
+        </ToolIslandSlugContext.Provider>
+      )}
+    </I18nProvider>
   );
 }
 
@@ -40,6 +50,7 @@ function DynamicToolIsland({
   category: CategoryId;
   slug: string;
 }) {
+  const { messages } = useI18n();
   const [Island, setIsland] = useState<ComponentType | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,7 +60,7 @@ function DynamicToolIsland({
     setError(null);
     const tool = getTool(category, slug);
     if (!tool) {
-      setError("Ferramenta não encontrada.");
+      setError(messages.tool.missing);
       return;
     }
     void tool
@@ -58,12 +69,12 @@ function DynamicToolIsland({
         if (!cancelled) setIsland(() => mod.default);
       })
       .catch(() => {
-        if (!cancelled) setError("Não foi possível carregar a ferramenta.");
+        if (!cancelled) setError(messages.tool.loadFailed);
       });
     return () => {
       cancelled = true;
     };
-  }, [category, slug]);
+  }, [category, messages.tool.loadFailed, messages.tool.missing, slug]);
 
   if (error) {
     return (
@@ -73,7 +84,7 @@ function DynamicToolIsland({
     );
   }
   if (!Island) {
-    return <p className="text-muted-foreground text-sm">Carregando ferramenta…</p>;
+    return <p className="text-muted-foreground text-sm">{messages.tool.loading}</p>;
   }
   return <Island />;
 }

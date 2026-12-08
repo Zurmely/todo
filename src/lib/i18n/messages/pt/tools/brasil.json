@@ -1,0 +1,166 @@
+{
+  "boleto-linha-digitavel": {
+    "title": "Boleto: linha digitável e código de barras",
+    "description": "Gere linha digitável e código de barras de boleto a partir dos campos bancários."
+  },
+  "calculadora-clt": {
+    "title": "Calculadora CLT",
+    "description": "Simule encargos e bases CLT a partir do salário bruto informado."
+  },
+  "calculadora-fgts": {
+    "title": "Calculadora FGTS",
+    "description": "Projete saldo e depósitos de FGTS com base no salário e tempo de serviço."
+  },
+  "calculadora-rescisao": {
+    "title": "Calculadora de rescisão de contrato",
+    "description": "Calcule verbas de rescisão CLT com base em salário, tempo e motivo."
+  },
+  "calculo-ferias": {
+    "title": "Cálculo de férias",
+    "description": "Estime valor de férias com abono e adicionais conforme entradas salariais."
+  },
+  "cnpj-alfanumerico": {
+    "title": "CNPJ alfanumérico (IN RFB 2.229/2024)",
+    "description": "Simule CNPJ alfanumérico conforme IN RFB 2.229/2024 para testes de sistemas futuros."
+  },
+  "consulta-cep": {
+    "title": "Consulta CEP (mock + formatação)",
+    "description": "Formate CEP e consulte endereço de demonstração para protótipos de checkout."
+  },
+  "consulta-numero-banco": {
+    "title": "Consulta número do banco",
+    "description": "Identifique o banco pelo código COMPE ou ISPB em tabela local."
+  },
+  "contrato-social": {
+    "title": "Contrato social: placeholders",
+    "description": "Preencha modelo de contrato social com placeholders editáveis para rascunhos."
+  },
+  "gerador-cartao-credito": {
+    "title": "Gerador de cartão de crédito",
+    "description": "Gere números de cartão de teste (Luhn) para gateways e checkout."
+  },
+  "gerador-cep": {
+    "title": "Gerador de CEP",
+    "description": "Gere CEPs válidos por região para testes de entrega e cadastro."
+  },
+  "gerador-certidoes": {
+    "title": "Gerador de certidões",
+    "description": "Gere números de certidão civil com formato válido para protótipos de cartório."
+  },
+  "gerador-cnh": {
+    "title": "Gerador de CNH",
+    "description": "Gere CNH fictícia com dígitos coerentes para testes de formulários de trânsito."
+  },
+  "gerador-cnpj": {
+    "title": "Gerador de CNPJ",
+    "description": "Gere CNPJ com máscara e dígitos verificadores válidos para testes e protótipos empresariais."
+  },
+  "gerador-conta-bancaria": {
+    "title": "Gerador de conta bancária",
+    "description": "Gere agência, conta e dígito bancário fictícios para testes de pagamento."
+  },
+  "gerador-cpf": {
+    "title": "Gerador de CPF",
+    "description": "Gere CPF com máscara e dígitos verificadores válidos para testes de software e protótipos."
+  },
+  "gerador-empresas": {
+    "title": "Gerador de empresas",
+    "description": "Monte perfis de empresa (razão, CNPJ e IE) para cenários de teste integrados."
+  },
+  "gerador-inscricao-estadual": {
+    "title": "Gerador de Inscrição Estadual",
+    "description": "Gere Inscrição Estadual (IE) por UF para testes de cadastro fiscal de empresas."
+  },
+  "gerador-pessoas": {
+    "title": "Gerador de pessoas",
+    "description": "Monte perfis de pessoa (nome, documentos e endereço) para massa de testes."
+  },
+  "gerador-pis-pasep": {
+    "title": "Gerador de PIS/PASEP",
+    "description": "Gere PIS/PASEP válidos por dígito verificador para massa de dados de RH."
+  },
+  "gerador-placa-veiculos": {
+    "title": "Gerador de placa de veículos",
+    "description": "Gere placas Mercosul e modelo antigo para testes de frota e estacionamento."
+  },
+  "gerador-renavam": {
+    "title": "Gerador de RENAVAM",
+    "description": "Gere RENAVAM com dígito verificador para testes de veículos."
+  },
+  "gerador-rg": {
+    "title": "Gerador de RG",
+    "description": "Gere números de RG com formato e checksum para cenários de teste de cadastro."
+  },
+  "gerador-titulo-eleitor": {
+    "title": "Gerador de Título de Eleitor",
+    "description": "Gere título de eleitor com dígitos verificadores para testes eleitorais em software."
+  },
+  "gerador-veiculos": {
+    "title": "Gerador de veículos",
+    "description": "Monte registro de veículo (placa, RENAVAM, modelo) para massa de testes."
+  },
+  "pix-payload-qr": {
+    "title": "PIX: payload e QR (BR Code)",
+    "description": "Monte payload PIX e QR no padrão BR Code a partir de chave, valor e descrição."
+  },
+  "salario-liquido": {
+    "title": "Salário líquido",
+    "description": "Estime salário líquido com INSS, IRRF e descontos informados."
+  },
+  "simples-nacional": {
+    "title": "Simples Nacional (estimativa)",
+    "description": "Estime alíquota do Simples Nacional por faixa de receita bruta anual."
+  },
+  "validador-cartao-credito": {
+    "title": "Validador de cartão de crédito",
+    "description": "Verifique número de cartão pelo algoritmo de Luhn."
+  },
+  "validador-certidoes": {
+    "title": "Validador de certidões",
+    "description": "Verifique checksum de certidões civis informadas."
+  },
+  "validador-chave-nfe": {
+    "title": "Validador de chave de NF-e",
+    "description": "Valide chave de acesso de NF-e (44 dígitos) e extraia UF e série."
+  },
+  "validador-cnh": {
+    "title": "Validador de CNH",
+    "description": "Valide estrutura e checksum de número de CNH."
+  },
+  "validador-cnpj": {
+    "title": "Validador de CNPJ",
+    "description": "Valide CNPJ pelo cálculo local dos dígitos verificadores."
+  },
+  "validador-conta-bancaria": {
+    "title": "Validador de conta bancária",
+    "description": "Valide dígito verificador de conta bancária informada."
+  },
+  "validador-cpf": {
+    "title": "Validador de CPF",
+    "description": "Confira dígitos verificadores de CPF antes de gravar em formulários ou bases de teste."
+  },
+  "validador-inscricao-estadual": {
+    "title": "Validador de Inscrição Estadual",
+    "description": "Valide IE conforme regras da UF selecionada."
+  },
+  "validador-pis-pasep": {
+    "title": "Validador de PIS/PASEP",
+    "description": "Confira dígitos verificadores de PIS ou PASEP."
+  },
+  "validador-placa-mercosul": {
+    "title": "Validador de placa Mercosul",
+    "description": "Confira formato de placa Mercosul ou padrão antigo."
+  },
+  "validador-renavam": {
+    "title": "Validador de RENAVAM",
+    "description": "Valide RENAVAM pelo dígito verificador."
+  },
+  "validador-rg": {
+    "title": "Validador de RG",
+    "description": "Verifique formato e checksum de RG informado."
+  },
+  "validador-titulo-eleitor": {
+    "title": "Validador de Título de Eleitor",
+    "description": "Valide título de eleitor pelo checksum local."
+  }
+}

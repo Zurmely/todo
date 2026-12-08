@@ -8,10 +8,22 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import type { Category } from "@/lib/categories";
-import { ptBR } from "@/lib/i18n/pt-BR";
 
-export function MobileNav({ categories }: { categories: Category[] }) {
+export type MobileNavCategory = {
+  id: string;
+  label: string;
+  href: string;
+};
+
+export function MobileNav({
+  categories,
+  menuLabel,
+  categoriesLabel,
+}: {
+  categories: MobileNavCategory[];
+  menuLabel: string;
+  categoriesLabel: string;
+}) {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -20,21 +32,21 @@ export function MobileNav({ categories }: { categories: Category[] }) {
           variant="ghost"
           size="icon"
           className="md:hidden"
-          aria-label={ptBR.nav.menu}
+          aria-label={menuLabel}
         >
           <Menu />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm" aria-describedBy={undefined}>
         <DialogHeader>
-          <DialogTitle>{ptBR.nav.categories}</DialogTitle>
+          <DialogTitle>{categoriesLabel}</DialogTitle>
         </DialogHeader>
-        <nav aria-label={ptBR.nav.categories}>
+        <nav aria-label={categoriesLabel}>
           <ul className="flex flex-col gap-1">
             {categories.map((category) => (
               <li key={category.id}>
                 <a
-                  href={`/${category.slug}`}
+                  href={category.href}
                   className="hover:bg-muted block rounded-lg px-2 py-2 text-sm"
                 >
                   {category.label}

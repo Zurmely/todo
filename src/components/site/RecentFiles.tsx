@@ -13,9 +13,16 @@ import {
   type RecentFile,
 } from "@/lib/client/recent-files";
 import { formatBytes } from "@/lib/format";
-import { ptBR } from "@/lib/i18n/pt-BR";
 
-export function RecentFiles() {
+export function RecentFiles({
+  title,
+  empty,
+  clearLabel,
+}: {
+  title: string;
+  empty: string;
+  clearLabel: string;
+}) {
   const [items, setItems] = React.useState<RecentFile[]>([]);
 
   const refresh = React.useCallback(() => {
@@ -29,7 +36,7 @@ export function RecentFiles() {
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between">
-        <CardTitle>{ptBR.home.recent}</CardTitle>
+        <CardTitle>{title}</CardTitle>
         {items.length > 0 ? (
           <Button
             type="button"
@@ -40,13 +47,13 @@ export function RecentFiles() {
               refresh();
             }}
           >
-            {ptBR.home.recentClear}
+            {clearLabel}
           </Button>
         ) : null}
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (
-          <p className="text-muted-foreground text-sm">{ptBR.home.recentEmpty}</p>
+          <p className="text-muted-foreground text-sm">{empty}</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {items.map((item) => (
