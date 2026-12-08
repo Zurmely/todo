@@ -1,5 +1,6 @@
-import { Check, Globe } from "lucide-react";
+import { Check } from "lucide-react";
 
+import { LocaleFlag } from "@/components/site/LocaleFlag";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -24,25 +25,35 @@ export function LocaleSwitcher({
   label: string;
   options: LocaleOption[];
 }) {
-  const current = localeMeta[locale].nativeName;
+  const current = localeMeta[locale];
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="ghost" size="icon" aria-label={label} title={current}>
-          <Globe />
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="gap-1.5 px-2"
+          aria-label={`${label}: ${current.nativeName} (${current.shortCode})`}
+        >
+          <LocaleFlag locale={locale} />
+          <span className="text-xs font-semibold tracking-wide">{current.shortCode}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
         {locales.map((id) => {
           const option = options.find((entry) => entry.id === id);
           if (!option) return null;
+          const meta = localeMeta[id];
           const active = id === locale;
           return (
             <DropdownMenuItem key={id} asChild>
               <a href={option.href} aria-current={active ? "true" : undefined}>
-                {active ? <Check /> : <span className="size-4" />}
-                {option.nativeName}
+                {active ? <Check className="size-4 shrink-0" /> : <span className="size-4 shrink-0" />}
+                <LocaleFlag locale={id} />
+                <span className="font-medium">{meta.shortCode}</span>
+                <span className="text-muted-foreground text-sm">{option.nativeName}</span>
               </a>
             </DropdownMenuItem>
           );
