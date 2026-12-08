@@ -1,7 +1,80 @@
+import { ZipBrowser } from "./arquivos/zip-browser";
+import { BatchRename } from "./arquivos/batch-rename";
+import { DecryptFile } from "./arquivos/decrypt-file";
+import { DuplicateFiles } from "./arquivos/duplicate-files";
+import { EncryptFile } from "./arquivos/encrypt-file";
+import { FileCompare } from "./arquivos/file-compare";
+import { FileInspector } from "./arquivos/file-inspector";
+import { FileSizeAnalyzer } from "./arquivos/file-size-analyzer";
+import { FileTypeDetector } from "./arquivos/file-type-detector";
+import { FolderInspector } from "./arquivos/folder-inspector";
+import { ZipCreate } from "./arquivos/zip-create";
+import { ZipTool } from "./arquivos/zip-tool";
+import { CsvAnalyzer } from "./dados/csv-analyzer";
+import { CsvChart } from "./dados/csv-chart";
+import { CsvCleaner } from "./dados/csv-cleaner";
+import { CsvDelimiterConverter } from "./dados/csv-delimiter-converter";
+import { CsvFormatter } from "./dados/csv-formatter";
+import { CsvStudio } from "./dados/csv-studio";
+import { CsvValidator } from "./dados/csv-validator";
+import { CsvToJson } from "./dados/csv-to-json";
+import { CsvToSql } from "./dados/csv-to-sql";
+import { CsvToTsv } from "./dados/csv-to-tsv";
+import { CsvMergeColumns } from "./dados/csv-merge-columns";
+import { CsvSplitColumn } from "./dados/csv-split-column";
+import { CsvDuplicates } from "./dados/csv-duplicates";
+import { JsonDiff } from "./dados/json-diff";
+import { JsonEscape } from "./dados/json-escape";
+import { JsonFlatten } from "./dados/json-flatten";
+import { JsonFormatter } from "./dados/json-formatter";
+import { JsonMinifier } from "./dados/json-minifier";
+import { JsonSchema } from "./dados/json-schema";
+import { JsonSortKeys } from "./dados/json-sort-keys";
+import { JsonStudio } from "./dados/json-studio";
+import { JsonUnescape } from "./dados/json-unescape";
+import { JsonUnflatten } from "./dados/json-unflatten";
+import { JsonValidator } from "./dados/json-validator";
+import { JsonViewer } from "./dados/json-viewer";
+import { JsonToCsv } from "./dados/json-to-csv";
+import { JsonToSql } from "./dados/json-to-sql";
+import { JsonToTypescript } from "./dados/json-to-typescript";
+import { JsonPath } from "./dados/json-path";
+import { CsvMissing } from "./dados/csv-missing";
+import { MockCsv } from "./dados/mock-csv";
+import { MockDataGenerator } from "./dados/mock-data-generator";
+import { PercentileCalculator } from "./dados/percentile-calculator";
+import { CsvSortFilter } from "./dados/csv-sort-filter";
+import { StandardDeviation } from "./dados/standard-deviation";
+import { StatisticsCalculator } from "./dados/statistics-calculator";
+import { TsvToCsv } from "./dados/tsv-to-csv";
+import { YamlJson } from "./dados/yaml-json";
 import { desenvolvedorTools } from "./desenvolvedor/bundle";
-import type { CategoryId, ToolDefinition } from "./types";
+import { AspectRatio } from "./design/aspect-ratio";
+import { BorderRadius } from "./design/border-radius";
+import { CssBlobGenerator } from "./design/css-blob-generator";
+import { CssButtonGenerator } from "./design/css-button-generator";
+import { CssNoiseGenerator } from "./design/css-noise-generator";
+import { ColorPicker4devs } from "./design/color-picker-4devs";
+import { ColorTools as DesignColorTools } from "./design/color-tools";
+import { DpiCalculator } from "./design/dpi-calculator";
+import { FontPairing } from "./design/font-pairing";
+import { FontInspector } from "./design/font-inspector";
+import { GlassmorphismGenerator } from "./design/glassmorphism-generator";
+import { GradientGenerator } from "./design/gradient-generator";
+import { NeoBrutalismGenerator } from "./design/neo-brutalism-generator";
+import { NeumorphismGenerator } from "./design/neumorphism-generator";
+import { PaletteGenerator } from "./design/palette-generator";
+import { ResponsiveFontCalculator } from "./design/responsive-font-calculator";
+import { SvgInspector } from "./design/svg-inspector";
+import { SvgOptimizer } from "./design/svg-optimizer";
+import { SvgTools } from "./design/svg-tools";
+import { CssShadow } from "./design/css-shadow";
+import { SpacingCalculator } from "./design/spacing-calculator";
+import { TextShadowGenerator } from "./design/text-shadow-generator";
+import { TypeScale } from "./design/type-scale";
 import { imagensTools } from "./imagens";
 import { pdfTools } from "./pdf";
+import type { CategoryId, ToolDefinition } from "./types";
 import { textoUtilidadesTools } from "./texto-utilidades.generated";
 
 import { tool_pix_payload_qr } from "./brasil/pix-payload-qr";
@@ -131,12 +204,89 @@ const brasilMatematicaTools: ToolDefinition[] = [
 export type { CategoryId, Priority, ToolDefinition, ToolSource } from "./types";
 export { defineTool } from "./define";
 
+const designDadosArquivosTools: ToolDefinition[] = [
+  ZipBrowser,
+  BatchRename,
+  DecryptFile,
+  DuplicateFiles,
+  EncryptFile,
+  FileCompare,
+  FileInspector,
+  FileSizeAnalyzer,
+  FileTypeDetector,
+  FolderInspector,
+  ZipCreate,
+  ZipTool,
+  CsvAnalyzer,
+  CsvChart,
+  CsvCleaner,
+  CsvDelimiterConverter,
+  CsvFormatter,
+  CsvStudio,
+  CsvValidator,
+  CsvToJson,
+  CsvToSql,
+  CsvToTsv,
+  CsvMergeColumns,
+  CsvSplitColumn,
+  CsvDuplicates,
+  JsonDiff,
+  JsonEscape,
+  JsonFlatten,
+  JsonFormatter,
+  JsonMinifier,
+  JsonSchema,
+  JsonSortKeys,
+  JsonStudio,
+  JsonUnescape,
+  JsonUnflatten,
+  JsonValidator,
+  JsonViewer,
+  JsonToCsv,
+  JsonToSql,
+  JsonToTypescript,
+  JsonPath,
+  CsvMissing,
+  MockCsv,
+  MockDataGenerator,
+  PercentileCalculator,
+  CsvSortFilter,
+  StandardDeviation,
+  StatisticsCalculator,
+  TsvToCsv,
+  YamlJson,
+  AspectRatio,
+  BorderRadius,
+  CssBlobGenerator,
+  CssButtonGenerator,
+  CssNoiseGenerator,
+  ColorPicker4devs,
+  DpiCalculator,
+  FontPairing,
+  FontInspector,
+  GlassmorphismGenerator,
+  GradientGenerator,
+  NeoBrutalismGenerator,
+  NeumorphismGenerator,
+  PaletteGenerator,
+  ResponsiveFontCalculator,
+  SvgInspector,
+  SvgOptimizer,
+  SvgTools,
+  CssShadow,
+  SpacingCalculator,
+  TextShadowGenerator,
+  TypeScale,
+  DesignColorTools,
+];
+
 export const tools: ToolDefinition[] = [
   ...textoUtilidadesTools,
   ...imagensTools,
   ...desenvolvedorTools,
   ...pdfTools,
   ...brasilMatematicaTools,
+  ...designDadosArquivosTools,
 ];
 
 const seen = new Set<string>();
