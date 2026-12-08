@@ -3,7 +3,6 @@ import {
   Card,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { defaultLocale, loadShared, type Locale } from "@/lib/i18n";
 import sponsors from "@/data/sponsors.json";
@@ -29,7 +28,7 @@ const label = slot === "home" ? messages.sponsors.home : messages.sponsors.tool;
       <CardDescription>{label}</CardDescription>
       {
         items.length === 0 ? (
-          <CardTitle>{messages.sponsors.placeholder}</CardTitle>
+          <p class="text-muted-foreground text-sm">{messages.sponsors.placeholder}</p>
         ) : (
           <ul class="flex flex-wrap items-center gap-4">
             {items.map((item) => (

@@ -10,8 +10,8 @@ import {
 } from "@/components/ui/card";
 import {
   Empty,
+  EmptyDescription,
   EmptyHeader,
-  EmptyTitle,
 } from "@/components/ui/empty";
 import {
   clearRecentFiles,
@@ -61,9 +61,9 @@ export function RecentFiles({
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (
-          <Empty className="py-2">
+          <Empty className="border-0 py-2">
             <EmptyHeader>
-              <EmptyTitle>{empty}</EmptyTitle>
+              <EmptyDescription>{empty}</EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
