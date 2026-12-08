@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvMergeColumns = defineTool({
   slug: "csv-merge-columns",
   category: "dados",
-  title: "Column Merger",
-  description: "Column Merger no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","merge","columns"],
+  title: "Mesclar colunas",
+  description: "Une campos em uma coluna com separador que você define.",
+  keywords: ["concatenar","campo","ferramenta"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

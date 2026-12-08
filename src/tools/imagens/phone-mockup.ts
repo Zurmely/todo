@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const phoneMockup = defineImagensTool({
   slug: "phone-mockup",
   title: "Phone Mockup",
-  description: "Phone Mockup no navegador. Nada é enviado a um servidor.",
+  description: "Mostre telas dentro de mockup de smartphone.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["phone", "mockup"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["phone mockup"],
   kind: "mockup-phone",
   island: () => import("../../components/tools/imagens/PhoneMockup.tsx"),

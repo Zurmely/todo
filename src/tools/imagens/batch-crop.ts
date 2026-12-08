@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const batchCrop = defineImagensTool({
   slug: "batch-crop",
   title: "Batch Crop",
-  description: "Batch Crop no navegador. Nada é enviado a um servidor.",
+  description: "Recorte em lote usando a mesma proporção ou área relativa.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["batch", "crop"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["batch crop"],
   kind: "batch-crop",
   island: () => import("../../components/tools/imagens/BatchCrop.tsx"),

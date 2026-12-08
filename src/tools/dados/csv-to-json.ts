@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvToJson = defineTool({
   slug: "csv-to-json",
   category: "dados",
-  title: "CSV to JSON",
-  description: "CSV to JSON no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","to","json"],
+  title: "CSV para JSON",
+  description: "Transforma linhas da planilha em arrays JSON para APIs e scripts.",
+  keywords: ["converter","api","array","dados"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

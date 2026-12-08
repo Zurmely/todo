@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const embossImage = defineImagensTool({
   slug: "emboss-image",
   title: "Emboss Image",
-  description: "Emboss Image no navegador. Nada é enviado a um servidor.",
+  description: "Relevo simulado com luz lateral.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["emboss", "image"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["emboss image"],
   kind: "effect",
   effect: "emboss",

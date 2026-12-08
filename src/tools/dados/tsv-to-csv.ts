@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const TsvToCsv = defineTool({
   slug: "tsv-to-csv",
   category: "dados",
-  title: "TSV to CSV",
-  description: "TSV to CSV no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["tsv","to","csv"],
+  title: "TSV para CSV",
+  description: "Converte tabulações em CSV com vírgula para Excel e editores.",
+  keywords: ["tsv","vírgula","converter","planilha"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

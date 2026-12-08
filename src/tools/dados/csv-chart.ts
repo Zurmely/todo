@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvChart = defineTool({
   slug: "csv-chart",
   category: "dados",
-  title: "CSV Charts",
-  description: "CSV Charts no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","chart"],
+  title: "Gráficos a partir de CSV",
+  description: "Monta gráficos simples a partir de colunas numéricas do arquivo.",
+  keywords: ["visualização","colunas","números"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

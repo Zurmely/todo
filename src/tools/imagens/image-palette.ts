@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const imagePalette = defineImagensTool({
   slug: "image-palette",
   title: "Image Palette",
-  description: "Image Palette no navegador. Nada é enviado a um servidor.",
+  description: "Extraia cores dominantes para montar paletas de design.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["image", "palette"],
+  keywords: ["paleta","cores","extração","design"],
   aliases: ["image palette"],
   kind: "palette",
   island: () => import("../../components/tools/imagens/ImagePalette.tsx"),

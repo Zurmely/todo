@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const dpiCalculator = defineImagensTool({
   slug: "dpi-calculator",
   title: "Dpi Calculator",
-  description: "Dpi Calculator no navegador. Nada é enviado a um servidor.",
+  description: "Calcula pixels, DPI e tamanho físico para impressão.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["dpi", "calculator"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["dpi calculator"],
   kind: "dimensions",
   island: () => import("../../components/tools/imagens/DpiCalculator.tsx"),

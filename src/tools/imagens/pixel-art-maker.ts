@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const pixelArtMaker = defineImagensTool({
   slug: "pixel-art-maker",
   title: "Pixel Art Maker",
-  description: "Pixel Art Maker no navegador. Nada é enviado a um servidor.",
+  description: "Pixeliza para anonimizar ou estilo retro.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["pixel", "art", "maker"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["pixel art maker"],
   kind: "effect",
   effect: "pixelate",

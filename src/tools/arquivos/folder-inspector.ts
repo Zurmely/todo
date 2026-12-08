@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const FolderInspector = defineTool({
   slug: "folder-inspector",
   category: "arquivos",
-  title: "Folder Overview",
-  description: "Folder Overview no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["folder","inspector"],
+  title: "Visão da pasta",
+  description: "Resumo de quantidade, tamanho e tipos dos arquivos selecionados.",
+  keywords: ["resumo","árvore","contagem"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

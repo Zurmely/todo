@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const ZipBrowser = defineTool({
   slug: "zip-browser",
   category: "arquivos",
-  title: "Archive Browser",
-  description: "Archive Browser no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["zip","browser"],
+  title: "Explorar arquivo compactado",
+  description: "Liste e extraia entradas de ZIP sem instalar descompactador.",
+  keywords: ["zip","listar","extrair","conteúdo"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

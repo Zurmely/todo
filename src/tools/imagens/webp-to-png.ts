@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const webpToPng = defineImagensTool({
   slug: "webp-to-png",
   title: "WebP para PNG",
-  description: "WebP para PNG no navegador. Nada é enviado a um servidor.",
+  description: "Exporta imagens WebP no formato PNG preservando qualidade visual.",
   priority: "p1",
   featured: true,
   fileInput: true,
-  keywords: ["webp", "to", "png"],
+  keywords: ["converter","exportar","transparência","qualidade"],
   aliases: ["webp para png"],
   kind: "format-pair",
   island: () => import("../../components/tools/imagens/WebpToPng.tsx"),

@@ -4,9 +4,9 @@ import { PDF_DEPENDS_ON } from "@/lib/pdf/constants";
 export const pdf_fonts = defineTool({
   slug: "pdf-fonts",
   category: "pdf",
-  title: "Inspetor de fontes",
-  description: "Lista fontes embutidas e padrão usadas no arquivo. Nada sai do seu dispositivo.",
-  keywords: ["pdf", "fonts"],
+  title: "Fontes do PDF",
+  description: "Lista fontes embutidas e padrão referenciadas nas páginas.",
+  keywords: ["tipografia","embutidas","subset"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [...PDF_DEPENDS_ON],

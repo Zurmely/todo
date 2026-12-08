@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const ZipCreate = defineTool({
   slug: "zip-create",
   category: "arquivos",
-  title: "ZIP Creator",
-  description: "ZIP Creator no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["zip","create"],
+  title: "Criar ZIP",
+  description: "Empacote vários arquivos em um único ZIP para enviar ou arquivar.",
+  keywords: ["compactar","zip","pacote","download"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const MockCsv = defineTool({
   slug: "mock-csv",
   category: "dados",
-  title: "Mock CSV Generator",
-  description: "Mock CSV Generator no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["mock","csv"],
+  title: "Gerador de CSV fictício",
+  description: "Cria planilhas de exemplo com colunas e tipos que você escolhe.",
+  keywords: ["teste","protótipo","amostra"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

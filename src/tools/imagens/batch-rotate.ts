@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const batchRotate = defineImagensTool({
   slug: "batch-rotate",
   title: "Batch Rotate",
-  description: "Batch Rotate no navegador. Nada é enviado a um servidor.",
+  description: "Aplique a mesma rotação a um conjunto de imagens.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["batch", "rotate"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["batch rotate"],
   kind: "batch-rotate",
   island: () => import("../../components/tools/imagens/BatchRotate.tsx"),

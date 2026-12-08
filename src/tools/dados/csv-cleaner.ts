@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvCleaner = defineTool({
   slug: "csv-cleaner",
   category: "dados",
-  title: "CSV Cleaner",
-  description: "CSV Cleaner no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","cleaner"],
+  title: "Limpeza de CSV",
+  description: "Remove linhas vazias, espaços sobrando e caracteres indesejados.",
+  keywords: ["limpar","normalizar","espaços","linhas"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

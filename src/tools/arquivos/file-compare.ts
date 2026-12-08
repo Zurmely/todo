@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const FileCompare = defineTool({
   slug: "file-compare",
   category: "arquivos",
-  title: "File Compare",
-  description: "File Compare no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["file","compare"],
+  title: "Comparar arquivos",
+  description: "Veja diferenças byte a byte ou por texto entre dois arquivos.",
+  keywords: ["diff","binário","texto"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

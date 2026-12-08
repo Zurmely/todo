@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const imageSplit = defineImagensTool({
   slug: "image-split",
   title: "Image Split",
-  description: "Image Split no navegador. Nada é enviado a um servidor.",
+  description: "Divida a imagem em grades ou fatias para sprites e tiles.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["image", "split"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["image split"],
   kind: "split",
   island: () => import("../../components/tools/imagens/ImageSplit.tsx"),

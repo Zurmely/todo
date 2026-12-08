@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const backgroundGenerator = defineImagensTool({
   slug: "background-generator",
   title: "Gerador de fundos",
-  description: "Gerador de fundos no navegador. Nada é enviado a um servidor.",
+  description: "Crie fundos gradientes ou padrões para protótipos.",
   priority: "p2",
   featured: false,
   fileInput: false,
-  keywords: ["background", "generator"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["gerador de fundos"],
   kind: "background",
   island: () => import("../../components/tools/imagens/BackgroundGenerator.tsx"),

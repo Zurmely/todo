@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const FileSizeAnalyzer = defineTool({
   slug: "file-size-analyzer",
   category: "arquivos",
-  title: "File Size Analyzer",
-  description: "File Size Analyzer no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["file","size","analyzer"],
+  title: "Analisador de tamanho",
+  description: "Distribua o peso total por tipo e identifique os maiores arquivos.",
+  keywords: ["peso","mb","análise"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

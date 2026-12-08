@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const duotoneGenerator = defineImagensTool({
   slug: "duotone-generator",
   title: "Duotone Generator",
-  description: "Duotone Generator no navegador. Nada é enviado a um servidor.",
+  description: "Combina duas cores em degradê sobre a foto.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["duotone", "generator"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["duotone generator"],
   kind: "effect",
   effect: "duotone",

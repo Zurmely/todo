@@ -19,19 +19,19 @@ export const categories: Category[] = [
     id: "imagens",
     label: "Imagens",
     slug: "imagens",
-    description: "Comprimir, converter e editar imagens no navegador.",
+    description: "Comprimir, converter e editar fotos e ilustrações.",
   },
   {
     id: "pdf",
     label: "PDF",
     slug: "pdf",
-    description: "Juntar, separar e inspecionar PDFs sem enviar arquivos.",
+    description: "Juntar, dividir, converter e revisar documentos PDF.",
   },
   {
     id: "dados",
     label: "Dados",
     slug: "dados",
-    description: "CSV, JSON e tabelas processados localmente.",
+    description: "Trabalhe com CSV, JSON, YAML e estatísticas em tabelas.",
   },
   {
     id: "desenvolvedor",
@@ -49,13 +49,13 @@ export const categories: Category[] = [
     id: "design",
     label: "Design",
     slug: "design",
-    description: "Cores, gradientes e medidas para interface.",
+    description: "Cores, tipografia e snippets CSS para interfaces.",
   },
   {
     id: "arquivos",
     label: "Arquivos",
     slug: "arquivos",
-    description: "Inspecionar e converter arquivos no próprio dispositivo.",
+    description: "Inspecionar, compactar e comparar arquivos diversos.",
   },
   {
     id: "utilidades",

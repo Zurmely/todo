@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const sharpenImage = defineImagensTool({
   slug: "sharpen-image",
   title: "Sharpen Image",
-  description: "Sharpen Image no navegador. Nada é enviado a um servidor.",
+  description: "Realça nitidez em detalhes finos.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["sharpen", "image"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["sharpen image"],
   kind: "effect",
   effect: "sharpen",

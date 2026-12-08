@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const edgeDetection = defineImagensTool({
   slug: "edge-detection",
   title: "Edge Detection",
-  description: "Edge Detection no navegador. Nada é enviado a um servidor.",
+  description: "Destaca bordas e contornos para efeito gráfico.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["edge", "detection"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["edge detection"],
   kind: "effect",
   effect: "edge",

@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvSortFilter = defineTool({
   slug: "csv-sort-filter",
   category: "dados",
-  title: "Sort & Filter Data",
-  description: "Sort & Filter Data no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","sort","filter"],
+  title: "Ordenar e filtrar",
+  description: "Ordena linhas e filtra por valor sem abrir planilha desktop.",
+  keywords: ["classificar","consulta","ferramenta"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

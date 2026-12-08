@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const circleCrop = defineImagensTool({
   slug: "circle-crop",
   title: "Circle Crop",
-  description: "Circle Crop no navegador. Nada é enviado a um servidor.",
+  description: "Recorte circular ideal para avatares e ícones.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["circle", "crop"],
+  keywords: ["recortar","proporção","área","avatar"],
   aliases: ["circle crop"],
   kind: "crop",
   island: () => import("../../components/tools/imagens/CircleCrop.tsx"),

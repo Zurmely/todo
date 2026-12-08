@@ -283,7 +283,7 @@ for (const slug of SLUGS) {
   const kind = kindFor(slug);
   const effect = EFFECT_MAP[slug];
   const title = titlePt(slug);
-  const description = `${title} no navegador. Nada é enviado a um servidor.`;
+  const description = `Ajuste e exporte com ${title.toLowerCase()} usando os controles abaixo.`;
   const priority = priorityFor(slug);
   const featured = P0.has(slug) || P1.has(slug);
 
