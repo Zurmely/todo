@@ -47,6 +47,7 @@
   "category": {
     "empty": "Nenhuma ferramenta nesta categoria ainda.",
     "filter": "Filtrar por nome",
+    "filterHintWhenSectioned": "Digite acima para buscar em todas as ferramentas desta categoria.",
     "featured": "Em destaque",
     "all": "Todas"
   },

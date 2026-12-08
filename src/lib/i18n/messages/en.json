@@ -47,6 +47,7 @@
   "category": {
     "empty": "No tools in this category yet.",
     "filter": "Filter by name",
+    "filterHintWhenSectioned": "Type above to search all tools in this category.",
     "featured": "Featured",
     "all": "All"
   },

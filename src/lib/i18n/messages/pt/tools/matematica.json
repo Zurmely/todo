@@ -1,54 +1,67 @@
 {
   "area-circulo": {
     "title": "Área do círculo",
+    "cardTitle": "Círculo",
     "description": "Informe o raio e calcule a área do círculo (πr²)."
   },
   "area-coroa-circular": {
     "title": "Área da coroa circular",
+    "cardTitle": "Coroa circular",
     "description": "Calcule a área entre dois círculos concêntricos (coroa circular)."
   },
   "area-elipse": {
     "title": "Área da elipse",
+    "cardTitle": "Elipse",
     "description": "Obtenha a área da elipse a partir dos semi-eixos maior e menor."
   },
   "area-hexagono": {
     "title": "Área do hexágono",
+    "cardTitle": "Hexágono",
     "description": "Calcule a área de hexágono regular pelo lado ou apótema."
   },
   "area-losango": {
     "title": "Área do losango",
+    "cardTitle": "Losango",
     "description": "Informe diagonais do losango e veja a área resultante."
   },
   "area-paralelogramo": {
     "title": "Área do paralelogramo",
+    "cardTitle": "Paralelogramo",
     "description": "Calcule a área do paralelogramo com base e altura."
   },
   "area-pentagono": {
     "title": "Área do pentágono",
+    "cardTitle": "Pentágono",
     "description": "Área de pentágono regular a partir do lado informado."
   },
   "area-poligono-regular": {
     "title": "Área do polígono regular",
+    "cardTitle": "Polígono regular",
     "description": "Área de polígono regular pelo número de lados e comprimento do lado."
   },
   "area-quadrado": {
     "title": "Área do quadrado",
+    "cardTitle": "Quadrado",
     "description": "Calcule a área do quadrado pelo lado."
   },
   "area-retangulo": {
     "title": "Área do retângulo",
+    "cardTitle": "Retângulo",
     "description": "Informe base e altura para obter a área do retângulo."
   },
   "area-setor-circular": {
     "title": "Área do setor circular",
+    "cardTitle": "Setor circular",
     "description": "Área de setor circular a partir do raio e do ângulo em graus."
   },
   "area-trapezio": {
     "title": "Área do trapézio",
+    "cardTitle": "Trapézio",
     "description": "Calcule a área do trapézio com bases paralelas e altura."
   },
   "area-triangulo": {
     "title": "Área do triângulo",
+    "cardTitle": "Triângulo",
     "description": "Calcule pela base e altura ou por três lados com a fórmula de Heron."
   },
   "calculadora-porcentagem": {
