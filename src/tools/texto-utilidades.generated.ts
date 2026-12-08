@@ -83,6 +83,66 @@ import { Iso8601Formatter } from "./utilidades/iso-8601-formatter";
 import { BarcodeGenerator } from "./utilidades/barcode-generator";
 import { Ean13Barcode } from "./utilidades/ean-13-barcode";
 import { ElectricityCostCalculator } from "./utilidades/electricity-cost-calculator";
+import { LetrasPersonalizadas } from "./texto/letras-personalizadas";
+import { LoanCalculator } from "./utilidades/loan-calculator";
+import { LogarithmCalculator } from "./utilidades/logarithm-calculator";
+import { MarkdownFormatter } from "./texto/markdown-formatter";
+import { MarkdownToHtml } from "./texto/markdown-to-html";
+import { MarkdownToc } from "./texto/markdown-toc";
+import { Metronome } from "./utilidades/metronome";
+import { MeuIp } from "./utilidades/meu-ip";
+import { MeuSistemaOperacional } from "./utilidades/meu-sistema-operacional";
+import { ModuloCalculator } from "./utilidades/modulo-calculator";
+import { MortgageCalculator } from "./utilidades/mortgage-calculator";
+import { PercentageChange } from "./utilidades/percentage-change";
+import { PomodoroTimer } from "./utilidades/pomodoro-timer";
+import { PrimeChecker } from "./utilidades/prime-checker";
+import { ProportionCalculator } from "./utilidades/proportion-calculator";
+import { QrScanner } from "./utilidades/qr-scanner";
+import { QuadraticSolver } from "./utilidades/quadratic-solver";
+import { RandomColor } from "./utilidades/random-color";
+import { RandomNameGenerator } from "./utilidades/random-name-generator";
+import { RandomPicker } from "./utilidades/random-picker";
+import { RatioCalculator } from "./utilidades/ratio-calculator";
+import { RelativeTime } from "./utilidades/relative-time";
+import { RemoveDuplicateLines } from "./texto/remove-duplicate-lines";
+import { RemoveExtraSpaces } from "./texto/remove-extra-spaces";
+import { TrocarQuebrasLinha } from "./texto/trocar-quebras-linha";
+import { RepeatedPhraseFinder } from "./texto/repeated-phrase-finder";
+import { ResolutionCalculator } from "./utilidades/resolution-calculator";
+import { RestoDivisao } from "./matematica/resto-divisao";
+import { ReverseLinesTool } from "./texto/reverse-lines-tool";
+import { RoiCalculator } from "./utilidades/roi-calculator";
+import { RuleOf72 } from "./utilidades/rule-of-72";
+import { RunningPace } from "./utilidades/running-pace";
+import { SavingsGoal } from "./utilidades/savings-goal";
+import { ShuffleLines } from "./texto/shuffle-lines";
+import { SimbolosParaCopiar } from "./texto/simbolos-para-copiar";
+import { SipCalculator } from "./utilidades/sip-calculator";
+import { SmallCapsText } from "./texto/small-caps-text";
+import { SmartQuotes } from "./texto/smart-quotes";
+import { SpeedConverter } from "./utilidades/speed-converter";
+import { SplitBill } from "./utilidades/split-bill";
+import { Stopwatch } from "./utilidades/stopwatch";
+import { StrikethroughText } from "./texto/strikethrough-text";
+import { StripHtmlTags } from "./texto/strip-html-tags";
+import { TemperatureConverter } from "./utilidades/temperature-converter";
+import { TextAnalyzer } from "./texto/text-analyzer";
+import { TimeCalculator } from "./utilidades/time-calculator";
+import { TimeZoneConverter } from "./utilidades/time-zone-converter";
+import { ToneGenerator } from "./utilidades/tone-generator";
+import { UnitPriceCompare } from "./utilidades/unit-price-compare";
+import { UpcABarcode } from "./utilidades/upc-a-barcode";
+import { UpsideDownText } from "./texto/upside-down-text";
+import { VatCalculator } from "./utilidades/vat-calculator";
+import { VolumeConverter } from "./utilidades/volume-converter";
+import { WeekNumber } from "./utilidades/week-number";
+import { WeightConverter } from "./utilidades/weight-converter";
+import { WeightedAverage } from "./utilidades/weighted-average";
+import { NoiseGenerator } from "./utilidades/noise-generator";
+import { WifiQrCode } from "./utilidades/wifi-qr-code";
+import { WorkingDays } from "./utilidades/working-days";
+import { WorldClock } from "./utilidades/world-clock";
 
 import type { ToolDefinition } from "./types";
 
@@ -172,4 +232,64 @@ export const textoUtilidadesTools: ToolDefinition[] = [
   BarcodeGenerator,
   Ean13Barcode,
   ElectricityCostCalculator,
+  LetrasPersonalizadas,
+  LoanCalculator,
+  LogarithmCalculator,
+  MarkdownFormatter,
+  MarkdownToHtml,
+  MarkdownToc,
+  Metronome,
+  MeuIp,
+  MeuSistemaOperacional,
+  ModuloCalculator,
+  MortgageCalculator,
+  PercentageChange,
+  PomodoroTimer,
+  PrimeChecker,
+  ProportionCalculator,
+  QrScanner,
+  QuadraticSolver,
+  RandomColor,
+  RandomNameGenerator,
+  RandomPicker,
+  RatioCalculator,
+  RelativeTime,
+  RemoveDuplicateLines,
+  RemoveExtraSpaces,
+  TrocarQuebrasLinha,
+  RepeatedPhraseFinder,
+  ResolutionCalculator,
+  RestoDivisao,
+  ReverseLinesTool,
+  RoiCalculator,
+  RuleOf72,
+  RunningPace,
+  SavingsGoal,
+  ShuffleLines,
+  SimbolosParaCopiar,
+  SipCalculator,
+  SmallCapsText,
+  SmartQuotes,
+  SpeedConverter,
+  SplitBill,
+  Stopwatch,
+  StrikethroughText,
+  StripHtmlTags,
+  TemperatureConverter,
+  TextAnalyzer,
+  TimeCalculator,
+  TimeZoneConverter,
+  ToneGenerator,
+  UnitPriceCompare,
+  UpcABarcode,
+  UpsideDownText,
+  VatCalculator,
+  VolumeConverter,
+  WeekNumber,
+  WeightConverter,
+  WeightedAverage,
+  NoiseGenerator,
+  WifiQrCode,
+  WorkingDays,
+  WorldClock,
 ];

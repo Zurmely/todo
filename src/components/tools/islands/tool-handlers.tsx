@@ -79,6 +79,7 @@ import {
   reverseLines,
   uniqueLines,
 } from "@/lib/texto/clean";
+import { BATCH3_HANDLERS } from "@/components/tools/islands/batch3-handlers";
 
 export type ToolHandlerId = string;
 
@@ -532,6 +533,7 @@ export const TOOL_HANDLERS: Record<string, HandlerSpec> = {
   "iso-format": { component: IsoTool },
   "electricity-cost": { component: ElectricityTool },
   "ean13-display": { component: Ean13Tool },
+  ...BATCH3_HANDLERS,
 };
 
 function DateDiffTool() {

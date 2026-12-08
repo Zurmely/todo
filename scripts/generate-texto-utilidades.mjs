@@ -5,7 +5,11 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 
 function loadMergedCatalog() {
-  const files = ["texto-utilidades-catalog.json", "texto-utilidades-catalog-batch2.json"];
+  const files = [
+    "texto-utilidades-catalog.json",
+    "texto-utilidades-catalog-batch2.json",
+    "texto-utilidades-catalog-batch3.json",
+  ];
   const catalog = [];
   const seen = new Set();
   for (const file of files) {

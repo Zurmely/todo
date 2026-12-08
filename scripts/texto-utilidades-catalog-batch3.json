@@ -1,0 +1,903 @@
+[
+  {
+    "slug": "letras-personalizadas",
+    "category": "texto",
+    "handler": "fancy-bold",
+    "title": "Letras personalizadas",
+    "description": "Estilos Unicode para redes sociais. Processamento 100% no navegador.",
+    "keywords": [
+      "letras",
+      "unicode"
+    ],
+    "source": "4devs",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be812bb179ca0636f21966"
+  },
+  {
+    "slug": "loan-calculator",
+    "category": "utilidades",
+    "handler": "loan-calc",
+    "title": "Calculadora de empréstimo",
+    "description": "Parcela mensal (sistema Price) no navegador. Processamento 100% no navegador.",
+    "keywords": [
+      "empréstimo",
+      "parcela"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8196a74cc42f4e8fd95a"
+  },
+  {
+    "slug": "logarithm-calculator",
+    "category": "utilidades",
+    "handler": "log-calc",
+    "title": "Logaritmo",
+    "description": "Calcule log natural e log10 localmente. Processamento 100% no navegador.",
+    "keywords": [
+      "logaritmo",
+      "ln"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81f4864fdd38087b250f"
+  },
+  {
+    "slug": "markdown-formatter",
+    "category": "texto",
+    "handler": "markdown-formatter",
+    "title": "Formatador Markdown",
+    "description": "Formate e organize Markdown no navegador. Processamento 100% no navegador.",
+    "keywords": [
+      "markdown",
+      "formatar"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81d8a052c7bc3217af5c"
+  },
+  {
+    "slug": "markdown-to-html",
+    "category": "texto",
+    "handler": "markdown-to-html",
+    "title": "Markdown para HTML",
+    "description": "Converta Markdown em HTML seguro para visualização local. Processamento 100% no navegador.",
+    "keywords": [
+      "markdown",
+      "html"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be814a891de2fe2be65b93"
+  },
+  {
+    "slug": "markdown-toc",
+    "category": "texto",
+    "handler": "markdown-toc",
+    "title": "Sumário Markdown",
+    "description": "Gere índice (TOC) a partir de títulos Markdown. Processamento 100% no navegador.",
+    "keywords": [
+      "markdown",
+      "sumário",
+      "toc"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be816dbe37eecddd43fbc2"
+  },
+  {
+    "slug": "metronome",
+    "category": "utilidades",
+    "handler": "metronome",
+    "title": "Metrônomo",
+    "description": "BPM ajustável com clique sonoro local. Processamento 100% no navegador.",
+    "keywords": [
+      "metrônomo",
+      "bpm"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81518acfcf316bc7f251"
+  },
+  {
+    "slug": "meu-ip",
+    "category": "utilidades",
+    "handler": "meu-ip",
+    "title": "Meu IP (local)",
+    "description": "Informações de rede locais; sem envio a servidores. Processamento 100% no navegador.",
+    "keywords": [
+      "ip",
+      "rede"
+    ],
+    "source": "4devs",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81cbbadcdd58cfe3e7c9"
+  },
+  {
+    "slug": "meu-sistema-operacional",
+    "category": "utilidades",
+    "handler": "meu-os",
+    "title": "Meu sistema operacional",
+    "description": "SO e plataforma a partir do navegador. Processamento 100% no navegador.",
+    "keywords": [
+      "sistema",
+      "so"
+    ],
+    "source": "4devs",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8132876fe1b3da846f44"
+  },
+  {
+    "slug": "modulo-calculator",
+    "category": "utilidades",
+    "handler": "mod-calc",
+    "title": "Resto da divisão (módulo)",
+    "description": "a mod b para inteiros. Processamento 100% no navegador.",
+    "keywords": [
+      "módulo",
+      "resto"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be819abc59d09f56860840"
+  },
+  {
+    "slug": "mortgage-calculator",
+    "category": "utilidades",
+    "handler": "loan-calc",
+    "title": "Calculadora de financiamento",
+    "description": "Estime a parcela de financiamento imobiliário. Processamento 100% no navegador.",
+    "keywords": [
+      "financiamento",
+      "casa"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81738ca3e06981b43724"
+  },
+  {
+    "slug": "percentage-change",
+    "category": "utilidades",
+    "handler": "pct-change",
+    "title": "Variação percentual",
+    "description": "De um valor inicial para final, em %. Processamento 100% no navegador.",
+    "keywords": [
+      "percentual",
+      "variação"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81ab8916d4119ae25cb8"
+  },
+  {
+    "slug": "pomodoro-timer",
+    "category": "utilidades",
+    "handler": "pomodoro",
+    "title": "Timer Pomodoro",
+    "description": "Sessões foco/descanso no cliente. Processamento 100% no navegador.",
+    "keywords": [
+      "pomodoro",
+      "foco"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8147aa0afd1c3f402219"
+  },
+  {
+    "slug": "prime-checker",
+    "category": "utilidades",
+    "handler": "prime-check",
+    "title": "Número primo?",
+    "description": "Verifique se um inteiro é primo. Processamento 100% no navegador.",
+    "keywords": [
+      "primo",
+      "matemática"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81ffae9ac428d79c1613"
+  },
+  {
+    "slug": "proportion-calculator",
+    "category": "utilidades",
+    "handler": "proportion",
+    "title": "Proporção",
+    "description": "Resolva a/b = c/x para x. Processamento 100% no navegador.",
+    "keywords": [
+      "proporção",
+      "regra de três"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81f7a1edc9b5077422f3"
+  },
+  {
+    "slug": "qr-scanner",
+    "category": "utilidades",
+    "handler": "qr-scanner",
+    "title": "Leitor de QR Code",
+    "description": "Leia QR pela câmera; processamento local. Processamento 100% no navegador.",
+    "keywords": [
+      "qr",
+      "scanner"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8133b6c1c55d4fb96835"
+  },
+  {
+    "slug": "quadratic-solver",
+    "category": "utilidades",
+    "handler": "quadratic",
+    "title": "Equação do 2º grau",
+    "description": "Raízes de ax² + bx + c = 0. Processamento 100% no navegador.",
+    "keywords": [
+      "quadrática",
+      "bhaskara"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81129d0ae1bd104e1265"
+  },
+  {
+    "slug": "random-color",
+    "category": "utilidades",
+    "handler": "random-color",
+    "title": "Cor aleatória",
+    "description": "Gere cores hexadecimais aleatórias. Processamento 100% no navegador.",
+    "keywords": [
+      "cor",
+      "aleatório"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be817e9426ff57532f3358"
+  },
+  {
+    "slug": "random-name-generator",
+    "category": "utilidades",
+    "handler": "gerador-nomes",
+    "title": "Nome aleatório",
+    "description": "Nomes brasileiros fictícios. Processamento 100% no navegador.",
+    "keywords": [
+      "nome",
+      "aleatório"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8147bfafe25ac5b6e4a1"
+  },
+  {
+    "slug": "random-picker",
+    "category": "utilidades",
+    "handler": "random-picker",
+    "title": "Sorteador de lista",
+    "description": "Escolha um item aleatório de uma lista. Processamento 100% no navegador.",
+    "keywords": [
+      "sorteio",
+      "lista"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be810dbff3f828c6c1fb14"
+  },
+  {
+    "slug": "ratio-calculator",
+    "category": "utilidades",
+    "handler": "ratio-calc",
+    "title": "Razão entre números",
+    "description": "Simplifique e compare razões a:b. Processamento 100% no navegador.",
+    "keywords": [
+      "razão",
+      "proporção"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8122bcf5f442f01228f9"
+  },
+  {
+    "slug": "relative-time",
+    "category": "utilidades",
+    "handler": "relative-time",
+    "title": "Tempo relativo",
+    "description": "Descreva há quanto tempo foi uma data. Processamento 100% no navegador.",
+    "keywords": [
+      "tempo",
+      "relativo"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81228ec9e109096f532e"
+  },
+  {
+    "slug": "remove-duplicate-lines",
+    "category": "texto",
+    "handler": "unique-lines",
+    "title": "Remover linhas duplicadas",
+    "description": "Mantenha apenas a primeira ocorrência de cada linha. Processamento 100% no navegador.",
+    "keywords": [
+      "linhas",
+      "duplicadas"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81d09836d21e3af4b3c5"
+  },
+  {
+    "slug": "remove-extra-spaces",
+    "category": "texto",
+    "handler": "trim-collapse",
+    "title": "Remover espaços extras",
+    "description": "Reduza espaços múltiplos e aparar bordas do texto. Processamento 100% no navegador.",
+    "keywords": [
+      "espaços",
+      "texto"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be815293d7d9be1ad3585e"
+  },
+  {
+    "slug": "trocar-quebras-linha",
+    "category": "texto",
+    "handler": "line-break-normalize",
+    "title": "Normalizar quebras de linha",
+    "description": "Unifique CRLF/LF e troque quebras por espaço se desejar. Processamento 100% no navegador.",
+    "keywords": [
+      "quebra de linha",
+      "crlf"
+    ],
+    "source": "4devs",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be8160a8d9cdcd13226fd2"
+  },
+  {
+    "slug": "repeated-phrase-finder",
+    "category": "texto",
+    "handler": "duplicate-words",
+    "title": "Frases repetidas",
+    "description": "Liste palavras que se repetem no texto. Processamento 100% no navegador.",
+    "keywords": [
+      "repetição",
+      "palavras"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81edbc54fd98c3f5c57f"
+  },
+  {
+    "slug": "resolution-calculator",
+    "category": "utilidades",
+    "handler": "resolution-calc",
+    "title": "Calculadora de resolução",
+    "description": "Megapixels e proporção largura × altura. Processamento 100% no navegador.",
+    "keywords": [
+      "resolução",
+      "megapixel"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be818ea6bfe003f0786ab9"
+  },
+  {
+    "slug": "resto-divisao",
+    "category": "matematica",
+    "handler": "mod-calc",
+    "title": "Resto da divisão",
+    "description": "Dividendo mod divisor para inteiros. Processamento 100% no navegador.",
+    "keywords": [
+      "resto",
+      "divisão"
+    ],
+    "source": "4devs",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Matemática",
+    "notionId": "4309511ff1be81f6be7ffdf47ffcb3c6"
+  },
+  {
+    "slug": "reverse-lines-tool",
+    "category": "texto",
+    "handler": "reverse-lines",
+    "title": "Inverter ordem das linhas",
+    "description": "Inverta a sequência de linhas no texto. Processamento 100% no navegador.",
+    "keywords": [
+      "linhas",
+      "inverter"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be8113b051c3ddd7079afc"
+  },
+  {
+    "slug": "roi-calculator",
+    "category": "utilidades",
+    "handler": "roi-calc",
+    "title": "ROI",
+    "description": "Retorno sobre investimento em percentual. Processamento 100% no navegador.",
+    "keywords": [
+      "roi",
+      "investimento"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8105b833c86e05281baa"
+  },
+  {
+    "slug": "rule-of-72",
+    "category": "utilidades",
+    "handler": "rule-72",
+    "title": "Regra dos 72",
+    "description": "Tempo para dobrar capital a uma taxa anual. Processamento 100% no navegador.",
+    "keywords": [
+      "regra 72",
+      "juros"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be818c8494cbba83fefcc8"
+  },
+  {
+    "slug": "running-pace",
+    "category": "utilidades",
+    "handler": "running-pace",
+    "title": "Ritmo de corrida",
+    "description": "Min/km a partir de distância e tempo. Processamento 100% no navegador.",
+    "keywords": [
+      "corrida",
+      "pace"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8179b288e4e6665f82db"
+  },
+  {
+    "slug": "savings-goal",
+    "category": "utilidades",
+    "handler": "savings-goal",
+    "title": "Meta de poupança",
+    "description": "Quanto guardar por mês para atingir um valor. Processamento 100% no navegador.",
+    "keywords": [
+      "poupança",
+      "meta"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be819ba646e685e7d9c0a0"
+  },
+  {
+    "slug": "shuffle-lines",
+    "category": "texto",
+    "handler": "shuffle-lines",
+    "title": "Embaralhar linhas",
+    "description": "Ordem aleatória das linhas, no cliente. Processamento 100% no navegador.",
+    "keywords": [
+      "linhas",
+      "aleatório"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be817b8ad2e01a800ff7e5"
+  },
+  {
+    "slug": "simbolos-para-copiar",
+    "category": "texto",
+    "handler": "symbols-copy",
+    "title": "Símbolos para copiar",
+    "description": "Coleção de símbolos Unicode para copiar. Processamento 100% no navegador.",
+    "keywords": [
+      "símbolos",
+      "unicode"
+    ],
+    "source": "4devs",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81018494ea3603e4aa9a"
+  },
+  {
+    "slug": "sip-calculator",
+    "category": "utilidades",
+    "handler": "sip-calc",
+    "title": "Investimento recorrente (SIP)",
+    "description": "Valor futuro com aportes mensais e taxa. Processamento 100% no navegador.",
+    "keywords": [
+      "investimento",
+      "mensal"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81f0bfa1f9366a616570"
+  },
+  {
+    "slug": "small-caps-text",
+    "category": "texto",
+    "handler": "small-caps",
+    "title": "Texto em small caps",
+    "description": "Aproxime small caps com letras unicode. Processamento 100% no navegador.",
+    "keywords": [
+      "small caps",
+      "unicode"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81e08406ccb572600dbc"
+  },
+  {
+    "slug": "smart-quotes",
+    "category": "texto",
+    "handler": "smart-quotes",
+    "title": "Aspas curvas para retas",
+    "description": "Substitua aspas tipográficas por aspas simples ASCII. Processamento 100% no navegador.",
+    "keywords": [
+      "aspas",
+      "unicode"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be819aa517ff6acd1f9190"
+  },
+  {
+    "slug": "speed-converter",
+    "category": "utilidades",
+    "handler": "speed-convert",
+    "title": "Conversor de velocidade",
+    "description": "km/h, m/s e mph localmente. Processamento 100% no navegador.",
+    "keywords": [
+      "velocidade",
+      "converter"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be818ca5d3c5336cb20951"
+  },
+  {
+    "slug": "split-bill",
+    "category": "utilidades",
+    "handler": "split-bill",
+    "title": "Dividir conta",
+    "description": "Valor por pessoa com gorjeta opcional. Processamento 100% no navegador.",
+    "keywords": [
+      "conta",
+      "gorjeta"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be819980f6f151ce7b4ec2"
+  },
+  {
+    "slug": "stopwatch",
+    "category": "utilidades",
+    "handler": "stopwatch",
+    "title": "Cronômetro",
+    "description": "Cronômetro simples no navegador. Processamento 100% no navegador.",
+    "keywords": [
+      "cronômetro",
+      "tempo"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81acbda2d853fa4c1cdb"
+  },
+  {
+    "slug": "strikethrough-text",
+    "category": "texto",
+    "handler": "fancy-strike",
+    "title": "Texto tachado",
+    "description": "Aplique estilo tachado Unicode. Processamento 100% no navegador.",
+    "keywords": [
+      "tachado",
+      "unicode"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81dc8d74c45e20b4deaf"
+  },
+  {
+    "slug": "strip-html-tags",
+    "category": "texto",
+    "handler": "strip-html",
+    "title": "Remover tags HTML",
+    "description": "Extraia texto simples de um fragmento HTML. Processamento 100% no navegador.",
+    "keywords": [
+      "html",
+      "tags"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81218c85c99739e26d9a"
+  },
+  {
+    "slug": "temperature-converter",
+    "category": "utilidades",
+    "handler": "temp-convert",
+    "title": "Conversor de temperatura",
+    "description": "Celsius, Fahrenheit e Kelvin. Processamento 100% no navegador.",
+    "keywords": [
+      "temperatura",
+      "celsius"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be816196f4d68ea9ce3dcf"
+  },
+  {
+    "slug": "text-analyzer",
+    "category": "texto",
+    "handler": "word-counter",
+    "title": "Analisador de texto",
+    "description": "Estatísticas de palavras, caracteres e leitura. Processamento 100% no navegador.",
+    "keywords": [
+      "análise",
+      "texto"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81ddaa28efda730888f0"
+  },
+  {
+    "slug": "time-calculator",
+    "category": "utilidades",
+    "handler": "duration-calc",
+    "title": "Calculadora de tempo",
+    "description": "Diferença entre horários do mesmo dia. Processamento 100% no navegador.",
+    "keywords": [
+      "tempo",
+      "duração"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be814e982fe85098b63b0c"
+  },
+  {
+    "slug": "time-zone-converter",
+    "category": "utilidades",
+    "handler": "tz-convert",
+    "title": "Fuso horário",
+    "description": "Compare horário entre fusos IANA. Processamento 100% no navegador.",
+    "keywords": [
+      "fuso",
+      "timezone"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be813f8628eeb233758a65"
+  },
+  {
+    "slug": "tone-generator",
+    "category": "utilidades",
+    "handler": "tone-gen",
+    "title": "Gerador de tom",
+    "description": "Onda senoidal audível no navegador. Processamento 100% no navegador.",
+    "keywords": [
+      "tom",
+      "frequência"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81c0890fd0cdd7c88a7c"
+  },
+  {
+    "slug": "unit-price-compare",
+    "category": "utilidades",
+    "handler": "unit-price",
+    "title": "Preço por unidade",
+    "description": "Compare R$/kg ou R$/litro entre embalagens. Processamento 100% no navegador.",
+    "keywords": [
+      "preço",
+      "unidade"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be816e96bfc312fc10481e"
+  },
+  {
+    "slug": "upc-a-barcode",
+    "category": "utilidades",
+    "handler": "upc-a",
+    "title": "UPC-A",
+    "description": "Formate código UPC-A (12 dígitos). Processamento 100% no navegador.",
+    "keywords": [
+      "upc",
+      "barcode"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be816f92bed2d572b54cb7"
+  },
+  {
+    "slug": "upside-down-text",
+    "category": "texto",
+    "handler": "upside-down",
+    "title": "Texto de cabeça para baixo",
+    "description": "Inverta caracteres para efeito flipped. Processamento 100% no navegador.",
+    "keywords": [
+      "invertido",
+      "unicode"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Texto",
+    "notionId": "4309511ff1be81c396cfd4b51f2a9dd5"
+  },
+  {
+    "slug": "vat-calculator",
+    "category": "utilidades",
+    "handler": "vat-calc",
+    "title": "Imposto sobre valor",
+    "description": "Acrescente ou remova percentual de imposto. Processamento 100% no navegador.",
+    "keywords": [
+      "imposto",
+      "iva"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8125b362c0cbb7210295"
+  },
+  {
+    "slug": "volume-converter",
+    "category": "utilidades",
+    "handler": "volume-convert",
+    "title": "Conversor de volume",
+    "description": "Litros, ml, galões e m³. Processamento 100% no navegador.",
+    "keywords": [
+      "volume",
+      "litros"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8119bebad1557b041c60"
+  },
+  {
+    "slug": "week-number",
+    "category": "utilidades",
+    "handler": "week-number",
+    "title": "Número da semana",
+    "description": "Semana ISO de uma data. Processamento 100% no navegador.",
+    "keywords": [
+      "semana",
+      "iso"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8138b47bf432cd86b77d"
+  },
+  {
+    "slug": "weight-converter",
+    "category": "utilidades",
+    "handler": "weight-convert",
+    "title": "Conversor de peso",
+    "description": "kg, g, lb e oz. Processamento 100% no navegador.",
+    "keywords": [
+      "peso",
+      "kg"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81ae8cfed9eeb7a45fad"
+  },
+  {
+    "slug": "weighted-average",
+    "category": "utilidades",
+    "handler": "weighted-avg",
+    "title": "Média ponderada",
+    "description": "Média com pesos para cada valor. Processamento 100% no navegador.",
+    "keywords": [
+      "média",
+      "ponderada"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81609194e7bfc2239471"
+  },
+  {
+    "slug": "noise-generator",
+    "category": "utilidades",
+    "handler": "noise-colors",
+    "title": "Ruído branco / rosa / marrom",
+    "description": "Ruído gerado localmente via Web Audio. Processamento 100% no navegador.",
+    "keywords": [
+      "ruído",
+      "audio"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81ea92edf09a292cefe9"
+  },
+  {
+    "slug": "wifi-qr-code",
+    "category": "utilidades",
+    "handler": "wifi-qr",
+    "title": "QR Code Wi-Fi",
+    "description": "Monte string WIFI: para QR (use o gerador QR). Processamento 100% no navegador.",
+    "keywords": [
+      "wifi",
+      "qr"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be8145be25f4f6e0f6980a"
+  },
+  {
+    "slug": "working-days",
+    "category": "utilidades",
+    "handler": "working-days",
+    "title": "Dias úteis",
+    "description": "Conte dias úteis entre duas datas (seg–sex). Processamento 100% no navegador.",
+    "keywords": [
+      "dias úteis",
+      "calendário"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be814686dff654740249e7"
+  },
+  {
+    "slug": "world-clock",
+    "category": "utilidades",
+    "handler": "world-clock",
+    "title": "Relógio mundial",
+    "description": "Hora atual em fusos escolhidos. Processamento 100% no navegador.",
+    "keywords": [
+      "relógio",
+      "mundo"
+    ],
+    "source": "jellykit",
+    "priority": "p2",
+    "categoryCategoria": "Categoria: Utilidades",
+    "notionId": "4309511ff1be81b0a64cdb4723f2c609"
+  }
+]
