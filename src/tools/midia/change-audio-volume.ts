@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const changeAudioVolumeTool = defineTool({
   slug: "change-audio-volume",
   category: "midia",
-  title: "Change Audio Volume",
-  description: "Change Audio Volume: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Volume do áudio",,
+  description: "Normalize ou amplie o volume do áudio com controle de ganho.",,
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

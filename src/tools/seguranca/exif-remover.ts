@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const exifRemoverTool = defineTool({
   slug: "exif-remover",
   category: "seguranca",
-  title: "EXIF Remover",
-  description: "EXIF Remover: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["seguranca", "ferramenta", "pt-BR"],
+  title: "Remover EXIF",,
+  description: "Remova metadados EXIF de fotos antes de publicar ou compartilhar.",,
+  keywords: ["senha","hash","token","chave","metadados","foto","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

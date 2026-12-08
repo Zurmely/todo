@@ -4,8 +4,9 @@ export const codificarSha1Tool = defineTool({
   slug: "codificar-sha1",
   category: "seguranca",
   title: "Codificar SHA1",
-  description: "Codificar SHA1: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["seguranca", "ferramenta", "pt-BR"],
+  title: null,
+  description: "Gere digest SHA-1 de uma string para validações e integrações antigas.",,
+  keywords: ["senha","hash","token","chave","metadados","digest","pt-BR"],,
   source: "4devs",
   priority: "p2",
   dependsOn: [

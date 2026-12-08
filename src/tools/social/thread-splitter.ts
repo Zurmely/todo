@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const threadSplitterTool = defineTool({
   slug: "thread-splitter",
   category: "social",
-  title: "Thread Splitter",
-  description: "Thread Splitter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: "Dividir thread",,
+  description: "Divida texto longo em sequência de posts numerados para threads.",,
+  keywords: ["redes","post","legenda","imagem","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

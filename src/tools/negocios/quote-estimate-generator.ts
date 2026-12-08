@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const quoteEstimateGeneratorTool = defineTool({
   slug: "quote-estimate-generator",
   category: "negocios",
-  title: "Quote / Estimate Generator",
-  description: "Quote / Estimate Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Gerador de orçamento",,
+  description: "Produza orçamento detalhado com validade e totais para enviar ao cliente.",,
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],,
   source: "jellykit",
   priority: "p1",
   dependsOn: [

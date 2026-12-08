@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const breakEvenCalculatorTool = defineTool({
   slug: "break-even-calculator",
   category: "negocios",
-  title: "Break-even Calculator",
-  description: "Break-even Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Calculadora de ponto de equilíbrio",,
+  description: "Calcule o ponto de equilíbrio entre custos fixos, variáveis e preço de venda.",,
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

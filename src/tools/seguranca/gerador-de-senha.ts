@@ -4,8 +4,9 @@ export const geradorDeSenhaTool = defineTool({
   slug: "gerador-de-senha",
   category: "seguranca",
   title: "Gerador de senha",
-  description: "Gerador de senha: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["seguranca", "ferramenta", "pt-BR"],
+  title: null,
+  description: "Crie senhas aleatórias ajustando tamanho e conjunto de caracteres.",,
+  keywords: ["hash","token","chave","metadados","pt-BR"],,
   source: "4devs",
   priority: "p1",
   dependsOn: [

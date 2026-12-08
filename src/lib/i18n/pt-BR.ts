@@ -1,8 +1,8 @@
 export const ptBR = {
   siteName: "Ferramentas",
   tagline: "Ferramentas online que rodam no seu navegador.",
-  localFirst: "Nada é enviado a um servidor.",
-  processedInBrowser: "Processado neste navegador. O arquivo não sai do dispositivo.",
+  localFirst: "Tudo roda no seu navegador.",
+  processedInBrowser: "Processamento local no dispositivo.",
   skipToContent: "Ir para o conteúdo",
   search: {
     placeholder: "Buscar ferramentas…",
@@ -30,7 +30,7 @@ export const ptBR = {
   },
   home: {
     title: "Ferramentas no navegador",
-    hero: "Solte um arquivo ou busque uma ferramenta. O processamento acontece aqui, sem upload.",
+    hero: "Solte um arquivo ou busque uma ferramenta. Veja o resultado na hora, no navegador.",
     ctaPrivacy: "Leia como a privacidade funciona",
     dropHint: "Solte um arquivo para ver categorias sugeridas",
     mostUsed: "Mais usadas",
@@ -59,8 +59,7 @@ export const ptBR = {
     emptyInput: "Escolha um arquivo para começar.",
     done: "Download iniciado.",
     error: "Não foi possível processar esta imagem.",
-    localNotice:
-      "Processado neste navegador. O arquivo não sai do dispositivo.",
+    localNotice: "Arquivo processado neste navegador.",
   },
   files: {
     drop: "Solte o arquivo aqui",

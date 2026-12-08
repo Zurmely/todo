@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const videoToGifTool = defineTool({
   slug: "video-to-gif",
   category: "midia",
-  title: "Video to GIF",
-  description: "Video to GIF: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Vídeo para GIF",,
+  description: "Transforme um trecho de vídeo em GIF animado.",,
+  keywords: ["áudio","converter","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

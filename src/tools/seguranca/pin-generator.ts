@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const pinGeneratorTool = defineTool({
   slug: "pin-generator",
   category: "seguranca",
-  title: "PIN Generator",
-  description: "PIN Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["seguranca", "ferramenta", "pt-BR"],
+  title: "Gerador de PIN",,
+  description: "Sorteie PIN numérico com quantidade de dígitos definida por você.",,
+  keywords: ["senha","hash","token","chave","metadados","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const revenueCalculatorTool = defineTool({
   slug: "revenue-calculator",
   category: "negocios",
-  title: "Revenue Calculator",
-  description: "Revenue Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Calculadora de receita",,
+  description: "Projete receita multiplicando preço, volume e período informados.",,
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

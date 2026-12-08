@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const normalizeAudioTool = defineTool({
   slug: "normalize-audio",
   category: "midia",
-  title: "Normalize Audio",
-  description: "Normalize Audio: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Normalizar áudio",,
+  description: "Nivela picos de volume para deixar o áudio mais uniforme.",,
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

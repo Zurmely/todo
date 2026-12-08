@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const timesheetToInvoiceTool = defineTool({
   slug: "timesheet-to-invoice",
   category: "negocios",
-  title: "Timesheet to Invoice",
-  description: "Timesheet to Invoice: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Planilha de horas para fatura",,
+  description: "Transforme horas registradas em fatura com taxa horária e totais.",,
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const imagesToGifTool = defineTool({
   slug: "images-to-gif",
   category: "midia",
-  title: "Images to GIF",
-  description: "Images to GIF: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Imagens para GIF",,
+  description: "Monte um GIF animado a partir de uma sequência de imagens.",,
+  keywords: ["áudio","vídeo","converter","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const roasCalculatorTool = defineTool({
   slug: "roas-calculator",
   category: "negocios",
-  title: "ROAS Calculator",
-  description: "ROAS Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Calculadora de ROAS",,
+  description: "Calcule retorno sobre gasto em anúncios (ROAS) com receita atribuída.",,
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

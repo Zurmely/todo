@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const rotateFlipVideoTool = defineTool({
   slug: "rotate-flip-video",
   category: "midia",
-  title: "Rotate / Flip Video",
-  description: "Rotate / Flip Video: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Girar ou espelhar vídeo",,
+  description: "Gire ou espelhe o vídeo para corrigir orientação.",,
+  keywords: ["áudio","converter","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

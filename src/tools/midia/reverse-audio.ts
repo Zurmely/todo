@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const reverseAudioTool = defineTool({
   slug: "reverse-audio",
   category: "midia",
-  title: "Reverse Audio",
-  description: "Reverse Audio: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Reverter áudio",,
+  description: "Inverta a ordem de reprodução do áudio para efeitos ou análise.",,
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

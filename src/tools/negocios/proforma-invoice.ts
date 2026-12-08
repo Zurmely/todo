@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const proformaInvoiceTool = defineTool({
   slug: "proforma-invoice",
   category: "negocios",
-  title: "Proforma Invoice",
-  description: "Proforma Invoice: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Fatura proforma",,
+  description: "Gere fatura proforma para cotações e processos aduaneiros.",,
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

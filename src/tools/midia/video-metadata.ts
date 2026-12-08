@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const videoMetadataTool = defineTool({
   slug: "video-metadata",
   category: "midia",
-  title: "Video Metadata",
-  description: "Video Metadata: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Metadados do vídeo",,
+  description: "Liste duração, resolução e demais metadados embutidos no vídeo.",,
+  keywords: ["áudio","converter","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

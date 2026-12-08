@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const pitchShifterTool = defineTool({
   slug: "pitch-shifter",
   category: "midia",
-  title: "Pitch Shifter",
-  description: "Pitch Shifter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Alterar tom do áudio",,
+  description: "Transponha o tom do áudio sem alterar necessariamente a duração.",,
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

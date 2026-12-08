@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const captionFormatterTool = defineTool({
   slug: "caption-formatter",
   category: "social",
-  title: "Caption Formatter",
-  description: "Caption Formatter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: "Formatar legenda",,
+  description: "Ajuste legendas para redes sociais com quebras e espaçamento legíveis.",,
+  keywords: ["redes","post","imagem","pt-BR"],,
   source: "jellykit",
   priority: "p1",
   dependsOn: [

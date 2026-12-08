@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const audioToWavConverterTool = defineTool({
   slug: "audio-to-wav-converter",
   category: "midia",
-  title: "Audio to WAV Converter",
-  description: "Audio to WAV Converter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Converter áudio para WAV",,
+  description: "Converta áudio gravado ou importado para WAV com parâmetros de saída.",,
+  keywords: ["vídeo","editar","exportar","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

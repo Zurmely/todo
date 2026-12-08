@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const randomHexGeneratorTool = defineTool({
   slug: "random-hex-generator",
   category: "seguranca",
-  title: "Random Hex Generator",
-  description: "Random Hex Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["seguranca", "ferramenta", "pt-BR"],
+  title: "Gerador hexadecimal aleatório",,
+  description: "Produza bytes aleatórios em hexadecimal para tokens e salts.",,
+  keywords: ["senha","hash","token","chave","metadados","pt-BR"],,
   source: "jellykit",
   priority: "p2",
   dependsOn: [

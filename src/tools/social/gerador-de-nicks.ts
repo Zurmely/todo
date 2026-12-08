@@ -4,8 +4,9 @@ export const geradorDeNicksTool = defineTool({
   slug: "gerador-de-nicks",
   category: "social",
   title: "Gerador de nicks",
-  description: "Gerador de nicks: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: null,
+  description: "Sugira apelidos e nicks para jogos, fóruns e perfis online.",,
+  keywords: ["redes","post","legenda","imagem","pt-BR"],,
   source: "4devs",
   priority: "p1",
   dependsOn: [
