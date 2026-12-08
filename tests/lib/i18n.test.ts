@@ -12,6 +12,7 @@ import {
   switchLocalePath,
   toolDictionaryPaths,
 } from "@/lib/i18n";
+import { localeMeta } from "@/lib/i18n/locales";
 
 describe("i18n locales", () => {
   it("lists pt as default with five prefixed locales", () => {
@@ -19,6 +20,14 @@ describe("i18n locales", () => {
     expect(defaultLocale).toBe("pt");
     expect(isLocale("pt")).toBe(true);
     expect(isLocale("nl")).toBe(false);
+  });
+
+  it("exposes switcher short codes (flag support labels)", () => {
+    expect(localeMeta.pt.shortCode).toBe("BR");
+    expect(localeMeta.en.shortCode).toBe("EN");
+    for (const locale of locales) {
+      expect(localeMeta[locale].shortCode).toMatch(/^[A-Z]{2}$/);
+    }
   });
 
   it("keeps Portuguese unprefixed and prefixes the others", () => {
