@@ -14,18 +14,29 @@ export default function ToolIslandHost({
   if (category === "imagens") {
     return <ImagensToolApp slug={slug} />;
   }
+  return <DynamicToolIsland category={category} slug={slug} />;
+}
 
+function DynamicToolIsland({
+  category,
+  slug,
+}: {
+  category: CategoryId;
+  slug: string;
+}) {
   const [Island, setIsland] = useState<ComponentType | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
+    setIsland(null);
+    setError(null);
     const tool = getTool(category, slug);
     if (!tool) {
       setError("Ferramenta não encontrada.");
       return;
     }
-    tool
+    void tool
       .island()
       .then((mod) => {
         if (!cancelled) setIsland(() => mod.default);
@@ -39,7 +50,11 @@ export default function ToolIslandHost({
   }, [category, slug]);
 
   if (error) {
-    return <p className="text-destructive text-sm">{error}</p>;
+    return (
+      <p className="text-destructive text-sm" role="alert">
+        {error}
+      </p>
+    );
   }
   if (!Island) {
     return <p className="text-muted-foreground text-sm">Carregando ferramenta…</p>;
