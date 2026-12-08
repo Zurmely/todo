@@ -5,7 +5,7 @@ export const stereoMonoTool = defineTool({
   category: "midia",
   title: "Stereo ↔ Mono",
   description: "Stereo ↔ Mono: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["stereo-mono","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

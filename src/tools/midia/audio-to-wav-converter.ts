@@ -5,7 +5,7 @@ export const audioToWavConverterTool = defineTool({
   category: "midia",
   title: "Audio to WAV Converter",
   description: "Audio to WAV Converter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["audio-to-wav-converter","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

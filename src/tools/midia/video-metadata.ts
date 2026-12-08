@@ -5,7 +5,7 @@ export const videoMetadataTool = defineTool({
   category: "midia",
   title: "Video Metadata",
   description: "Video Metadata: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["video-metadata","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

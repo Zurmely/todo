@@ -5,7 +5,7 @@ export const linkedinBanner1584396Tool = defineTool({
   category: "social",
   title: "LinkedIn Banner (1584×396)",
   description: "LinkedIn Banner (1584×396): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["linkedin-banner-1584396","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

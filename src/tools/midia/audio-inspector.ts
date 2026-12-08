@@ -5,7 +5,7 @@ export const audioInspectorTool = defineTool({
   category: "midia",
   title: "Audio Inspector",
   description: "Audio Inspector: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["audio-inspector","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p1",
   dependsOn: [

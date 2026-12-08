@@ -5,7 +5,7 @@ export const screenRecorderTool = defineTool({
   category: "midia",
   title: "Screen Recorder",
   description: "Screen Recorder: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["screen-recorder","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

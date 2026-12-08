@@ -5,7 +5,7 @@ export const normalizeAudioTool = defineTool({
   category: "midia",
   title: "Normalize Audio",
   description: "Normalize Audio: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["normalize-audio","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

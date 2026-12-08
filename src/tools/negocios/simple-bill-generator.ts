@@ -5,7 +5,7 @@ export const simpleBillGeneratorTool = defineTool({
   category: "negocios",
   title: "Simple Bill Generator",
   description: "Simple Bill Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["simple-bill-generator","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

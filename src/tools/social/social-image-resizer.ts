@@ -5,7 +5,7 @@ export const socialImageResizerTool = defineTool({
   category: "social",
   title: "Social Image Resizer",
   description: "Social Image Resizer: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social-image-resizer","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

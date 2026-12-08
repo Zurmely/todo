@@ -5,7 +5,7 @@ export const socialImageMakerTool = defineTool({
   category: "social",
   title: "Criador de imagem para redes sociais",
   description: "Criador de imagem para redes sociais: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social-image-maker","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p0",
   dependsOn: [

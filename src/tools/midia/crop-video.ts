@@ -5,7 +5,7 @@ export const cropVideoTool = defineTool({
   category: "midia",
   title: "Crop Video",
   description: "Crop Video: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["crop-video","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

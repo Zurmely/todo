@@ -5,7 +5,7 @@ export const audioSpectrogramTool = defineTool({
   category: "midia",
   title: "Audio Spectrogram",
   description: "Audio Spectrogram: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["audio-spectrogram","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

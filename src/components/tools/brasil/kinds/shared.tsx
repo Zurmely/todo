@@ -8,7 +8,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ptBR } from "@/lib/i18n/pt-BR";
 
 export function BrasilShell({
   children,
@@ -26,7 +25,6 @@ export function BrasilShell({
           <CopyButton text={output} />
         </ResultPanel>
       ) : null}
-      <p className="text-muted-foreground text-sm">{ptBR.brasilDisclaimer}</p>
     </div>
   );
 }

@@ -5,7 +5,7 @@ export const invoiceGeneratorTool = defineTool({
   category: "negocios",
   title: "Gerador de fatura",
   description: "Gerador de fatura: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["invoice-generator","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p0",
   dependsOn: [

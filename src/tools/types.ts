@@ -24,7 +24,16 @@ export type ToolDefinition = {
   category: CategoryId;
   title: string;
   description: string;
+  /**
+   * Sinônimos de busca em português (3–8 termos). Não repetir o `title` nem o `slug`
+   * (comparação sem acentos). Ver `docs/copy-guidelines.md`.
+   */
   keywords: string[];
+  /**
+   * Bullets factuais renderizados só na página da ferramenta quando necessário.
+   * Não usar em cards de homepage, categoria ou busca.
+   */
+  limitations?: string[];
   source: ToolSource;
   priority: Priority;
   /** Notion Foundation/Platform card titles this tool needs. */

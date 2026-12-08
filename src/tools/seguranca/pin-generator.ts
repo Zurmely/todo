@@ -5,7 +5,7 @@ export const pinGeneratorTool = defineTool({
   category: "seguranca",
   title: "PIN Generator",
   description: "PIN Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["pin-generator","seguranca","ferramenta","pt-BR"],
+  keywords: ["seguranca", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -2,9 +2,9 @@
 import RelatedTools from "@/components/site/RelatedTools.astro";
 import SponsorSlot from "@/components/site/SponsorSlot.astro";
 import ToolHeader from "@/components/site/ToolHeader.astro";
+import { LimitationsSection } from "@/components/LimitationsSection";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { canonicalUrl, toolJsonLd } from "@/lib/seo";
-import { ptBR } from "@/lib/i18n/pt-BR";
 import { toolPath, type ToolDefinition } from "@/tools";
 
 interface Props {
@@ -27,8 +27,8 @@ const url = canonicalUrl(path, Astro.site);
       <ToolHeader tool={tool} />
       <slot />
       {
-        tool.category === "brasil" ? (
-          <p class="text-muted-foreground text-sm">{ptBR.brasilDisclaimer}</p>
+        tool.limitations?.length ? (
+          <LimitationsSection items={tool.limitations} />
         ) : null
       }
       <RelatedTools tool={tool} />

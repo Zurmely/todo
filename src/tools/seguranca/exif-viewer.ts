@@ -5,7 +5,7 @@ export const exifViewerTool = defineTool({
   category: "seguranca",
   title: "EXIF Viewer",
   description: "EXIF Viewer: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["exif-viewer","seguranca","ferramenta","pt-BR"],
+  keywords: ["seguranca", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

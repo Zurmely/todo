@@ -5,7 +5,7 @@ export const captionFormatterTool = defineTool({
   category: "social",
   title: "Caption Formatter",
   description: "Caption Formatter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["caption-formatter","social","ferramenta","pt-BR"],
+  keywords: ["social", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p1",
   dependsOn: [

@@ -44,6 +44,8 @@ O layout inclui o snippet manualmente (`src/components/site/Analytics.astro`); n
 
 Siga `docs/tool-structure.md` no store do projeto. Resumo: lógica em `src/lib/`, entrada em `src/tools/{categoria}/{slug}.ts` exportada por `src/tools/index.ts`, island em `src/components/tools/{categoria}/` usando `src/components/ui`. Não crie `src/pages/brasil/gerador-cpf.astro`.
 
+Copy e tags: leia [`docs/copy-guidelines.md`](docs/copy-guidelines.md) (vitrine afirmativa, política de `keywords`, `LimitationsSection`).
+
 Algoritmos brasileiros (CPF/CNPJ/RG/CNH) vivem em `src/lib/brasil/` e entram em PRs próprios.
 
 ## Rotas

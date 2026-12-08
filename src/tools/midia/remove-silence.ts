@@ -5,7 +5,7 @@ export const removeSilenceTool = defineTool({
   category: "midia",
   title: "Remove Silence",
   description: "Remove Silence: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["remove-silence","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

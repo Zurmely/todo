@@ -5,7 +5,7 @@ export const timesheetToInvoiceTool = defineTool({
   category: "negocios",
   title: "Timesheet to Invoice",
   description: "Timesheet to Invoice: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["timesheet-to-invoice","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

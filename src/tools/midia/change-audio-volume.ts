@@ -5,7 +5,7 @@ export const changeAudioVolumeTool = defineTool({
   category: "midia",
   title: "Change Audio Volume",
   description: "Change Audio Volume: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["change-audio-volume","midia","ferramenta","pt-BR"],
+  keywords: ["midia", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

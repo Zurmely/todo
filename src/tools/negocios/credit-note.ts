@@ -5,7 +5,7 @@ export const creditNoteTool = defineTool({
   category: "negocios",
   title: "Credit Note",
   description: "Credit Note: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["credit-note","negocios","ferramenta","pt-BR"],
+  keywords: ["negocios", "ferramenta", "pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [
