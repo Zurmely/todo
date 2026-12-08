@@ -1,18 +1,19 @@
 ---
+import ToolIslandHost from "@/components/tools/ToolIslandHost.tsx";
 import ToolLayout from "@/layouts/ToolLayout.astro";
 import { getTool, tools } from "@/tools";
+import type { CategoryId } from "@/tools/types";
 
 export function getStaticPaths() {
-  return tools.map((tool) => ({
-    params: { categoria: tool.category, slug: tool.slug },
+  return tools.map((t) => ({
+    params: { categoria: t.category, slug: t.slug },
   }));
 }
 
 const tool = getTool(Astro.params.categoria!, Astro.params.slug!);
 if (!tool) return Astro.redirect("/404");
-const Island = (await tool.island()).default;
 ---
 
 <ToolLayout tool={tool}>
-  <Island client:load />
+  <ToolIslandHost client:load category={tool.category as CategoryId} slug={tool.slug} />
 </ToolLayout>
