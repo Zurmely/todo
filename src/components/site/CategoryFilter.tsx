@@ -21,11 +21,13 @@ export type FilterableTool = {
   description: string;
   categoryId: CategoryId;
   markId: ToolCardMarkId;
+  featured?: boolean;
 };
 
 export function CategoryFilter({
   tools,
   filterLabel,
+  inputPlaceholder,
   emptyLabel,
   emptyHint,
   clearLabel,
@@ -33,6 +35,7 @@ export function CategoryFilter({
 }: {
   tools: FilterableTool[];
   filterLabel: string;
+  inputPlaceholder?: string;
   emptyLabel: string;
   emptyHint?: string;
   clearLabel?: string;
@@ -40,17 +43,23 @@ export function CategoryFilter({
 }) {
   const [query, setQuery] = React.useState("");
   const needle = query.trim().toLowerCase();
-  const visible = tools.filter((tool) => {
+  const matched = tools.filter((tool) => {
     if (!needle) return !sectioned;
     return `${tool.title} ${tool.description}`.toLowerCase().includes(needle);
   });
+  const visible = React.useMemo(() => {
+    if (needle || sectioned) return matched;
+    return [...matched].sort((a, b) => Number(b.featured) - Number(a.featured));
+  }, [matched, needle, sectioned]);
+
+  const placeholder = inputPlaceholder ?? filterLabel;
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
       <Input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder={filterLabel}
+        placeholder={placeholder}
         aria-label={filterLabel}
       />
       {needle && visible.length === 0 ? (
@@ -72,7 +81,7 @@ export function CategoryFilter({
         </Empty>
       ) : null}
       {visible.length > 0 ? (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {visible.map((tool) => (
             <li key={tool.href}>
               <a
@@ -81,9 +90,9 @@ export function CategoryFilter({
               >
                 <ToolCardMark markId={tool.markId} categoryId={tool.categoryId} />
                 <span className="min-w-0">
-                  <span className="font-medium">{tool.title}</span>
+                  <span className="font-medium text-pretty">{tool.title}</span>
                   {tool.description ? (
-                    <span className="text-muted-foreground mt-1 block text-sm">
+                    <span className="text-muted-foreground mt-1 block text-sm text-pretty">
                       {tool.description}
                     </span>
                   ) : null}
