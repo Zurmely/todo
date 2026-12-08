@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentType } from "react";
 
 import { ImagensToolApp } from "@/components/tools/imagens/ImagensToolApp";
+import { PdfIsland } from "@/components/tools/pdf/PdfIsland";
 import { getTool } from "@/tools";
 import type { CategoryId } from "@/tools/types";
 
@@ -13,6 +14,9 @@ export default function ToolIslandHost({
 }) {
   if (category === "imagens") {
     return <ImagensToolApp slug={slug} />;
+  }
+  if (category === "pdf") {
+    return <PdfIsland slug={slug} />;
   }
   return <DynamicToolIsland category={category} slug={slug} />;
 }
