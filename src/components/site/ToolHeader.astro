@@ -1,8 +1,5 @@
 ---
 import Breadcrumbs from "@/components/site/Breadcrumbs.astro";
-import { CategoryIcon } from "@/components/site/CategoryIcon";
-import { Badge } from "@/components/ui/badge";
-import { getCategory } from "@/lib/categories";
 import { titleDescriptionDuplicate } from "@/lib/copy";
 import {
   defaultLocale,
@@ -11,6 +8,7 @@ import {
   localizePath,
   type Locale,
 } from "@/lib/i18n";
+import { getCategory } from "@/lib/categories";
 import type { ToolDefinition } from "@/tools/types";
 
 interface Props {
@@ -31,7 +29,7 @@ const intro = titleDescriptionDuplicate(tool.title, tool.description)
   : tool.description.trim() || undefined;
 ---
 
-<header class="space-y-4">
+<header class="flex flex-col gap-5">
   <Breadcrumbs
     label={messages.breadcrumb}
     items={[
@@ -42,11 +40,21 @@ const intro = titleDescriptionDuplicate(tool.title, tool.description)
       { label: tool.title },
     ]}
   />
-  <div class="flex flex-wrap items-center gap-2">
-    {category ? <CategoryIcon category={category.id} variant="well" /> : null}
-    <h1 class="font-heading text-3xl font-semibold tracking-tight">{tool.title}</h1>
-    {categoryLabel ? <Badge variant="outline">{categoryLabel}</Badge> : null}
-    {tool.fileInput ? <Badge variant="outline">{messages.tool.localBadge}</Badge> : null}
+  <div class="flex flex-col gap-3">
+  <h1 id="tool-page-title" class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+    {tool.title}
+  </h1>
+    {
+      intro || tool.fileInput ? (
+        <div class="flex max-w-2xl flex-col gap-2">
+          {intro ? (
+            <p class="text-muted-foreground text-base leading-relaxed">{intro}</p>
+          ) : null}
+          {tool.fileInput ? (
+            <p class="text-muted-foreground text-sm">{messages.tool.localBadge}</p>
+          ) : null}
+        </div>
+      ) : null
+    }
   </div>
-  {intro ? <p class="text-muted-foreground max-w-2xl text-base">{intro}</p> : null}
 </header>
