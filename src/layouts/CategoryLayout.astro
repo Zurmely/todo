@@ -4,14 +4,11 @@ import { CategoryIcon } from "@/components/site/CategoryIcon";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Separator } from "@/components/ui/separator";
 import type { Category } from "@/lib/categories";
-import { categoryCount } from "@/lib/categories";
-import { buildCategoryListingIntro } from "@/lib/copy";
 import {
   defaultLocale,
   loadShared,
   localeMeta,
   localizePath,
-  toolsCountLabel,
   type Locale,
 } from "@/lib/i18n";
 import { canonicalUrl, collectionPageJsonLd } from "@/lib/seo";
@@ -24,9 +21,6 @@ interface Props {
 const locale = Astro.props.locale ?? defaultLocale;
 const { category } = Astro.props;
 const messages = await loadShared(locale);
-const count = categoryCount(category.id);
-const countLabel = toolsCountLabel(messages, count);
-const intro = buildCategoryListingIntro(category.label, category.description);
 const path = localizePath(`/${category.slug}`, locale);
 const categoryUrl = canonicalUrl(path, Astro.site);
 ---
@@ -45,7 +39,7 @@ const categoryUrl = canonicalUrl(path, Astro.site);
     localeMeta[locale].bcp47,
   )}
 >
-  <header class="flex flex-col gap-6">
+  <header class="flex flex-col gap-5">
     <Breadcrumbs
       label={messages.breadcrumb}
       items={[
@@ -58,8 +52,7 @@ const categoryUrl = canonicalUrl(path, Astro.site);
         <CategoryIcon category={category.id} variant="well" />
         <h1 class="font-heading text-3xl font-semibold tracking-tight">{category.label}</h1>
       </div>
-      <p class="text-muted-foreground text-pretty">{intro}</p>
-      <p class="text-muted-foreground text-sm">{countLabel}</p>
+      <p class="text-muted-foreground text-pretty">{category.description}</p>
     </div>
   </header>
   <Separator className="my-10" />

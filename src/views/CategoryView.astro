@@ -1,14 +1,6 @@
 ---
 import CategoryToolSections from "@/components/site/CategoryToolSections.astro";
 import { CategoryFilter } from "@/components/site/CategoryFilter";
-import ToolCard from "@/components/site/ToolCard.astro";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import type { Category } from "@/lib/categories";
 import { toolCardViewModel } from "@/lib/tool-cards/listing";
@@ -35,82 +27,67 @@ const messages = await loadShared(locale);
 const categoryCopyMap = await loadCategoryCopy(locale);
 const copy = await loadToolCopy(locale, category.id);
 const tools = toolsIn(category.id).map((tool) => localizeTool(tool, copy));
-const featured = tools.filter((tool) => tool.featured);
 const sectionGroups = groupToolsBySection(category.id, tools);
 const sectionLabels = categoryCopyMap[category.id]?.sections;
-const filterable = tools.map((tool) =>
-  toolCardViewModel(tool, localizePath(`/${tool.category}/${tool.slug}`, locale), copy[tool.slug]),
-);
 const sectioned = sectionGroups !== null;
-const filterTitle = sectioned ? messages.category.filter : messages.category.all;
+const filterable = tools.map((tool) => {
+  const base = toolCardViewModel(
+    tool,
+    localizePath(`/${tool.category}/${tool.slug}`, locale),
+    copy[tool.slug],
+  );
+  return {
+    ...base,
+    title: tool.title,
+    featured: tool.featured,
+  };
+});
 ---
 
 <CategoryLayout category={category} locale={locale}>
   {
     tools.length === 0 ? (
       <CategoryEmptyState message={messages.category.empty} />
-    ) : (
-      <div class="flex flex-col gap-12">
-        {featured.length > 0 ? (
-          <section class="flex flex-col gap-4">
-            <h2 class="font-heading text-lg font-medium">{messages.category.featured}</h2>
-            <div class="grid gap-4 sm:grid-cols-2">
-              {featured.map((tool) => (
-                <ToolCard tool={tool} locale={locale} copy={copy[tool.slug]} />
-              ))}
-            </div>
-          </section>
-        ) : null}
-        {sectionGroups ? (
-          <>
-            {featured.length > 0 ? <Separator /> : null}
-            <CategoryToolSections
-              category={category}
-              tools={tools}
-              locale={locale}
-              copy={copy}
-              sectionLabels={sectionLabels}
-            />
-          </>
-        ) : null}
-        <>
-          {featured.length > 0 || sectionGroups ? <Separator /> : null}
-          <section>
-            {sectioned ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle>{filterTitle}</CardTitle>
-                  <CardDescription>{messages.category.filterHintWhenSectioned}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <CategoryFilter
-                    client:idle
-                    tools={filterable}
-                    filterLabel={messages.category.filter}
-                    emptyLabel={messages.category.emptyFilter}
-                    emptyHint={messages.search.emptyHint}
-                    clearLabel={messages.category.filterClear}
-                    sectioned={sectioned}
-                  />
-                </CardContent>
-              </Card>
-            ) : (
-              <div class="flex flex-col gap-4">
-                <h2 class="font-heading text-lg font-medium">{filterTitle}</h2>
-                <CategoryFilter
-                  client:idle
-                  tools={filterable}
-                  filterLabel={messages.category.filter}
-                  emptyLabel={messages.category.emptyFilter}
-                  emptyHint={messages.search.emptyHint}
-                  clearLabel={messages.category.filterClear}
-                  sectioned={sectioned}
-                />
-              </div>
-            )}
-          </section>
-        </>
+    ) : sectioned ? (
+      <div class="flex flex-col gap-10">
+        <CategoryToolSections
+          category={category}
+          tools={tools}
+          locale={locale}
+          copy={copy}
+          sectionLabels={sectionLabels}
+        />
+        <Separator />
+        <section class="flex flex-col gap-3">
+          <p class="text-muted-foreground max-w-2xl text-sm">
+            {messages.category.filterHintWhenSectioned}
+          </p>
+          <CategoryFilter
+            client:idle
+            tools={filterable}
+            filterLabel={messages.category.filter}
+            inputPlaceholder={messages.search.placeholder}
+            emptyLabel={messages.category.emptyFilter}
+            emptyHint={messages.search.emptyHint}
+            clearLabel={messages.category.filterClear}
+            sectioned={sectioned}
+          />
+        </section>
       </div>
+    ) : (
+      <section class="flex flex-col gap-4">
+        <h2 class="font-heading text-lg font-medium">{messages.category.all}</h2>
+        <CategoryFilter
+          client:idle
+          tools={filterable}
+          filterLabel={messages.category.filter}
+          inputPlaceholder={messages.search.placeholder}
+          emptyLabel={messages.category.emptyFilter}
+          emptyHint={messages.search.emptyHint}
+          clearLabel={messages.category.filterClear}
+          sectioned={sectioned}
+        />
+      </section>
     )
   }
 </CategoryLayout>
