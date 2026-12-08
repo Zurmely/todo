@@ -1,27 +1,31 @@
 import * as React from "react";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 
 import { CategoryIcon } from "@/components/site/CategoryIcon";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
   Empty,
-  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { Kbd } from "@/components/ui/kbd";
-import { vitrineDescription } from "@/lib/copy";
+import { Separator } from "@/components/ui/separator";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import type { SharedMessages } from "@/lib/i18n/types";
 import {
@@ -42,6 +46,36 @@ function useModKeyLabel() {
     setLabel(mac ? "⌘" : "Ctrl");
   }, []);
   return label;
+}
+
+function SuggestionToggles({
+  suggestions,
+  query,
+  onPick,
+}: {
+  suggestions: SharedMessages["searchSuggestions"];
+  query: string;
+  onPick: (value: string) => void;
+}) {
+  return (
+    <ToggleGroup
+      type="single"
+      variant="outline"
+      size="sm"
+      spacing={0}
+      value={suggestions.some((item) => item.query === query) ? query : ""}
+      onValueChange={(value) => {
+        if (value) onPick(value);
+      }}
+      className="w-full flex-wrap"
+    >
+      {suggestions.map((item) => (
+        <ToggleGroupItem key={item.query} value={item.query} className="shrink-0">
+          {item.label}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  );
 }
 
 export function SearchPalette({
@@ -132,67 +166,84 @@ export function SearchPalette({
 
   let row = -1;
 
-  const suggestionChips = (
-    <div className="flex flex-wrap gap-1.5">
-      {suggestions.map((item) => (
-        <Button
-          key={item.query}
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={() => applySuggestion(item.query)}
-        >
-          {item.label}
-        </Button>
-      ))}
-    </div>
-  );
-
   return (
     <>
       <Button
         type="button"
         variant="outline"
-        className="text-muted-foreground h-9 w-full min-w-0 max-w-full justify-between gap-2 sm:max-w-md"
+        size="sm"
+        className="text-muted-foreground h-9 w-full min-w-0 max-w-full justify-between gap-2 font-normal sm:max-w-md"
         onClick={() => setOpen(true)}
         aria-label={labels.open}
         aria-keyshortcuts="Control+K Meta+K"
       >
         <span className="flex min-w-0 items-center gap-2">
-          <Search />
+          <Search data-icon="inline-start" />
           <span className="truncate">{labels.placeholder}</span>
         </span>
         <Kbd className="hidden sm:inline-flex">{modKey}K</Kbd>
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="gap-3 sm:max-w-lg" aria-describedby="search-description">
-          <DialogHeader>
+        <DialogContent className="gap-0 p-0 sm:max-w-lg" showCloseButton={false}>
+          <DialogHeader className="sr-only">
             <DialogTitle>{labels.shortcut}</DialogTitle>
-            <DialogDescription id="search-description">{labels.description}</DialogDescription>
           </DialogHeader>
-          <Input
-            ref={inputRef}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={onInputKeyDown}
-            placeholder={labels.placeholder}
-            aria-label={labels.placeholder}
-            role="combobox"
-            aria-expanded={open}
-            aria-controls="search-results"
-            aria-activedescendant={
-              flat[activeIndex] ? `search-result-${activeIndex}` : undefined
-            }
-          />
-          {!trimmed ? suggestionChips : null}
+          <div className="flex flex-col gap-3 p-4">
+            <InputGroup className="h-10">
+              <InputGroupAddon align="inline-start">
+                <Search />
+              </InputGroupAddon>
+              <InputGroupInput
+                ref={inputRef}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={onInputKeyDown}
+                placeholder={labels.placeholder}
+                aria-label={labels.placeholder}
+                role="combobox"
+                aria-expanded={open}
+                aria-controls="search-results"
+                aria-activedescendant={
+                  flat[activeIndex] ? `search-result-${activeIndex}` : undefined
+                }
+              />
+              {trimmed ? (
+                <InputGroupAddon align="inline-end">
+                  <InputGroupButton
+                    size="icon-xs"
+                    aria-label={labels.clear}
+                    onClick={() => {
+                      setQuery("");
+                      setActiveIndex(0);
+                      inputRef.current?.focus();
+                    }}
+                  >
+                    <X />
+                  </InputGroupButton>
+                </InputGroupAddon>
+              ) : null}
+            </InputGroup>
+
+            <div className="flex flex-col gap-2">
+              <p className="text-muted-foreground text-xs font-medium">{labels.suggestions}</p>
+              <SuggestionToggles
+                suggestions={suggestions}
+                query={query}
+                onPick={applySuggestion}
+              />
+            </div>
+          </div>
+
+          <Separator />
+
           <div
             id="search-results"
-            className="max-h-80 overflow-y-auto"
+            className="max-h-72 overflow-y-auto p-2"
             role="listbox"
             aria-label={labels.results}
           >
             {noResults ? (
-              <Empty className="border-0 py-4">
+              <Empty className="border-0 py-6">
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
                     <Search />
@@ -200,66 +251,45 @@ export function SearchPalette({
                   <EmptyTitle>{labels.emptyTitle}</EmptyTitle>
                   <EmptyDescription>{labels.emptyHint}</EmptyDescription>
                 </EmptyHeader>
-                <EmptyContent>
-                  {suggestionChips}
-                  <Button type="button" variant="ghost" size="sm" onClick={() => setQuery("")}>
-                    {labels.clear}
-                  </Button>
-                </EmptyContent>
               </Empty>
             ) : (
-              groups.map((group) => (
-                <div key={group.label} className="mb-3">
-                  <p className="text-muted-foreground px-1 pb-1 text-xs font-medium">
-                    {group.label}
-                  </p>
-                  <ul className="flex flex-col gap-1">
-                    {group.items.map((item) => {
-                      row += 1;
-                      const index = row;
-                      const selected = index === activeIndex;
-                      const description = vitrineDescription(
-                        item.title,
-                        item.description,
-                        item.category,
-                      );
-                      return (
-                        <li key={item.href} role="presentation">
-                          <a
-                            ref={selected ? activeRef : undefined}
-                            id={`search-result-${index}`}
-                            href={item.href}
-                            role="option"
-                            aria-selected={selected}
-                            className={`block rounded-lg px-2 py-2 text-sm ${
-                              selected ? "bg-muted" : "hover:bg-muted"
-                            }`}
-                            onClick={() => setOpen(false)}
-                            onMouseEnter={() => setActiveIndex(index)}
-                          >
-                            <span className="flex items-start justify-between gap-2">
-                              <span className="flex min-w-0 items-start gap-2">
-                                <CategoryIcon category={item.category} className="mt-0.5" />
-                                <span className="font-medium">{item.title}</span>
-                              </span>
-                              {item.kind === "tool" ? (
-                                <Badge variant="outline">{item.categoryLabel}</Badge>
-                              ) : (
-                                <Badge variant="secondary">{labels.groupCategories}</Badge>
+              <div className="flex flex-col gap-3">
+                {!trimmed ? (
+                  <p className="text-muted-foreground px-1 text-xs">{labels.browseHint}</p>
+                ) : null}
+                {groups.map((group) => (
+                  <div key={group.label} className="flex flex-col gap-1">
+                    <p className="text-muted-foreground px-2 text-xs font-medium">{group.label}</p>
+                    <ul className="flex flex-col gap-0.5">
+                      {group.items.map((item) => {
+                        row += 1;
+                        const index = row;
+                        const selected = index === activeIndex;
+                        return (
+                          <li key={item.href} role="presentation">
+                            <a
+                              ref={selected ? activeRef : undefined}
+                              id={`search-result-${index}`}
+                              href={item.href}
+                              role="option"
+                              aria-selected={selected}
+                              className={cn(
+                                "flex items-center gap-2 rounded-lg px-2 py-2 text-sm",
+                                selected ? "bg-muted" : "hover:bg-muted",
                               )}
-                            </span>
-                            {description ? (
-                              <span className="text-muted-foreground mt-0.5 line-clamp-2 block text-xs">
-                                {description}
-                              </span>
-                            ) : null}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))
+                              onClick={() => setOpen(false)}
+                              onMouseEnter={() => setActiveIndex(index)}
+                            >
+                              <CategoryIcon category={item.category} />
+                              <span className="min-w-0 truncate font-medium">{item.title}</span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         </DialogContent>
