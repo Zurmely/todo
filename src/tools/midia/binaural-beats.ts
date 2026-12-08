@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const binauralBeatsTool = defineTool({
   slug: "binaural-beats",
   category: "midia",
-  title: "Batidas binaurais",,
-  description: "Gere tons binaurais com frequências configuráveis para testes de áudio.",,
-  keywords: ["áudio","vídeo","converter","editar","exportar","pt-BR"],,
+  title: "Batidas binaurais",
+  description: "Gere tons binaurais com frequências configuráveis para testes de áudio.",
+  keywords: ["áudio","vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const simpleBillGeneratorTool = defineTool({
   slug: "simple-bill-generator",
   category: "negocios",
-  title: "Gerador de conta simples",,
-  description: "Gere conta simplificada para cobranças informais entre partes.",,
-  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],,
+  title: "Gerador de conta simples",
+  description: "Gere conta simplificada para cobranças informais entre partes.",
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

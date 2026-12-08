@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const changeTempoKeepPitchTool = defineTool({
   slug: "change-tempo-keep-pitch",
   category: "midia",
-  title: "Tempo do áudio (manter tom)",,
-  description: "Ajuste o andamento do áudio preservando o tom original.",,
-  keywords: ["vídeo","converter","editar","exportar","pt-BR"],,
+  title: "Tempo do áudio (manter tom)",
+  description: "Ajuste o andamento do áudio preservando o tom original.",
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

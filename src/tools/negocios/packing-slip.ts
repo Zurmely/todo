@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const packingSlipTool = defineTool({
   slug: "packing-slip",
   category: "negocios",
-  title: "Romaneio de envio",,
-  description: "Liste produtos do envio em romaneio para conferência e entrega.",,
-  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],,
+  title: "Romaneio de envio",
+  description: "Liste produtos do envio em romaneio para conferência e entrega.",
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

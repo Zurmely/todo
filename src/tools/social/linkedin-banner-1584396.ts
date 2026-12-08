@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const linkedinBanner1584396Tool = defineTool({
   slug: "linkedin-banner-1584396",
   category: "social",
-  title: "Banner LinkedIn 1584×396",,
-  description: "Monte banner 1584×396 para capa de perfil no LinkedIn.",,
-  keywords: ["redes","post","legenda","imagem","pt-BR"],,
+  title: "Banner LinkedIn 1584×396",
+  description: "Monte banner 1584×396 para capa de perfil no LinkedIn.",
+  keywords: ["redes","post","legenda","imagem","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

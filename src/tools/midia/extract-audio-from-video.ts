@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const extractAudioFromVideoTool = defineTool({
   slug: "extract-audio-from-video",
   category: "midia",
-  title: "Extrair áudio do vídeo",,
-  description: "Extraia a trilha de áudio de um vídeo em formato exportável.",,
-  keywords: ["converter","editar","exportar","pt-BR"],,
+  title: "Extrair áudio do vídeo",
+  description: "Extraia a trilha de áudio de um vídeo em formato exportável.",
+  keywords: ["converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

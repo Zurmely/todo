@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const socialImageResizerTool = defineTool({
   slug: "social-image-resizer",
   category: "social",
-  title: "Redimensionar imagem social",,
-  description: "Redimensione imagens para os formatos mais usados em redes.",,
-  keywords: ["redes","post","legenda","pt-BR"],,
+  title: "Redimensionar imagem social",
+  description: "Redimensione imagens para os formatos mais usados em redes.",
+  keywords: ["redes","post","legenda","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

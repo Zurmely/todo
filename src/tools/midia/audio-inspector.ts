@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const audioInspectorTool = defineTool({
   slug: "audio-inspector",
   category: "midia",
-  title: "Inspetor de áudio",,
-  description: "Veja duração, canais e metadados básicos do áudio selecionado.",,
-  keywords: ["vídeo","converter","editar","exportar","pt-BR"],,
+  title: "Inspetor de áudio",
+  description: "Veja duração, canais e metadados básicos do áudio selecionado.",
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p1",
   dependsOn: [

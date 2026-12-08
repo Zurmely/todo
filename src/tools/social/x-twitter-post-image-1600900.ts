@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const xTwitterPostImage1600900Tool = defineTool({
   slug: "x-twitter-post-image-1600900",
   category: "social",
-  title: "Imagem de post X / Twitter 1600×900",,
-  description: "Formate imagem 1600×900 para posts no X (Twitter).",,
-  keywords: ["redes","legenda","pt-BR"],,
+  title: "Imagem de post X / Twitter 1600×900",
+  description: "Formate imagem 1600×900 para posts no X (Twitter).",
+  keywords: ["redes","legenda","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [
