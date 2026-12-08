@@ -1,0 +1,22 @@
+# build
+dist/
+.astro/
+.output/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+.pnpm-debug.log*
+
+# editor
+.DS_Store
+*.tsbuildinfo
+.vite/
+coverage/

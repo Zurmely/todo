@@ -1,0 +1,18 @@
+---
+import ToolLayout from "@/layouts/ToolLayout.astro";
+import { getTool, tools } from "@/tools";
+
+export function getStaticPaths() {
+  return tools.map((tool) => ({
+    params: { categoria: tool.category, slug: tool.slug },
+  }));
+}
+
+const tool = getTool(Astro.params.categoria!, Astro.params.slug!);
+if (!tool) return Astro.redirect("/404");
+const Island = (await tool.island()).default;
+---
+
+<ToolLayout tool={tool}>
+  <Island client:load />
+</ToolLayout>
