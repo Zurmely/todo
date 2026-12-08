@@ -4,9 +4,8 @@ export const tool_contrato_social = defineTool({
   slug: "contrato-social",
   category: "brasil",
   title: "Contrato social: placeholders",
-  description:
-    "Contrato social: placeholders no navegador, sem enviar dados a um servidor.",
-  keywords: ["contrato", "brasil", "contrato"],
+  description: "Preencha modelo de contrato social com placeholders editáveis para rascunhos.",
+  keywords: ["contrato social","empresa","modelo","jurídico","sociedade"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

@@ -4,9 +4,8 @@ export const tool_salario_liquido = defineTool({
   slug: "salario-liquido",
   category: "brasil",
   title: "Salário líquido",
-  description:
-    "Salário líquido no navegador, sem enviar dados a um servidor.",
-  keywords: ["salario", "brasil", "salário"],
+  description: "Estime salário líquido com INSS, IRRF e descontos informados.",
+  keywords: ["inss","irrf","holerite","contracheque"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

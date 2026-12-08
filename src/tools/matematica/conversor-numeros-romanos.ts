@@ -4,9 +4,8 @@ export const tool_conversor_numeros_romanos = defineTool({
   slug: "conversor-numeros-romanos",
   category: "matematica",
   title: "Conversor de números romanos",
-  description:
-    "Conversor de números romanos calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "conversor numeros romanos"],
+  description: "Converta números arábicos para algarismos romanos e vice-versa.",
+  keywords: ["romanos","algarismos","converter","latim"],
   source: "4devs",
   priority: "p1",
   dependsOn: [

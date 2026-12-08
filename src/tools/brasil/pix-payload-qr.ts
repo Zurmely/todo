@@ -4,9 +4,8 @@ export const tool_pix_payload_qr = defineTool({
   slug: "pix-payload-qr",
   category: "brasil",
   title: "PIX: payload e QR (BR Code)",
-  description:
-    "PIX: payload e QR (BR Code) no navegador, sem enviar dados a um servidor.",
-  keywords: ["pix", "brasil", "pix:"],
+  description: "Monte payload PIX e QR no padrão BR Code a partir de chave, valor e descrição.",
+  keywords: ["pix","br code","qr","copia e cola","cobrança"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

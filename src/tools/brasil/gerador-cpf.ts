@@ -4,9 +4,8 @@ export const tool_gerador_cpf = defineTool({
   slug: "gerador-cpf",
   category: "brasil",
   title: "Gerador de CPF",
-  description:
-    "Gerador de CPF no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere CPF com máscara e dígitos verificadores válidos para testes de software e protótipos.",
+  keywords: ["cpf","documento","checksum","máscara","teste","cadastro"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

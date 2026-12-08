@@ -6,7 +6,7 @@ export const SipCalculator: ToolDefinition = defineTool({
   slug: "sip-calculator",
   category: "utilidades",
   title: "Investimento recorrente (SIP)",
-  description: "Valor futuro com aportes mensais e taxa. Processamento 100% no navegador.",
+  description: "Valor futuro com aportes mensais e taxa.",
   keywords: ["investimento","mensal"],
   source: "jellykit",
   priority: "p2",

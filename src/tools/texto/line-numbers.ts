@@ -6,9 +6,8 @@ export const LineNumbers: ToolDefinition = defineTool({
   slug: "line-numbers",
   category: "texto",
   title: "Numeração de linhas",
-  description:
-    "Adicione ou remova numeração nas linhas do texto. Tudo no navegador, sem enviar dados.",
-  keywords: ["linhas", "numeração", "line numbers", "texto", "código"],
+  description: "Adicione ou remova numeração nas linhas do seu texto.",
+  keywords: ["linhas","numeração","line numbers","texto","código"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [...STANDARD_DEPENDS_ON, "Categoria: Texto"],

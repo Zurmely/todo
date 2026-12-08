@@ -4,9 +4,8 @@ export const tool_validador_pis_pasep = defineTool({
   slug: "validador-pis-pasep",
   category: "brasil",
   title: "Validador de PIS/PASEP",
-  description:
-    "Validador de PIS/PASEP no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Confira dígitos verificadores de PIS ou PASEP.",
+  keywords: ["pis","pasep","validar","checksum"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

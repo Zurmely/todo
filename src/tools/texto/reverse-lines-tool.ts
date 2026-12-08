@@ -6,7 +6,7 @@ export const ReverseLinesTool: ToolDefinition = defineTool({
   slug: "reverse-lines-tool",
   category: "texto",
   title: "Inverter ordem das linhas",
-  description: "Inverta a sequência de linhas no texto. Processamento 100% no navegador.",
+  description: "Inverta a sequência de linhas no texto.",
   keywords: ["linhas","inverter"],
   source: "jellykit",
   priority: "p2",

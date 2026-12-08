@@ -4,9 +4,8 @@ export const tool_regra_de_3_simples = defineTool({
   slug: "regra-de-3-simples",
   category: "matematica",
   title: "Regra de 3 simples",
-  description:
-    "Regra de 3 simples calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "regra de 3 simples"],
+  description: "Resolva proporção direta ou inversa com três valores conhecidos.",
+  keywords: ["regra de três","proporção","razão","escala"],
   source: "4devs",
   priority: "p1",
   dependsOn: [

@@ -6,7 +6,7 @@ export const RandomNameGenerator: ToolDefinition = defineTool({
   slug: "random-name-generator",
   category: "utilidades",
   title: "Nome aleatório",
-  description: "Nomes brasileiros fictícios. Processamento 100% no navegador.",
+  description: "Gere nomes brasileiros aleatórios para testes de cadastro e mocks.",
   keywords: ["nome","aleatório"],
   source: "jellykit",
   priority: "p2",

@@ -6,7 +6,7 @@ export const WeightedAverage: ToolDefinition = defineTool({
   slug: "weighted-average",
   category: "utilidades",
   title: "Média ponderada",
-  description: "Média com pesos para cada valor. Processamento 100% no navegador.",
+  description: "Média com pesos para cada valor.",
   keywords: ["média","ponderada"],
   source: "jellykit",
   priority: "p2",

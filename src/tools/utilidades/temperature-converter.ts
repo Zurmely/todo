@@ -6,7 +6,7 @@ export const TemperatureConverter: ToolDefinition = defineTool({
   slug: "temperature-converter",
   category: "utilidades",
   title: "Conversor de temperatura",
-  description: "Celsius, Fahrenheit e Kelvin. Processamento 100% no navegador.",
+  description: "Celsius, Fahrenheit e Kelvin.",
   keywords: ["temperatura","celsius"],
   source: "jellykit",
   priority: "p2",

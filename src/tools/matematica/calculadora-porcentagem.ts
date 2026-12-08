@@ -4,9 +4,8 @@ export const tool_calculadora_porcentagem = defineTool({
   slug: "calculadora-porcentagem",
   category: "matematica",
   title: "Calculadora de porcentagem",
-  description:
-    "Calculadora de porcentagem calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "calculadora porcentagem"],
+  description: "Calcule acréscimos, descontos e frações percentuais entre dois valores.",
+  keywords: ["porcentagem","desconto","acréscimo","proporção"],
   source: "4devs",
   priority: "p1",
   dependsOn: [

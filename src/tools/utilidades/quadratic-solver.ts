@@ -6,7 +6,7 @@ export const QuadraticSolver: ToolDefinition = defineTool({
   slug: "quadratic-solver",
   category: "utilidades",
   title: "Equação do 2º grau",
-  description: "Raízes de ax² + bx + c = 0. Processamento 100% no navegador.",
+  description: "Raízes de ax² + bx + c = 0.",
   keywords: ["quadrática","bhaskara"],
   source: "jellykit",
   priority: "p2",

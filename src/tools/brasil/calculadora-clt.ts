@@ -4,9 +4,8 @@ export const tool_calculadora_clt = defineTool({
   slug: "calculadora-clt",
   category: "brasil",
   title: "Calculadora CLT",
-  description:
-    "Calculadora CLT no navegador, sem enviar dados a um servidor.",
-  keywords: ["calculadora", "brasil", "calculadora"],
+  description: "Simule encargos e bases CLT a partir do salário bruto informado.",
+  keywords: ["clt","salário","encargos","trabalhista","rh"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

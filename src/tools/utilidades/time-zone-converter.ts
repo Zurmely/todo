@@ -6,7 +6,7 @@ export const TimeZoneConverter: ToolDefinition = defineTool({
   slug: "time-zone-converter",
   category: "utilidades",
   title: "Fuso horário",
-  description: "Compare horário entre fusos IANA. Processamento 100% no navegador.",
+  description: "Compare horário entre fusos IANA.",
   keywords: ["fuso","timezone"],
   source: "jellykit",
   priority: "p2",

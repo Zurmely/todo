@@ -4,9 +4,8 @@ export const tool_gerador_cnpj = defineTool({
   slug: "gerador-cnpj",
   category: "brasil",
   title: "Gerador de CNPJ",
-  description:
-    "Gerador de CNPJ no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere CNPJ com máscara e dígitos verificadores válidos para testes e protótipos empresariais.",
+  keywords: ["cnpj","empresa","checksum","máscara","teste","pj"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

@@ -6,7 +6,7 @@ export const MarkdownFormatter: ToolDefinition = defineTool({
   slug: "markdown-formatter",
   category: "texto",
   title: "Formatador Markdown",
-  description: "Formate e organize Markdown no navegador. Processamento 100% no navegador.",
+  description: "Formate e organize Markdown no navegador.",
   keywords: ["markdown","formatar"],
   source: "jellykit",
   priority: "p2",

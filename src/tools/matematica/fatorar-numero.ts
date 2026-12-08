@@ -4,9 +4,8 @@ export const tool_fatorar_numero = defineTool({
   slug: "fatorar-numero",
   category: "matematica",
   title: "Fatorar número",
-  description:
-    "Fatorar número calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "fatorar numero"],
+  description: "Decomponha um inteiro em fatores primos.",
+  keywords: ["fatoração","primos","decomposição","matemática"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

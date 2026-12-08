@@ -6,7 +6,7 @@ export const MeuSistemaOperacional: ToolDefinition = defineTool({
   slug: "meu-sistema-operacional",
   category: "utilidades",
   title: "Meu sistema operacional",
-  description: "SO e plataforma a partir do navegador. Processamento 100% no navegador.",
+  description: "SO e plataforma a partir do navegador.",
   keywords: ["sistema","so"],
   source: "4devs",
   priority: "p2",

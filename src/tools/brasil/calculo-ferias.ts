@@ -4,9 +4,8 @@ export const tool_calculo_ferias = defineTool({
   slug: "calculo-ferias",
   category: "brasil",
   title: "Cálculo de férias",
-  description:
-    "Cálculo de férias no navegador, sem enviar dados a um servidor.",
-  keywords: ["calculo", "brasil", "cálculo"],
+  description: "Estime valor de férias com abono e adicionais conforme entradas salariais.",
+  keywords: ["férias","abono","clt","salário","rh"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

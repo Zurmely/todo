@@ -6,7 +6,7 @@ export const GeradorNomes: ToolDefinition = defineTool({
   slug: "gerador-nomes",
   category: "texto",
   title: "Gerador de nomes",
-  description: "Gere nomes brasileiros fictícios (nome e sobrenome) para protótipos e testes, 100% no navegador.",
+  description: "Gere pares de nome e sobrenome brasileiros para protótipos e testes de interface.",
   keywords: ["nomes","gerador","mock","brasil"],
   source: "4devs",
   priority: "p1",

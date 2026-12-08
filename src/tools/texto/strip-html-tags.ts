@@ -6,7 +6,7 @@ export const StripHtmlTags: ToolDefinition = defineTool({
   slug: "strip-html-tags",
   category: "texto",
   title: "Remover tags HTML",
-  description: "Extraia texto simples de um fragmento HTML. Processamento 100% no navegador.",
+  description: "Extraia texto simples de um fragmento HTML.",
   keywords: ["html","tags"],
   source: "jellykit",
   priority: "p2",

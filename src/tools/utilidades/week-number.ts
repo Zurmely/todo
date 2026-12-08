@@ -6,7 +6,7 @@ export const WeekNumber: ToolDefinition = defineTool({
   slug: "week-number",
   category: "utilidades",
   title: "Número da semana",
-  description: "Semana ISO de uma data. Processamento 100% no navegador.",
+  description: "Semana ISO de uma data.",
   keywords: ["semana","iso"],
   source: "jellykit",
   priority: "p2",

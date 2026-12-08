@@ -6,7 +6,7 @@ export const StrikethroughText: ToolDefinition = defineTool({
   slug: "strikethrough-text",
   category: "texto",
   title: "Texto tachado",
-  description: "Aplique estilo tachado Unicode. Processamento 100% no navegador.",
+  description: "Aplique estilo tachado Unicode.",
   keywords: ["tachado","unicode"],
   source: "jellykit",
   priority: "p2",

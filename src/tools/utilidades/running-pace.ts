@@ -6,7 +6,7 @@ export const RunningPace: ToolDefinition = defineTool({
   slug: "running-pace",
   category: "utilidades",
   title: "Ritmo de corrida",
-  description: "Min/km a partir de distância e tempo. Processamento 100% no navegador.",
+  description: "Min/km a partir de distância e tempo.",
   keywords: ["corrida","pace"],
   source: "jellykit",
   priority: "p2",

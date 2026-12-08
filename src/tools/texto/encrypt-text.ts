@@ -6,7 +6,7 @@ export const EncryptText: ToolDefinition = defineTool({
   slug: "encrypt-text",
   category: "texto",
   title: "Encrypt Text",
-  description: "Cifra ROT13 reversível localmente (brinquedo educativo, não use para segredos).",
+  description: "Aplique cifra ROT13 reversível para brincadeiras e exemplos didáticos.",
   keywords: ["cifrar","rot13","texto"],
   source: "jellykit",
   priority: "p2",

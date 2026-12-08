@@ -6,7 +6,7 @@ export const SavingsGoal: ToolDefinition = defineTool({
   slug: "savings-goal",
   category: "utilidades",
   title: "Meta de poupança",
-  description: "Quanto guardar por mês para atingir um valor. Processamento 100% no navegador.",
+  description: "Quanto guardar por mês para atingir um valor.",
   keywords: ["poupança","meta"],
   source: "jellykit",
   priority: "p2",

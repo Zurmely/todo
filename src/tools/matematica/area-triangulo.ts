@@ -4,9 +4,8 @@ export const tool_area_triangulo = defineTool({
   slug: "area-triangulo",
   category: "matematica",
   title: "Área do triângulo",
-  description:
-    "Área do triângulo calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area triangulo"],
+  description: "Calcule pela base e altura ou por três lados com a fórmula de Heron.",
+  keywords: ["triângulo","área","heron","geometria"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

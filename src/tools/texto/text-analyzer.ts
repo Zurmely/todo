@@ -6,7 +6,7 @@ export const TextAnalyzer: ToolDefinition = defineTool({
   slug: "text-analyzer",
   category: "texto",
   title: "Analisador de texto",
-  description: "Estatísticas de palavras, caracteres e leitura. Processamento 100% no navegador.",
+  description: "Estatísticas de palavras, caracteres e leitura.",
   keywords: ["análise","texto"],
   source: "jellykit",
   priority: "p2",

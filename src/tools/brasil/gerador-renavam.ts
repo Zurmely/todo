@@ -4,9 +4,8 @@ export const tool_gerador_renavam = defineTool({
   slug: "gerador-renavam",
   category: "brasil",
   title: "Gerador de RENAVAM",
-  description:
-    "Gerador de RENAVAM no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere RENAVAM com dígito verificador para testes de veículos.",
+  keywords: ["renavam","veículo","detran","checksum","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

@@ -4,9 +4,8 @@ export const tool_area_poligono_regular = defineTool({
   slug: "area-poligono-regular",
   category: "matematica",
   title: "Área do polígono regular",
-  description:
-    "Área do polígono regular calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area poligono regular"],
+  description: "Área de polígono regular pelo número de lados e comprimento do lado.",
+  keywords: ["polígono","área","lados","geometria"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

@@ -4,9 +4,8 @@ export const tool_gerador_pis_pasep = defineTool({
   slug: "gerador-pis-pasep",
   category: "brasil",
   title: "Gerador de PIS/PASEP",
-  description:
-    "Gerador de PIS/PASEP no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere PIS/PASEP válidos por dígito verificador para massa de dados de RH.",
+  keywords: ["pis","pasep","trabalhador","checksum","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

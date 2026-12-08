@@ -6,7 +6,7 @@ export const SimbolosParaCopiar: ToolDefinition = defineTool({
   slug: "simbolos-para-copiar",
   category: "texto",
   title: "Símbolos para copiar",
-  description: "Coleção de símbolos Unicode para copiar. Processamento 100% no navegador.",
+  description: "Coleção de símbolos Unicode para copiar.",
   keywords: ["símbolos","unicode"],
   source: "4devs",
   priority: "p2",

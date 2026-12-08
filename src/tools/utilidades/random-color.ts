@@ -6,7 +6,7 @@ export const RandomColor: ToolDefinition = defineTool({
   slug: "random-color",
   category: "utilidades",
   title: "Cor aleatória",
-  description: "Gere cores hexadecimais aleatórias. Processamento 100% no navegador.",
+  description: "Gere cores hexadecimais aleatórias.",
   keywords: ["cor","aleatório"],
   source: "jellykit",
   priority: "p2",

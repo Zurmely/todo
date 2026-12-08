@@ -4,9 +4,8 @@ export const tool_validador_inscricao_estadual = defineTool({
   slug: "validador-inscricao-estadual",
   category: "brasil",
   title: "Validador de Inscrição Estadual",
-  description:
-    "Validador de Inscrição Estadual no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Valide IE conforme regras da UF selecionada.",
+  keywords: ["inscrição estadual","ie","validar","uf","fiscal"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

@@ -4,9 +4,8 @@ export const tool_area_coroa_circular = defineTool({
   slug: "area-coroa-circular",
   category: "matematica",
   title: "Área da coroa circular",
-  description:
-    "Área da coroa circular calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area coroa circular"],
+  description: "Calcule a área entre dois círculos concêntricos (coroa circular).",
+  keywords: ["coroa circular","área","raio","geometria"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

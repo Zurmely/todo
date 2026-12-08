@@ -4,9 +4,8 @@ export const tool_gerador_veiculos = defineTool({
   slug: "gerador-veiculos",
   category: "brasil",
   title: "Gerador de veículos",
-  description:
-    "Gerador de veículos no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Monte registro de veículo (placa, RENAVAM, modelo) para massa de testes.",
+  keywords: ["veículo","frota","renavam","placa","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

@@ -6,9 +6,8 @@ export const ParagraphCounter: ToolDefinition = defineTool({
   slug: "paragraph-counter",
   category: "texto",
   title: "Contador de parágrafos",
-  description:
-    "Conte parágrafos e palavras por parágrafo. Separação por linha em branco. Processamento local.",
-  keywords: ["parágrafos", "contador", "palavras", "texto", "paragraph"],
+  description: "Conte parágrafos e blocos separados por linhas em branco.",
+  keywords: ["parágrafos","contador","palavras","texto","paragraph"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [...STANDARD_DEPENDS_ON, "Categoria: Texto"],

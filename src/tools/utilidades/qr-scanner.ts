@@ -6,7 +6,7 @@ export const QrScanner: ToolDefinition = defineTool({
   slug: "qr-scanner",
   category: "utilidades",
   title: "Leitor de QR Code",
-  description: "Leia QR pela câmera; processamento local. Processamento 100% no navegador.",
+  description: "Leia QR pela câmera; processamento local.",
   keywords: ["qr","scanner"],
   source: "jellykit",
   priority: "p2",

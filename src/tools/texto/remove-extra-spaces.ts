@@ -6,7 +6,7 @@ export const RemoveExtraSpaces: ToolDefinition = defineTool({
   slug: "remove-extra-spaces",
   category: "texto",
   title: "Remover espaços extras",
-  description: "Reduza espaços múltiplos e aparar bordas do texto. Processamento 100% no navegador.",
+  description: "Reduza espaços múltiplos e aparar bordas do texto.",
   keywords: ["espaços","texto"],
   source: "jellykit",
   priority: "p2",

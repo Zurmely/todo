@@ -4,9 +4,8 @@ export const tool_area_circulo = defineTool({
   slug: "area-circulo",
   category: "matematica",
   title: "Área do círculo",
-  description:
-    "Área do círculo calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area circulo"],
+  description: "Informe o raio e calcule a área do círculo (πr²).",
+  keywords: ["área","círculo","raio","geometria","π"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

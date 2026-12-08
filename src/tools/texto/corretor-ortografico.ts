@@ -6,7 +6,7 @@ export const CorretorOrtografico: ToolDefinition = defineTool({
   slug: "corretor-ortografico",
   category: "texto",
   title: "Corretor ortográfico",
-  description: "Edite texto com verificação ortográfica do navegador (sem enviar ao servidor).",
+  description: "Edite texto com verificação ortográfica integrada ao navegador.",
   keywords: ["ortografia","corretor","texto"],
   source: "4devs",
   priority: "p2",

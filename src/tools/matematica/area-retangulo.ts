@@ -4,9 +4,8 @@ export const tool_area_retangulo = defineTool({
   slug: "area-retangulo",
   category: "matematica",
   title: "Área do retângulo",
-  description:
-    "Área do retângulo calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area retangulo"],
+  description: "Informe base e altura para obter a área do retângulo.",
+  keywords: ["retângulo","área","base","altura"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

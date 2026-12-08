@@ -89,7 +89,7 @@ export const ptBR = {
     aboutTitle: "Sobre",
   },
   brasilDisclaimer:
-    "Números gerados são aleatórios e só passam na verificação de dígitos para testes de software. Não são registros civis reais.",
+    "Números gerados são dados fictícios para teste de software, com dígitos verificadores válidos.",
 } as const;
 
 export type Messages = typeof ptBR;

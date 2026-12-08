@@ -4,9 +4,8 @@ export const tool_cnpj_alfanumerico = defineTool({
   slug: "cnpj-alfanumerico",
   category: "brasil",
   title: "CNPJ alfanumérico (IN RFB 2.229/2024)",
-  description:
-    "CNPJ alfanumérico (IN RFB 2.229/2024) no navegador, sem enviar dados a um servidor.",
-  keywords: ["cnpj", "brasil", "cnpj"],
+  description: "Simule CNPJ alfanumérico conforme IN RFB 2.229/2024 para testes de sistemas futuros.",
+  keywords: ["cnpj alfanumérico","in rfb","empresa","simulação","pj"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

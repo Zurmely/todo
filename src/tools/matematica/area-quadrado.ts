@@ -4,9 +4,8 @@ export const tool_area_quadrado = defineTool({
   slug: "area-quadrado",
   category: "matematica",
   title: "Área do quadrado",
-  description:
-    "Área do quadrado calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area quadrado"],
+  description: "Calcule a área do quadrado pelo lado.",
+  keywords: ["quadrado","área","lado","geometria"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

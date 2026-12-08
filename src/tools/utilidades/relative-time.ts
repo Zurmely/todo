@@ -6,7 +6,7 @@ export const RelativeTime: ToolDefinition = defineTool({
   slug: "relative-time",
   category: "utilidades",
   title: "Tempo relativo",
-  description: "Descreva há quanto tempo foi uma data. Processamento 100% no navegador.",
+  description: "Descreva há quanto tempo foi uma data.",
   keywords: ["tempo","relativo"],
   source: "jellykit",
   priority: "p2",

@@ -4,9 +4,8 @@ export const tool_area_setor_circular = defineTool({
   slug: "area-setor-circular",
   category: "matematica",
   title: "Área do setor circular",
-  description:
-    "Área do setor circular calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area setor circular"],
+  description: "Área de setor circular a partir do raio e do ângulo em graus.",
+  keywords: ["setor circular","área","ângulo","raio"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

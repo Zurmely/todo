@@ -6,7 +6,7 @@ export const PomodoroTimer: ToolDefinition = defineTool({
   slug: "pomodoro-timer",
   category: "utilidades",
   title: "Timer Pomodoro",
-  description: "Sessões foco/descanso no cliente. Processamento 100% no navegador.",
+  description: "Sessões foco/descanso",
   keywords: ["pomodoro","foco"],
   source: "jellykit",
   priority: "p2",

@@ -4,9 +4,8 @@ export const tool_gerador_conta_bancaria = defineTool({
   slug: "gerador-conta-bancaria",
   category: "brasil",
   title: "Gerador de conta bancária",
-  description:
-    "Gerador de conta bancária no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere agência, conta e dígito bancário fictícios para testes de pagamento.",
+  keywords: ["conta bancária","agência","banco","dígito","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

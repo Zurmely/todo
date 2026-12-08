@@ -6,7 +6,7 @@ export const RandomPicker: ToolDefinition = defineTool({
   slug: "random-picker",
   category: "utilidades",
   title: "Sorteador de lista",
-  description: "Escolha um item aleatório de uma lista. Processamento 100% no navegador.",
+  description: "Escolha um item aleatório de uma lista.",
   keywords: ["sorteio","lista"],
   source: "jellykit",
   priority: "p2",

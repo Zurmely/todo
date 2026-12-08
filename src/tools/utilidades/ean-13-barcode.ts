@@ -6,7 +6,7 @@ export const Ean13Barcode: ToolDefinition = defineTool({
   slug: "ean-13-barcode",
   category: "utilidades",
   title: "EAN-13 Barcode",
-  description: "Valide e formate código EAN-13 no cliente.",
+  description: "Valide e formate código EAN-13",
   keywords: ["ean-13","barcode"],
   source: "jellykit",
   priority: "p2",

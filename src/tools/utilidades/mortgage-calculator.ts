@@ -6,7 +6,7 @@ export const MortgageCalculator: ToolDefinition = defineTool({
   slug: "mortgage-calculator",
   category: "utilidades",
   title: "Calculadora de financiamento",
-  description: "Estime a parcela de financiamento imobiliário. Processamento 100% no navegador.",
+  description: "Estime a parcela de financiamento imobiliário.",
   keywords: ["financiamento","casa"],
   source: "jellykit",
   priority: "p2",

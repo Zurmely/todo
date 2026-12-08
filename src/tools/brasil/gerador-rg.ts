@@ -4,9 +4,8 @@ export const tool_gerador_rg = defineTool({
   slug: "gerador-rg",
   category: "brasil",
   title: "Gerador de RG",
-  description:
-    "Gerador de RG no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere números de RG com formato e checksum para cenários de teste de cadastro.",
+  keywords: ["rg","identidade","documento","checksum","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

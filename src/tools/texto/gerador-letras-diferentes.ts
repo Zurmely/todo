@@ -6,7 +6,7 @@ export const GeradorLetrasDiferentes: ToolDefinition = defineTool({
   slug: "gerador-letras-diferentes",
   category: "texto",
   title: "Gerador de letras diferentes",
-  description: "Letras estilizadas para apelidos e títulos (dados fictícios).",
+  description: "Transforme texto em estilos Unicode para apelidos e títulos chamativos.",
   keywords: ["letras","unicode","estilo"],
   source: "4devs",
   priority: "p2",

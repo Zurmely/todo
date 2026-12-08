@@ -4,9 +4,8 @@ export const tool_gerador_titulo_eleitor = defineTool({
   slug: "gerador-titulo-eleitor",
   category: "brasil",
   title: "Gerador de Título de Eleitor",
-  description:
-    "Gerador de Título de Eleitor no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere título de eleitor com dígitos verificadores para testes eleitorais em software.",
+  keywords: ["título de eleitor","eleição","documento","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

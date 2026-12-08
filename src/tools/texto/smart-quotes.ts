@@ -6,7 +6,7 @@ export const SmartQuotes: ToolDefinition = defineTool({
   slug: "smart-quotes",
   category: "texto",
   title: "Aspas curvas para retas",
-  description: "Substitua aspas tipográficas por aspas simples ASCII. Processamento 100% no navegador.",
+  description: "Substitua aspas tipográficas por aspas simples ASCII.",
   keywords: ["aspas","unicode"],
   source: "jellykit",
   priority: "p2",

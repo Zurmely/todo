@@ -6,7 +6,7 @@ export const UpsideDownText: ToolDefinition = defineTool({
   slug: "upside-down-text",
   category: "texto",
   title: "Texto de cabeça para baixo",
-  description: "Inverta caracteres para efeito flipped. Processamento 100% no navegador.",
+  description: "Inverta caracteres para efeito flipped.",
   keywords: ["invertido","unicode"],
   source: "jellykit",
   priority: "p2",

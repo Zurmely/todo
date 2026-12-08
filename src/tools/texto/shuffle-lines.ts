@@ -6,7 +6,7 @@ export const ShuffleLines: ToolDefinition = defineTool({
   slug: "shuffle-lines",
   category: "texto",
   title: "Embaralhar linhas",
-  description: "Ordem aleatória das linhas, no cliente. Processamento 100% no navegador.",
+  description: "Embaralhe a ordem das linhas do texto de forma aleatória.",
   keywords: ["linhas","aleatório"],
   source: "jellykit",
   priority: "p2",

@@ -4,9 +4,8 @@ export const tool_validador_chave_nfe = defineTool({
   slug: "validador-chave-nfe",
   category: "brasil",
   title: "Validador de chave de NF-e",
-  description:
-    "Validador de chave de NF-e no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Valide chave de acesso de NF-e (44 dígitos) e extraia UF e série.",
+  keywords: ["nf-e","chave de acesso","nota fiscal","validar","sefaz"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

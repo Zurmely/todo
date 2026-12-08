@@ -6,7 +6,7 @@ export const UpcABarcode: ToolDefinition = defineTool({
   slug: "upc-a-barcode",
   category: "utilidades",
   title: "UPC-A",
-  description: "Formate código UPC-A (12 dígitos). Processamento 100% no navegador.",
+  description: "Formate código UPC-A (12 dígitos).",
   keywords: ["upc","barcode"],
   source: "jellykit",
   priority: "p2",

@@ -4,9 +4,8 @@ export const tool_mmc = defineTool({
   slug: "mmc",
   category: "matematica",
   title: "MMC",
-  description:
-    "MMC calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "mmc"],
+  description: "Mínimo múltiplo comum (MMC) de dois ou mais inteiros.",
+  keywords: ["mdc","múltiplo comum","aritmética"],
   source: "4devs",
   priority: "p1",
   dependsOn: [

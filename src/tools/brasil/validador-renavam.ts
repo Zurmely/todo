@@ -4,9 +4,8 @@ export const tool_validador_renavam = defineTool({
   slug: "validador-renavam",
   category: "brasil",
   title: "Validador de RENAVAM",
-  description:
-    "Validador de RENAVAM no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Valide RENAVAM pelo dígito verificador.",
+  keywords: ["renavam","validar","veículo","checksum"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

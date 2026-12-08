@@ -4,9 +4,8 @@ export const tool_gerador_cep = defineTool({
   slug: "gerador-cep",
   category: "brasil",
   title: "Gerador de CEP",
-  description:
-    "Gerador de CEP no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere CEPs válidos por região para testes de entrega e cadastro.",
+  keywords: ["cep","endereço","gerar","teste","logística"],
   source: "4devs",
   priority: "p0",
   dependsOn: [
