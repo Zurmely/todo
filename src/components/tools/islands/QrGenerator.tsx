@@ -48,12 +48,12 @@ function QrPreview({ payload }: { payload: string }) {
     if (format === "svg") {
       const res = await fetch(dataUrl);
       const svg = await res.text();
-      downloadBlob(new Blob([svg], { type: "image/svg+xml" }), "qr-code.svg");
+      downloadBlob("qr-code.svg", new Blob([svg], { type: "image/svg+xml" }));
       return;
     }
     const res = await fetch(dataUrl);
     const blob = await res.blob();
-    downloadBlob(blob, "qr-code.png");
+    downloadBlob("qr-code.png", blob);
   }, [dataUrl, format, payload]);
 
   return (
