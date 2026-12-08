@@ -12,9 +12,14 @@ import { Input } from "@/components/ui/input";
 import { ptBR } from "@/lib/i18n/pt-BR";
 import { groupByCategory, searchItems, type SearchItem } from "@/lib/search";
 
+function flatResults(groups: ReturnType<typeof groupByCategory>): SearchItem[] {
+  return groups.flatMap((group) => group.items);
+}
+
 export function SearchPalette({ items }: { items: SearchItem[] }) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
+  const [activeIndex, setActiveIndex] = React.useState(0);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
@@ -31,12 +36,44 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
   React.useEffect(() => {
     if (open) {
       setQuery("");
+      setActiveIndex(0);
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [open]);
 
   const results = searchItems(query, items);
   const groups = groupByCategory(results);
+  const flat = flatResults(groups);
+
+  React.useEffect(() => {
+    setActiveIndex(0);
+  }, [query]);
+
+  const goToActive = React.useCallback(() => {
+    const target = flat[activeIndex];
+    if (!target) return;
+    setOpen(false);
+    window.location.assign(target.href);
+  }, [activeIndex, flat]);
+
+  const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((index) => Math.min(index + 1, Math.max(flat.length - 1, 0)));
+      return;
+    }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((index) => Math.max(index - 1, 0));
+      return;
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      goToActive();
+    }
+  };
+
+  let row = -1;
 
   return (
     <>
@@ -72,10 +109,22 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={onInputKeyDown}
             placeholder={ptBR.search.placeholder}
             aria-label={ptBR.search.placeholder}
+            role="combobox"
+            aria-expanded={open}
+            aria-controls="search-results"
+            aria-activedescendant={
+              flat[activeIndex] ? `search-result-${activeIndex}` : undefined
+            }
           />
-          <div className="max-h-80 overflow-y-auto" role="listbox">
+          <div
+            id="search-results"
+            className="max-h-80 overflow-y-auto"
+            role="listbox"
+            aria-label={ptBR.search.placeholder}
+          >
             {groups.length === 0 ? (
               <p className="text-muted-foreground py-6 text-center text-sm">
                 {ptBR.search.empty}
@@ -87,20 +136,31 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
                     {group.label}
                   </p>
                   <ul className="flex flex-col gap-1">
-                    {group.items.map((item) => (
-                      <li key={item.href}>
-                        <a
-                          href={item.href}
-                          className="hover:bg-muted block rounded-lg px-2 py-2 text-sm"
-                          onClick={() => setOpen(false)}
-                        >
-                          <span className="font-medium">{item.title}</span>
-                          <span className="text-muted-foreground mt-0.5 block text-xs">
-                            {item.description}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
+                    {group.items.map((item) => {
+                      row += 1;
+                      const index = row;
+                      const selected = index === activeIndex;
+                      return (
+                        <li key={item.href} role="presentation">
+                          <a
+                            id={`search-result-${index}`}
+                            href={item.href}
+                            role="option"
+                            aria-selected={selected}
+                            className={`block rounded-lg px-2 py-2 text-sm ${
+                              selected ? "bg-muted" : "hover:bg-muted"
+                            }`}
+                            onClick={() => setOpen(false)}
+                            onMouseEnter={() => setActiveIndex(index)}
+                          >
+                            <span className="font-medium">{item.title}</span>
+                            <span className="text-muted-foreground mt-0.5 block text-xs">
+                              {item.description}
+                            </span>
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))

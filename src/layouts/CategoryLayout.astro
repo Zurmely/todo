@@ -4,6 +4,7 @@ import type { Category } from "@/lib/categories";
 import { categoryCount } from "@/lib/categories";
 import { formatNumber } from "@/lib/format";
 import { ptBR } from "@/lib/i18n/pt-BR";
+import { canonicalUrl, collectionPageJsonLd } from "@/lib/seo";
 
 interface Props {
   category: Category;
@@ -12,12 +13,20 @@ interface Props {
 const { category } = Astro.props;
 const count = categoryCount(category.id);
 const countLabel = ptBR.home.toolsCount(count);
+const path = `/${category.slug}`;
+const categoryUrl = canonicalUrl(path, Astro.site);
 ---
 
 <BaseLayout
   title={category.label}
   description={category.description}
-  path={`/${category.slug}`}
+  path={path}
+  jsonLd={collectionPageJsonLd(
+    category.label,
+    category.description,
+    categoryUrl,
+    canonicalUrl("/", Astro.site),
+  )}
 >
   <div class="space-y-2">
     <p

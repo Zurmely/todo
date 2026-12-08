@@ -14,6 +14,11 @@ export function canonicalUrl(path: string, site?: URL | string): string | undefi
   return new URL(path, origin.endsWith("/") ? origin : `${origin}/`).toString();
 }
 
+/** Default Open Graph image for the site (1200×630). */
+export function defaultOgImage(site?: URL | string): string | undefined {
+  return canonicalUrl("/og.svg", site);
+}
+
 export function pageTitle(title: string): string {
   if (title === ptBR.siteName) return title;
   return `${title} · ${ptBR.siteName}`;
@@ -47,5 +52,26 @@ export function webAppJsonLd(url: string | undefined) {
     operatingSystem: "Any",
     inLanguage: "pt-BR",
     url,
+  };
+}
+
+export function collectionPageJsonLd(
+  name: string,
+  description: string,
+  pageUrl: string | undefined,
+  siteUrl: string | undefined,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    description,
+    inLanguage: "pt-BR",
+    url: pageUrl,
+    isPartOf: {
+      "@type": "WebSite",
+      name: ptBR.siteName,
+      url: siteUrl,
+    },
   };
 }

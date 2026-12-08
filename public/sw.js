@@ -1,7 +1,13 @@
-const CACHE = "ferramentas-shell-v1";
+const CACHE = "ferramentas-shell-v2";
+const PRECACHE = ["/", "/manifest.webmanifest", "/favicon.svg", "/og.svg"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (event) => {
