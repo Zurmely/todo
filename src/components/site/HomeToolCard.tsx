@@ -29,10 +29,12 @@ export function HomeToolCard({
     >
       <Card
         data-home-card=""
-        className="h-full min-h-[11.25rem] w-full overflow-visible py-6"
+        data-category={tool.category}
+        className="h-full min-h-[11.25rem] w-full overflow-visible bg-transparent py-6"
         style={
           {
             "--category-accent": `var(--category-${tool.category})`,
+            background: `color-mix(in oklch, var(--category-${tool.category}) 20%, transparent)`,
           } as React.CSSProperties
         }
       >

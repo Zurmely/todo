@@ -2,6 +2,7 @@ import * as React from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 import { CardContent } from "@/components/ui/card";
 import { Dropzone } from "@/components/ui/dropzone";
 import { Label } from "@/components/ui/label";
@@ -21,6 +22,7 @@ export type DropZoneProps = {
   onFiles: (files: File[]) => void;
   label?: string;
   hint?: string;
+  compact?: boolean;
 };
 
 export function DropZone({
@@ -30,6 +32,7 @@ export function DropZone({
   onFiles,
   label,
   hint,
+  compact = false,
 }: DropZoneProps) {
   const { messages } = useI18n();
   const errorMessages: Record<FileClientErrorCode, string> = {
@@ -83,12 +86,15 @@ export function DropZone({
         void handleFiles(event.dataTransfer.files);
       }}
     >
-      <CardContent className="flex flex-col items-center gap-3 py-8">
-        <Label className="text-base">{label ?? messages.files.drop}</Label>
+      <CardContent
+        className={cn("flex flex-col items-center", compact ? "gap-2 py-4" : "gap-3 py-8")}
+      >
+        <Label className={compact ? "text-sm" : "text-base"}>{label ?? messages.files.drop}</Label>
         <p className="text-muted-foreground text-sm">{hint ?? messages.files.orBrowse}</p>
         <Button
           type="button"
           variant="outline"
+          size={compact ? "sm" : "default"}
           onClick={() => inputRef.current?.click()}
         >
           {messages.files.browse}

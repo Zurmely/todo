@@ -25,6 +25,7 @@ export function DropSuggest({
       <div className="flex flex-col gap-3">
         <DropZone
           multiple
+          compact
           onFiles={async (files) => {
             const file = files[0];
             if (!file) return;

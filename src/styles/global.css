@@ -189,5 +189,5 @@
 }
 
 [data-home-card] {
-  background-color: color-mix(in srgb, var(--category-accent) 18%, var(--card)) !important;
+  background-color: color-mix(in oklch, var(--category-accent) 20%, transparent) !important;
 }
