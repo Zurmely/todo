@@ -1,0 +1,46 @@
+{
+  "codificar-md5": {
+    "title": "Codificar MD5",
+    "description": "Calcule hash MD5 de texto para checksums legados e testes."
+  },
+  "codificar-sha1": {
+    "title": "Codificar SHA1",
+    "description": "Gere digest SHA-1 de uma string para validações e integrações antigas."
+  },
+  "exif-remover": {
+    "title": "Remover EXIF",
+    "description": "Remova metadados EXIF de fotos antes de publicar ou compartilhar."
+  },
+  "exif-viewer": {
+    "title": "Visualizar EXIF",
+    "description": "Inspecione metadados EXIF de imagens: câmera, data e GPS quando houver."
+  },
+  "gerador-de-senha": {
+    "title": "Gerador de senha",
+    "description": "Crie senhas aleatórias ajustando tamanho e conjunto de caracteres."
+  },
+  "passphrase-generator": {
+    "title": "Gerador de frase-senha",
+    "description": "Gere frases-senha longas com palavras aleatórias fáceis de memorizar."
+  },
+  "password-generator": {
+    "title": "Gerador de senhas",
+    "description": "Gere senhas aleatórias fortes com estimativa de entropia. Processamento local com Web Crypto."
+  },
+  "pin-generator": {
+    "title": "Gerador de PIN",
+    "description": "Sorteie PIN numérico com quantidade de dígitos definida por você."
+  },
+  "random-base64-key-generator": {
+    "title": "Gerador de chave Base64",
+    "description": "Gere chaves aleatórias em Base64 para APIs e segredos de teste."
+  },
+  "random-hex-generator": {
+    "title": "Gerador hexadecimal aleatório",
+    "description": "Produza bytes aleatórios em hexadecimal para tokens e salts."
+  },
+  "token-inspector": {
+    "title": "Inspetor de token",
+    "description": "Decodifique JWT ou token opaco e veja cabeçalho, payload e expiração."
+  }
+}

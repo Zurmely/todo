@@ -1,0 +1,38 @@
+---
+import ToolIslandHost from "@/components/tools/ToolIslandHost.tsx";
+import ToolLayout from "@/layouts/ToolLayout.astro";
+import {
+  isPrefixedLocale,
+  loadShared,
+  localizeToolFor,
+  prefixedLocales,
+} from "@/lib/i18n";
+import { getTool, tools } from "@/tools";
+import type { CategoryId } from "@/tools/types";
+
+export function getStaticPaths() {
+  return prefixedLocales.flatMap((locale) =>
+    tools.map((t) => ({
+      params: { locale, categoria: t.category, slug: t.slug },
+    })),
+  );
+}
+
+const localeParam = Astro.params.locale;
+if (!isPrefixedLocale(localeParam)) return Astro.redirect("/404");
+const locale = localeParam;
+const raw = getTool(Astro.params.categoria!, Astro.params.slug!);
+if (!raw) return Astro.redirect("/404");
+const tool = await localizeToolFor(raw, locale);
+const messages = await loadShared(locale);
+---
+
+<ToolLayout tool={tool} locale={locale}>
+  <ToolIslandHost
+    client:load
+    category={tool.category as CategoryId}
+    slug={tool.slug}
+    locale={locale}
+    messages={messages}
+  />
+</ToolLayout>

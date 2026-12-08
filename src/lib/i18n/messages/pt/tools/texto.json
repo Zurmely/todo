@@ -1,0 +1,262 @@
+{
+  "bold-text-generator": {
+    "title": "Bold Text Generator",
+    "description": "Transforme texto em letras Unicode em negrito para redes sociais."
+  },
+  "bubble-text": {
+    "title": "Bubble Text",
+    "description": "Circule cada letra em estilo bolha Unicode."
+  },
+  "case-converter": {
+    "title": "Conversor de caixa",
+    "description": "Converta texto entre maiúsculas, minúsculas, título, camelCase, snake_case e mais."
+  },
+  "colocar-em-ordem-alfabetica": {
+    "title": "Colocar em ordem alfabética",
+    "description": "Ordene linhas de texto em ordem alfabética crescente."
+  },
+  "contador-de-caracteres": {
+    "title": "Contador de caracteres",
+    "description": "Conte caracteres com e sem espaços, palavras e parágrafos."
+  },
+  "contador-ocorrencia-palavra": {
+    "title": "Contador de ocorrência de palavra",
+    "description": "Conte quantas vezes uma palavra aparece no texto."
+  },
+  "corretor-ortografico": {
+    "title": "Corretor ortográfico",
+    "description": "Edite texto com verificação ortográfica integrada ao navegador."
+  },
+  "cortar-textos": {
+    "title": "Cortar textos",
+    "description": "Limite o texto a 140 caracteres com reticências."
+  },
+  "cursive-text-generator": {
+    "title": "Cursive Text Generator",
+    "description": "Estilo cursivo com caracteres Unicode matemáticos."
+  },
+  "decrypt-text": {
+    "title": "Decrypt Text",
+    "description": "Decifre texto ROT13 no navegador."
+  },
+  "dividir-string": {
+    "title": "Dividir string",
+    "description": "Separe valores por vírgula em linhas."
+  },
+  "duplicate-word-finder": {
+    "title": "Duplicate Word Finder",
+    "description": "Liste palavras repetidas em um texto."
+  },
+  "encrypt-text": {
+    "title": "Encrypt Text",
+    "description": "Aplique cifra ROT13 reversível para brincadeiras e exemplos didáticos."
+  },
+  "extract-emails": {
+    "title": "Extrair e-mails",
+    "description": "Encontre endereços de e-mail em um bloco de texto."
+  },
+  "extract-hashtags": {
+    "title": "Extrair hashtags",
+    "description": "Liste hashtags (#) presentes no texto."
+  },
+  "extract-mentions": {
+    "title": "Extrair menções",
+    "description": "Encontre menções @usuario no texto."
+  },
+  "extract-numbers": {
+    "title": "Extrair números",
+    "description": "Liste números encontrados no texto."
+  },
+  "extract-phone-numbers": {
+    "title": "Extrair telefones",
+    "description": "Detecte números de telefone em texto livre."
+  },
+  "extract-urls": {
+    "title": "Extrair URLs",
+    "description": "Liste URLs http(s) encontradas no texto."
+  },
+  "fancy-text-generator": {
+    "title": "Fancy Text Generator",
+    "description": "Aplique estilo Unicode destacado ao texto."
+  },
+  "fancy-text-to-plain-text": {
+    "title": "Fancy Text to Plain Text",
+    "description": "Remova estilos Unicode e normalize para ASCII legível."
+  },
+  "find-replace": {
+    "title": "Buscar e substituir",
+    "description": "Substitua trechos no texto com busca local no navegador."
+  },
+  "gerador-letras-diferentes": {
+    "title": "Gerador de letras diferentes",
+    "description": "Transforme texto em estilos Unicode para apelidos e títulos chamativos."
+  },
+  "gerador-lorem-ipsum": {
+    "title": "Gerador de Lorem Ipsum",
+    "description": "Gere texto placeholder Lorem Ipsum para layouts e protótipos."
+  },
+  "gerador-nomes": {
+    "title": "Gerador de nomes",
+    "description": "Gere pares de nome e sobrenome brasileiros para protótipos e testes de interface."
+  },
+  "html-to-markdown": {
+    "title": "HTML to Markdown",
+    "description": "Converta HTML simples em Markdown no navegador."
+  },
+  "informacoes-caractere": {
+    "title": "Informações de caractere",
+    "description": "Veja ponto de código Unicode e valor decimal de um caractere."
+  },
+  "inverter-texto": {
+    "title": "Inverter texto",
+    "description": "Inverta a ordem dos caracteres do texto."
+  },
+  "italic-text-generator": {
+    "title": "Italic Text Generator",
+    "description": "Itálico Unicode para destaque em bios e posts."
+  },
+  "letras-personalizadas": {
+    "title": "Letras personalizadas",
+    "description": "Estilos Unicode para redes sociais."
+  },
+  "line-numbers": {
+    "title": "Numeração de linhas",
+    "description": "Adicione ou remova numeração nas linhas do seu texto."
+  },
+  "maiusculas-minusculas": {
+    "title": "Maiúsculas e minúsculas",
+    "description": "Transforme todo o texto em maiúsculas rapidamente."
+  },
+  "markdown-diff": {
+    "title": "Diff de Markdown",
+    "description": "Compare dois documentos Markdown linha a linha."
+  },
+  "markdown-editor": {
+    "title": "Editor Markdown",
+    "description": "Escreva Markdown com pré-visualização ao vivo e segura no navegador. Nada é enviado a um servidor."
+  },
+  "markdown-formatter": {
+    "title": "Formatador Markdown",
+    "description": "Formate e organize Markdown no navegador."
+  },
+  "markdown-link-extractor": {
+    "title": "Extrair links do Markdown",
+    "description": "Liste links no formato [rótulo](url) de um Markdown."
+  },
+  "markdown-preview": {
+    "title": "Pré-visualização Markdown",
+    "description": "Visualize Markdown renderizado em HTML sanitizado."
+  },
+  "markdown-to-html": {
+    "title": "Markdown para HTML",
+    "description": "Converta Markdown em HTML seguro para visualização local."
+  },
+  "markdown-toc": {
+    "title": "Sumário Markdown",
+    "description": "Gere índice (TOC) a partir de títulos Markdown."
+  },
+  "numero-por-extenso": {
+    "title": "Número por extenso",
+    "description": "Escreva números inteiros em português até 999.999."
+  },
+  "paragraph-counter": {
+    "title": "Contador de parágrafos",
+    "description": "Conte parágrafos e blocos separados por linhas em branco."
+  },
+  "reading-time": {
+    "title": "Tempo de leitura",
+    "description": "Estime o tempo de leitura com base na contagem de palavras."
+  },
+  "remove-duplicate-lines": {
+    "title": "Remover linhas duplicadas",
+    "description": "Mantenha apenas a primeira ocorrência de cada linha."
+  },
+  "remove-empty-lines": {
+    "title": "Remover linhas vazias",
+    "description": "Elimine linhas em branco do texto."
+  },
+  "remove-extra-spaces": {
+    "title": "Remover espaços extras",
+    "description": "Reduza espaços múltiplos e aparar bordas do texto."
+  },
+  "remover-acentos": {
+    "title": "Remover acentos do texto",
+    "description": "Remova acentos e diacríticos para slugs, buscas ou normalização."
+  },
+  "repeated-phrase-finder": {
+    "title": "Frases repetidas",
+    "description": "Liste palavras que se repetem no texto."
+  },
+  "reverse-lines-tool": {
+    "title": "Inverter ordem das linhas",
+    "description": "Inverta a sequência de linhas no texto."
+  },
+  "sentence-counter": {
+    "title": "Contador de frases",
+    "description": "Conte frases, comprimento médio e densidade do texto."
+  },
+  "shuffle-lines": {
+    "title": "Embaralhar linhas",
+    "description": "Embaralhe a ordem das linhas do texto de forma aleatória."
+  },
+  "simbolos-para-copiar": {
+    "title": "Símbolos para copiar",
+    "description": "Coleção de símbolos Unicode para copiar."
+  },
+  "small-caps-text": {
+    "title": "Texto em small caps",
+    "description": "Aproxime small caps com letras unicode."
+  },
+  "smart-quotes": {
+    "title": "Aspas curvas para retas",
+    "description": "Substitua aspas tipográficas por aspas simples ASCII."
+  },
+  "sort-lines": {
+    "title": "Ordenar linhas",
+    "description": "Ordene linhas de texto em ordem alfabética."
+  },
+  "strikethrough-text": {
+    "title": "Texto tachado",
+    "description": "Aplique estilo tachado Unicode."
+  },
+  "strip-html-tags": {
+    "title": "Remover tags HTML",
+    "description": "Extraia texto simples de um fragmento HTML."
+  },
+  "text-analyzer": {
+    "title": "Analisador de texto",
+    "description": "Estatísticas de palavras, caracteres e leitura."
+  },
+  "text-cleaner": {
+    "title": "Limpador de texto",
+    "description": "Remova espaços extras e normalize espaços em branco."
+  },
+  "text-diff": {
+    "title": "Comparar textos",
+    "description": "Compare dois textos linha a linha."
+  },
+  "text-redactor": {
+    "title": "Redator de texto",
+    "description": "Encurte textos longos para pré-visualizações e legendas."
+  },
+  "texto-para-html": {
+    "title": "Converter texto para HTML",
+    "description": "Escape caracteres especiais para uso seguro em HTML."
+  },
+  "trim-whitespace": {
+    "title": "Remover espaços em branco",
+    "description": "Colapse espaços múltiplos e aparar extremidades."
+  },
+  "trocar-quebras-linha": {
+    "title": "Normalizar quebras de linha",
+    "description": "Unifique CRLF/LF e troque quebras por espaço se desejar."
+  },
+  "upside-down-text": {
+    "title": "Texto de cabeça para baixo",
+    "description": "Inverta caracteres para efeito flipped."
+  },
+  "word-counter": {
+    "title": "Contador de palavras",
+    "description": "Conte palavras, caracteres, linhas e tempo de leitura no navegador."
+  }
+}

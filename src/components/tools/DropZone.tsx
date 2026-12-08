@@ -12,7 +12,7 @@ import {
   sniffFile,
   type FileClientErrorCode,
 } from "@/lib/client/file";
-import { ptBR } from "@/lib/i18n/pt-BR";
+import { useI18n } from "@/lib/i18n/context";
 
 export type DropZoneProps = {
   accept?: string;
@@ -23,20 +23,20 @@ export type DropZoneProps = {
   hint?: string;
 };
 
-const messages: Record<FileClientErrorCode, string> = {
-  "too-large": ptBR.files.tooLarge,
-  "invalid-type": ptBR.files.invalidType,
-  "read-failed": ptBR.files.readFailed,
-};
-
 export function DropZone({
   accept,
   multiple = false,
   maxBytes,
   onFiles,
-  label = ptBR.files.drop,
-  hint = ptBR.files.orBrowse,
+  label,
+  hint,
 }: DropZoneProps) {
+  const { messages } = useI18n();
+  const errorMessages: Record<FileClientErrorCode, string> = {
+    "too-large": messages.files.tooLarge,
+    "invalid-type": messages.files.invalidType,
+    "read-failed": messages.files.readFailed,
+  };
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = React.useState(false);
 
@@ -49,17 +49,17 @@ export function DropZone({
           assertFileSize(file, maxBytes);
           const sniffed = await sniffFile(file);
           if (!matchesAccept(file, accept, sniffed ?? file.type)) {
-            throw new FileClientError("invalid-type", ptBR.files.invalidType);
+            throw new FileClientError("invalid-type", messages.files.invalidType);
           }
           accepted.push(file);
         } catch (error) {
           const code = error instanceof FileClientError ? error.code : "read-failed";
-          toast.error(messages[code]);
+          toast.error(errorMessages[code]);
         }
       }
       if (accepted.length > 0) onFiles(multiple ? accepted : accepted.slice(0, 1));
     },
-    [accept, maxBytes, multiple, onFiles],
+    [accept, errorMessages, maxBytes, messages.files.invalidType, multiple, onFiles],
   );
 
   return (
@@ -84,14 +84,14 @@ export function DropZone({
       }}
     >
       <CardContent className="flex flex-col items-center gap-3 py-8">
-        <Label className="text-base">{label}</Label>
-        <p className="text-muted-foreground text-sm">{hint}</p>
+        <Label className="text-base">{label ?? messages.files.drop}</Label>
+        <p className="text-muted-foreground text-sm">{hint ?? messages.files.orBrowse}</p>
         <Button
           type="button"
           variant="outline"
           onClick={() => inputRef.current?.click()}
         >
-          {ptBR.files.browse}
+          {messages.files.browse}
         </Button>
         <input
           ref={inputRef}
@@ -99,7 +99,7 @@ export function DropZone({
           className="sr-only"
           accept={accept}
           multiple={multiple}
-          aria-label={ptBR.files.browse}
+          aria-label={messages.files.browse}
           onChange={(event) => {
             if (event.target.files) void handleFiles(event.target.files);
             event.target.value = "";

@@ -1,0 +1,82 @@
+{
+  "area-circulo": {
+    "title": "Área do círculo",
+    "description": "Informe o raio e calcule a área do círculo (πr²)."
+  },
+  "area-coroa-circular": {
+    "title": "Área da coroa circular",
+    "description": "Calcule a área entre dois círculos concêntricos (coroa circular)."
+  },
+  "area-elipse": {
+    "title": "Área da elipse",
+    "description": "Obtenha a área da elipse a partir dos semi-eixos maior e menor."
+  },
+  "area-hexagono": {
+    "title": "Área do hexágono",
+    "description": "Calcule a área de hexágono regular pelo lado ou apótema."
+  },
+  "area-losango": {
+    "title": "Área do losango",
+    "description": "Informe diagonais do losango e veja a área resultante."
+  },
+  "area-paralelogramo": {
+    "title": "Área do paralelogramo",
+    "description": "Calcule a área do paralelogramo com base e altura."
+  },
+  "area-pentagono": {
+    "title": "Área do pentágono",
+    "description": "Área de pentágono regular a partir do lado informado."
+  },
+  "area-poligono-regular": {
+    "title": "Área do polígono regular",
+    "description": "Área de polígono regular pelo número de lados e comprimento do lado."
+  },
+  "area-quadrado": {
+    "title": "Área do quadrado",
+    "description": "Calcule a área do quadrado pelo lado."
+  },
+  "area-retangulo": {
+    "title": "Área do retângulo",
+    "description": "Informe base e altura para obter a área do retângulo."
+  },
+  "area-setor-circular": {
+    "title": "Área do setor circular",
+    "description": "Área de setor circular a partir do raio e do ângulo em graus."
+  },
+  "area-trapezio": {
+    "title": "Área do trapézio",
+    "description": "Calcule a área do trapézio com bases paralelas e altura."
+  },
+  "area-triangulo": {
+    "title": "Área do triângulo",
+    "description": "Calcule pela base e altura ou por três lados com a fórmula de Heron."
+  },
+  "calculadora-porcentagem": {
+    "title": "Calculadora de porcentagem",
+    "description": "Calcule acréscimos, descontos e frações percentuais entre dois valores."
+  },
+  "conversor-numeros-romanos": {
+    "title": "Conversor de números romanos",
+    "description": "Converta números arábicos para algarismos romanos e vice-versa."
+  },
+  "fatorar-numero": {
+    "title": "Fatorar número",
+    "description": "Decomponha um inteiro em fatores primos."
+  },
+  "mdc": {
+    "title": "MDC",
+    "description": "Máximo divisor comum (MDC) de dois ou mais inteiros."
+  },
+  "mmc": {
+    "title": "MMC",
+    "description": "Mínimo múltiplo comum (MMC) de dois ou mais inteiros."
+  },
+  "regra-de-3-simples": {
+    "title": "Regra de 3 simples",
+    "description": "Resolva proporção direta ou inversa com três valores conhecidos."
+  },
+  "resto-divisao": {
+    "title": "Resto da divisão",
+    "description": "Calcule o resto (módulo) da divisão entre inteiros."
+  }
+}

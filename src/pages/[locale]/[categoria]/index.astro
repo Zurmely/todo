@@ -1,0 +1,73 @@
+---
+import { CategoryFilter } from "@/components/site/CategoryFilter";
+import ToolCard from "@/components/site/ToolCard.astro";
+import { categories, getCategory } from "@/lib/categories";
+import {
+  isPrefixedLocale,
+  loadCategoryCopy,
+  loadShared,
+  loadToolCopy,
+  localizeCategories,
+  localizePath,
+  localizeTool,
+  prefixedLocales,
+} from "@/lib/i18n";
+import CategoryLayout from "@/layouts/CategoryLayout.astro";
+import { toolsIn } from "@/tools";
+
+export function getStaticPaths() {
+  return prefixedLocales.flatMap((locale) =>
+    categories.map((category) => ({
+      params: { locale, categoria: category.slug },
+    })),
+  );
+}
+
+const localeParam = Astro.params.locale;
+if (!isPrefixedLocale(localeParam)) return Astro.redirect("/404");
+const locale = localeParam;
+const raw = getCategory(Astro.params.categoria!);
+if (!raw) return Astro.redirect("/404");
+
+const messages = await loadShared(locale);
+const localized = localizeCategories(locale, await loadCategoryCopy(locale));
+const category = localized.find((entry) => entry.id === raw.id)!;
+const copy = await loadToolCopy(locale, category.id);
+const tools = toolsIn(category.id).map((tool) => localizeTool(tool, copy));
+const featured = tools.filter((tool) => tool.featured);
+const filterable = tools.map((tool) => ({
+  href: localizePath(`/${tool.category}/${tool.slug}`, locale),
+  title: tool.title,
+  description: tool.description,
+}));
+---
+
+<CategoryLayout category={category} locale={locale}>
+  {
+    tools.length === 0 ? (
+      <p class="text-muted-foreground">{messages.category.empty}</p>
+    ) : (
+      <div class="space-y-10">
+        {featured.length > 0 ? (
+          <section class="space-y-3">
+            <h2 class="font-heading text-lg font-medium">{messages.category.featured}</h2>
+            <div class="grid gap-3 sm:grid-cols-2">
+              {featured.map((tool) => (
+                <ToolCard tool={tool} locale={locale} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+        <section class="space-y-3">
+          <h2 class="font-heading text-lg font-medium">{messages.category.all}</h2>
+          <CategoryFilter
+            client:idle
+            tools={filterable}
+            filterLabel={messages.category.filter}
+            emptyLabel={messages.category.empty}
+          />
+        </section>
+      </div>
+    )
+  }
+</CategoryLayout>

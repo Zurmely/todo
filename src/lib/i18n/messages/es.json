@@ -1,0 +1,102 @@
+{
+  "siteName": "Ferramentas",
+  "tagline": "Herramientas en línea que funcionan en tu navegador.",
+  "localFirst": "Todo funciona en tu navegador.",
+  "processedInBrowser": "Procesado en este dispositivo.",
+  "skipToContent": "Ir al contenido",
+  "language": "Idioma",
+  "search": {
+    "placeholder": "Buscar herramientas…",
+    "shortcut": "Buscar",
+    "empty": "No se encontraron herramientas.",
+    "groupCategories": "Categorías",
+    "open": "Abrir búsqueda"
+  },
+  "nav": {
+    "home": "Inicio",
+    "categories": "Categorías",
+    "menu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "theme": {
+    "toggle": "Cambiar tema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "footer": {
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "about": "Acerca de",
+    "localNotice": "Los archivos y documentos generados quedan en este dispositivo."
+  },
+  "home": {
+    "title": "Herramientas en el navegador",
+    "hero": "Suelta un archivo o busca una herramienta. El resultado aparece aquí, en el navegador.",
+    "ctaPrivacy": "Cómo funciona la privacidad",
+    "dropHint": "Suelta un archivo para ver categorías sugeridas",
+    "mostUsed": "Más usadas",
+    "mostUsedEmpty": "Las herramientas más usadas aparecen aquí cuando el catálogo esté publicado.",
+    "brasilShortcuts": "Atajos Brasil",
+    "categories": "Categorías",
+    "recent": "Recientes en este dispositivo",
+    "recentEmpty": "Los archivos que abras en las herramientas aparecen aquí. Solo se guardan el nombre y la miniatura en este navegador.",
+    "recentClear": "Borrar recientes",
+    "toolsCountOne": "1 herramienta",
+    "toolsCountOther": "{n} herramientas"
+  },
+  "category": {
+    "empty": "Aún no hay herramientas en esta categoría.",
+    "filter": "Filtrar por nombre",
+    "featured": "Destacadas",
+    "all": "Todas"
+  },
+  "tool": {
+    "backToCategory": "Volver a la categoría",
+    "related": "Herramientas relacionadas",
+    "download": "Descargar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "Permite el portapapeles e inténtalo de nuevo.",
+    "emptyInput": "Elige un archivo para empezar.",
+    "done": "Descarga iniciada.",
+    "error": "No se pudo procesar este archivo.",
+    "localNotice": "Procesado en este navegador.",
+    "loading": "Cargando herramienta…",
+    "missing": "Herramienta no encontrada.",
+    "loadFailed": "No se pudo cargar la herramienta.",
+    "featured": "Destacada",
+    "limitationsTitle": "Limitaciones"
+  },
+  "files": {
+    "drop": "Suelta el archivo aquí",
+    "orBrowse": "o elige en este dispositivo",
+    "browse": "Elegir archivo",
+    "tooLarge": "El archivo es demasiado grande para procesarlo en el navegador.",
+    "invalidType": "Este tipo de archivo no se acepta aquí.",
+    "readFailed": "No se pudo leer el archivo."
+  },
+  "offline": {
+    "ready": "Disponible sin conexión en las páginas ya visitadas."
+  },
+  "sponsors": {
+    "home": "Patrocinadores",
+    "tool": "Patrocinio",
+    "placeholder": "Espacio para patrocinio."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "Esta ruta no existe. Vuelve al inicio o busca una herramienta.",
+    "home": "Ir al inicio"
+  },
+  "legal": {
+    "privacyTitle": "Privacidad",
+    "privacyDescription": "Los archivos quedan en este dispositivo. El procesamiento ocurre en el navegador.",
+    "termsTitle": "Términos de uso",
+    "termsDescription": "Términos de uso de las herramientas en el navegador.",
+    "aboutTitle": "Acerca de"
+  },
+  "brasilLimitations": [
+    "Los números y documentos generados son aleatorios y sirven para pruebas de software.",
+    "La validación cubre formato y dígitos verificadores, no registros civiles."
+  ]
+}

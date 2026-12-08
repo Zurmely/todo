@@ -1,6 +1,6 @@
 # Diretrizes de copy (pt-BR)
 
-Regras de produto de **Gabriel Zurmely** para o site de ferramentas brasileiro ([Zurmely/todo](https://github.com/Zurmely/todo)). Agentes e revisões de UX/copy seguem este documento antes de alterar textos no repositório ou nas ilhas.
+Regras de produto de **Gabriel Zurmely** para o site de ferramentas brasileiro ([Zurmely/todo](https://github.com/Zurmely/todo)). Agentes e revisões de UX/copy seguem este documento antes de alterar textos no repositório ou nas ilhas. Overlays i18n ([i18n.md](./i18n.md)) usam as mesmas regras em todos os idiomas.
 
 ## Princípios
 

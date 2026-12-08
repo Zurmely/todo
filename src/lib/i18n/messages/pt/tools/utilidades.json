@@ -1,0 +1,326 @@
+{
+  "add-subtract-days": {
+    "title": "Add / Subtract Days",
+    "description": "Some dias a uma data (use valores negativos na ferramenta Somar dias)."
+  },
+  "age-calculator": {
+    "title": "Age Calculator",
+    "description": "Calcule idade em anos a partir da data de nascimento."
+  },
+  "amount-in-words": {
+    "title": "Amount in Words (Cheque Writer)",
+    "description": "Valor numérico por extenso em reais para cheques e documentos."
+  },
+  "area-converter": {
+    "title": "Area Converter",
+    "description": "Converta metros quadrados em hectares e vice-versa."
+  },
+  "average-calculator": {
+    "title": "Average Calculator",
+    "description": "Média aritmética de uma lista de números."
+  },
+  "barcode-generator": {
+    "title": "Barcode Generator",
+    "description": "Monte payload EAN-13 a partir de 12 ou 13 dígitos (pré-visualização textual)."
+  },
+  "bmi-calculator": {
+    "title": "BMI Calculator",
+    "description": "Calcule o índice de massa corporal (IMC)."
+  },
+  "bytes-converter": {
+    "title": "Bytes Converter",
+    "description": "Converta bytes para kilobytes e megabytes."
+  },
+  "cagr-calculator": {
+    "title": "CAGR Calculator",
+    "description": "Taxa de crescimento anual composta entre dois valores."
+  },
+  "calorie-calculator": {
+    "title": "Calorie Calculator (TDEE)",
+    "description": "Estimativa simples de gasto calórico diário (Mifflin-St Jeor)."
+  },
+  "compound-interest": {
+    "title": "Compound Interest",
+    "description": "Estime juros compostos com principal, taxa anual e anos."
+  },
+  "contact-qr-code-vcard": {
+    "title": "Contact QR Code (vCard)",
+    "description": "Gere QR Code de contato (vCard) no aba Contato do gerador de QR."
+  },
+  "countdown": {
+    "title": "Countdown",
+    "description": "Contagem regressiva até uma data e hora escolhidas."
+  },
+  "countdown-timer": {
+    "title": "Countdown Timer",
+    "description": "Timer com contagem regressiva em segundos."
+  },
+  "dice-roller": {
+    "title": "Dice Roller & Coin Flip",
+    "description": "Role dados com Web Crypto; resultado local."
+  },
+  "diferenca-dias-entre-datas": {
+    "title": "Diferença de dias entre datas",
+    "description": "Calcule quantos dias separam duas datas no calendário."
+  },
+  "discount-calculator": {
+    "title": "Calculadora de desconto",
+    "description": "Aplique um percentual de desconto sobre um preço."
+  },
+  "duration-calculator": {
+    "title": "Duration Calculator",
+    "description": "Diferença entre duas horas no mesmo dia."
+  },
+  "ean-13-barcode": {
+    "title": "EAN-13 Barcode",
+    "description": "Valide e formate código EAN-13"
+  },
+  "electricity-cost-calculator": {
+    "title": "Electricity Cost Calculator",
+    "description": "Custo de energia = kWh × tarifa × consumo."
+  },
+  "emi-calculator": {
+    "title": "EMI Calculator",
+    "description": "Parcela mensal de financiamento (sistema Price)."
+  },
+  "exponent-root-calculator": {
+    "title": "Exponent & Root Calculator",
+    "description": "Potências e raízes via expressão matemática."
+  },
+  "factorial-calculator": {
+    "title": "Factorial Calculator",
+    "description": "Calcule o fatorial n! para inteiros a partir de zero."
+  },
+  "fraction-calculator": {
+    "title": "Fraction Calculator",
+    "description": "Some frações simples a/b + c/d."
+  },
+  "freelance-rate-calculator": {
+    "title": "Freelance Rate Calculator",
+    "description": "Hora desejada a partir de meta mensal e horas úteis."
+  },
+  "fuel-cost-calculator": {
+    "title": "Fuel Cost Calculator",
+    "description": "Custo de combustível para uma distância e consumo."
+  },
+  "gcd-lcm-calculator": {
+    "title": "GCD & LCM Calculator",
+    "description": "Máximo divisor comum e mínimo múltiplo comum."
+  },
+  "gerador-numeros-aleatorios": {
+    "title": "Gerador de números aleatórios",
+    "description": "Gere números inteiros aleatórios com Web Crypto no intervalo escolhido."
+  },
+  "hourly-annual-salary": {
+    "title": "Hourly ↔ Annual Salary",
+    "description": "Converta salário por hora e salário anual (40h/semana)."
+  },
+  "inflation-calculator": {
+    "title": "Inflation Calculator",
+    "description": "Ajuste um valor pelo índice percentual acumulado."
+  },
+  "iso-8601-formatter": {
+    "title": "ISO 8601 Formatter",
+    "description": "Formate data/hora local em ISO 8601."
+  },
+  "loan-calculator": {
+    "title": "Calculadora de empréstimo",
+    "description": "Parcela mensal (sistema Price) no navegador."
+  },
+  "logarithm-calculator": {
+    "title": "Logaritmo",
+    "description": "Calcule log natural e log10 localmente."
+  },
+  "metronome": {
+    "title": "Metrônomo",
+    "description": "BPM ajustável com clique sonoro local."
+  },
+  "meu-ip": {
+    "title": "Meu IP (local)",
+    "description": "Veja dados de rede disponíveis neste navegador (interface e IP local quando exposto)."
+  },
+  "meu-sistema-operacional": {
+    "title": "Meu sistema operacional",
+    "description": "SO e plataforma a partir do navegador."
+  },
+  "modulo-calculator": {
+    "title": "Resto da divisão (módulo)",
+    "description": "a mod b para inteiros."
+  },
+  "mortgage-calculator": {
+    "title": "Calculadora de financiamento",
+    "description": "Estime a parcela de financiamento imobiliário."
+  },
+  "noise-generator": {
+    "title": "Ruído branco / rosa / marrom",
+    "description": "Ruído gerado localmente via Web Audio."
+  },
+  "percentage-change": {
+    "title": "Variação percentual",
+    "description": "De um valor inicial para final, em %."
+  },
+  "pomodoro-timer": {
+    "title": "Timer Pomodoro",
+    "description": "Sessões foco/descanso"
+  },
+  "prime-checker": {
+    "title": "Número primo?",
+    "description": "Verifique se um inteiro é primo."
+  },
+  "proportion-calculator": {
+    "title": "Proporção",
+    "description": "Resolva a/b = c/x para x."
+  },
+  "qr-generator": {
+    "title": "Gerador de QR Code",
+    "description": "Crie QR Codes para links, texto, Wi-Fi e contatos (vCard) em PNG ou SVG."
+  },
+  "qr-scanner": {
+    "title": "Leitor de QR Code",
+    "description": "Leia QR pela câmera; processamento local."
+  },
+  "quadratic-solver": {
+    "title": "Equação do 2º grau",
+    "description": "Raízes de ax² + bx + c = 0."
+  },
+  "random-color": {
+    "title": "Cor aleatória",
+    "description": "Gere cores hexadecimais aleatórias."
+  },
+  "random-name-generator": {
+    "title": "Nome aleatório",
+    "description": "Gere nomes brasileiros aleatórios para testes de cadastro e mocks."
+  },
+  "random-picker": {
+    "title": "Sorteador de lista",
+    "description": "Escolha um item aleatório de uma lista."
+  },
+  "ratio-calculator": {
+    "title": "Razão entre números",
+    "description": "Simplifique e compare razões a:b."
+  },
+  "relative-time": {
+    "title": "Tempo relativo",
+    "description": "Descreva há quanto tempo foi uma data."
+  },
+  "resolution-calculator": {
+    "title": "Calculadora de resolução",
+    "description": "Megapixels e proporção largura × altura."
+  },
+  "roi-calculator": {
+    "title": "ROI",
+    "description": "Retorno sobre investimento em percentual."
+  },
+  "rule-of-72": {
+    "title": "Regra dos 72",
+    "description": "Tempo para dobrar capital a uma taxa anual."
+  },
+  "running-pace": {
+    "title": "Ritmo de corrida",
+    "description": "Min/km a partir de distância e tempo."
+  },
+  "savings-goal": {
+    "title": "Meta de poupança",
+    "description": "Quanto guardar por mês para atingir um valor."
+  },
+  "scientific-calculator-pro": {
+    "title": "Scientific Calculator Pro",
+    "description": "Avalie expressões aritméticas com parênteses"
+  },
+  "simple-interest": {
+    "title": "Juros simples",
+    "description": "Estime juros simples a partir do principal, taxa anual e meses."
+  },
+  "sip-calculator": {
+    "title": "Investimento recorrente (SIP)",
+    "description": "Valor futuro com aportes mensais e taxa."
+  },
+  "somar-dias-em-datas": {
+    "title": "Somar dias em datas",
+    "description": "Some ou subtraia dias a uma data inicial."
+  },
+  "sorteador-numeros": {
+    "title": "Sorteador de números",
+    "description": "Sorteie números inteiros aleatórios localmente."
+  },
+  "speed-converter": {
+    "title": "Conversor de velocidade",
+    "description": "km/h, m/s e mph localmente."
+  },
+  "split-bill": {
+    "title": "Dividir conta",
+    "description": "Valor por pessoa com gorjeta opcional."
+  },
+  "stopwatch": {
+    "title": "Cronômetro",
+    "description": "Marque voltas e acompanhe intervalos com precisão de centésimos."
+  },
+  "subtrair-dias-em-datas": {
+    "title": "Subtrair dias em datas",
+    "description": "Subtraia dias de uma data inicial."
+  },
+  "temperature-converter": {
+    "title": "Conversor de temperatura",
+    "description": "Celsius, Fahrenheit e Kelvin."
+  },
+  "time-calculator": {
+    "title": "Calculadora de tempo",
+    "description": "Diferença entre horários do mesmo dia."
+  },
+  "time-zone-converter": {
+    "title": "Fuso horário",
+    "description": "Compare horário entre fusos IANA."
+  },
+  "tip-calculator": {
+    "title": "Calculadora de gorjeta",
+    "description": "Calcule gorjeta e total da conta no navegador."
+  },
+  "tone-generator": {
+    "title": "Gerador de tom",
+    "description": "Onda senoidal audível no navegador."
+  },
+  "unit-converter": {
+    "title": "Conversor de comprimento",
+    "description": "Converta metros, quilômetros, centímetros e pés localmente."
+  },
+  "unit-price-compare": {
+    "title": "Preço por unidade",
+    "description": "Compare R$/kg ou R$/litro entre embalagens."
+  },
+  "upc-a-barcode": {
+    "title": "UPC-A",
+    "description": "Formate código UPC-A (12 dígitos)."
+  },
+  "vat-calculator": {
+    "title": "Imposto sobre valor",
+    "description": "Acrescente ou remova percentual de imposto."
+  },
+  "volume-converter": {
+    "title": "Conversor de volume",
+    "description": "Litros, ml, galões e m³."
+  },
+  "week-number": {
+    "title": "Número da semana",
+    "description": "Semana ISO de uma data."
+  },
+  "weight-converter": {
+    "title": "Conversor de peso",
+    "description": "kg, g, lb e oz."
+  },
+  "weighted-average": {
+    "title": "Média ponderada",
+    "description": "Média com pesos para cada valor."
+  },
+  "wifi-qr-code": {
+    "title": "QR Code Wi-Fi",
+    "description": "Monte string WIFI: para QR (use o gerador QR)."
+  },
+  "working-days": {
+    "title": "Dias úteis",
+    "description": "Conte dias úteis entre duas datas (seg–sex)."
+  },
+  "world-clock": {
+    "title": "Relógio mundial",
+    "description": "Hora atual em fusos escolhidos."
+  }
+}

@@ -1,5 +1,5 @@
 ---
-import { ptBR } from "@/lib/i18n/pt-BR";
+import { defaultLocale, loadShared, type Locale } from "@/lib/i18n";
 import sponsors from "@/data/sponsors.json";
 
 type Slot = "home" | "tool";
@@ -7,18 +7,21 @@ type Sponsor = { name: string; href: string; src?: string };
 
 interface Props {
   slot: Slot;
+  locale?: Locale;
 }
 
+const locale = Astro.props.locale ?? defaultLocale;
 const { slot } = Astro.props;
+const messages = await loadShared(locale);
 const items = (sponsors[slot] ?? []) as Sponsor[];
-const label = slot === "home" ? ptBR.sponsors.home : ptBR.sponsors.tool;
+const label = slot === "home" ? messages.sponsors.home : messages.sponsors.tool;
 ---
 
 <aside class="border-border bg-muted/40 rounded-xl border px-4 py-3" aria-label={label}>
   <p class="text-muted-foreground mb-2 text-xs font-medium uppercase">{label}</p>
   {
     items.length === 0 ? (
-      <p class="text-muted-foreground text-sm">{ptBR.sponsors.placeholder}</p>
+      <p class="text-muted-foreground text-sm">{messages.sponsors.placeholder}</p>
     ) : (
       <ul class="flex flex-wrap items-center gap-4">
         {items.map((item) => (

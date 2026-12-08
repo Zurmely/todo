@@ -1,13 +1,17 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { ptBR } from "@/lib/i18n/pt-BR";
+import { defaultLocale, loadShared, localizePath } from "@/lib/i18n";
 import Content from "@/content/legal/sobre.md";
+
+const locale = defaultLocale;
+const messages = await loadShared(locale);
 ---
 
 <BaseLayout
-  title={ptBR.legal.aboutTitle}
-  description={`${ptBR.tagline} ${ptBR.localFirst}`}
-  path="/sobre"
+  title={messages.legal.aboutTitle}
+  description={`${messages.tagline} ${messages.localFirst}`}
+  path={localizePath("/sobre", locale)}
+  locale={locale}
 >
   <article class="max-w-2xl space-y-4 [&_h1]:text-3xl [&_h1]:font-semibold [&_p]:text-muted-foreground">
     <Content />

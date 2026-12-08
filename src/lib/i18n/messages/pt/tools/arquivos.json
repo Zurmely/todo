@@ -1,0 +1,50 @@
+{
+  "batch-rename": {
+    "title": "Renomear em lote",
+    "description": "Aplique um padrão de nomes a vários arquivos de uma vez antes de organizar pastas."
+  },
+  "decrypt-file": {
+    "title": "Descriptografar arquivo",
+    "description": "Abra arquivos protegidos com a senha que você já possui."
+  },
+  "duplicate-files": {
+    "title": "Localizar arquivos duplicados",
+    "description": "Compare hashes para achar cópias idênticas na seleção de arquivos."
+  },
+  "encrypt-file": {
+    "title": "Criptografar arquivo",
+    "description": "Proteja um arquivo com senha usando criptografia no navegador."
+  },
+  "file-compare": {
+    "title": "Comparar arquivos",
+    "description": "Veja diferenças byte a byte ou por texto entre dois arquivos."
+  },
+  "file-inspector": {
+    "title": "Inspetor de arquivos",
+    "description": "Veja tipo MIME, tamanho, datas e amostra hexadecimal sem abrir outro programa."
+  },
+  "file-size-analyzer": {
+    "title": "Analisador de tamanho",
+    "description": "Distribua o peso total por tipo e identifique os maiores arquivos."
+  },
+  "file-type-detector": {
+    "title": "Detector de tipo",
+    "description": "Identifica o formato real pelo conteúdo, não só pela extensão."
+  },
+  "folder-inspector": {
+    "title": "Visão da pasta",
+    "description": "Resumo de quantidade, tamanho e tipos dos arquivos selecionados."
+  },
+  "zip-browser": {
+    "title": "Explorar arquivo compactado",
+    "description": "Liste e extraia entradas de ZIP sem instalar descompactador."
+  },
+  "zip-create": {
+    "title": "Criar ZIP",
+    "description": "Empacote vários arquivos em um único ZIP para enviar ou arquivar."
+  },
+  "zip-tool": {
+    "title": "Extrator ZIP",
+    "description": "Descompacte arquivos ZIP e baixe cada item separadamente."
+  }
+}

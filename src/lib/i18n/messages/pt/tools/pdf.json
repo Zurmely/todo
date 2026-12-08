@@ -1,0 +1,238 @@
+{
+  "html-to-pdf": {
+    "title": "HTML para PDF",
+    "description": "Rasteriza um trecho HTML em páginas PDF prontas para impressão."
+  },
+  "latex-editor": {
+    "title": "Editor LaTeX",
+    "description": "Visualize fórmulas e exporte um PDF simples com o render local."
+  },
+  "markdown-to-pdf": {
+    "title": "Markdown para PDF",
+    "description": "Transforma Markdown em PDF com formatação básica legível."
+  },
+  "pdf-add-date": {
+    "title": "Data no PDF",
+    "description": "Insere a data de hoje como carimbo em todas as páginas."
+  },
+  "pdf-add-margins": {
+    "title": "Margens no PDF",
+    "description": "Adiciona faixas brancas ao redor de cada página exportada."
+  },
+  "pdf-annotate": {
+    "title": "Anotar PDF",
+    "description": "Adiciona caixas de texto em páginas escolhidas."
+  },
+  "pdf-attachments": {
+    "title": "Anexos do PDF",
+    "description": "Lista arquivos embutidos detectados no documento."
+  },
+  "pdf-bates": {
+    "title": "Numeração Bates",
+    "description": "Numeração sequencial para controle em processos jurídicos."
+  },
+  "pdf-booklet": {
+    "title": "Livreto",
+    "description": "Reordena páginas para impressão em formato livreto."
+  },
+  "pdf-change-password": {
+    "title": "Alterar senha",
+    "description": "Define uma nova senha de abertura no lugar da atual."
+  },
+  "pdf-color-space": {
+    "title": "Espaço de cor",
+    "description": "Resume objetos e perfis de cor usados no arquivo."
+  },
+  "pdf-compare": {
+    "title": "Comparar PDFs",
+    "description": "Contrastua dois arquivos página a página pelo texto extraído."
+  },
+  "pdf-compress": {
+    "title": "Comprimir PDF",
+    "description": "Reduz o tamanho rasterizando páginas com qualidade ajustável."
+  },
+  "pdf-crop": {
+    "title": "Recortar PDF",
+    "description": "Remove bordas externas e ajusta a caixa de corte de cada página."
+  },
+  "pdf-delete-pages": {
+    "title": "Excluir páginas",
+    "description": "Remove páginas selecionadas e exporta o restante."
+  },
+  "pdf-duplicate-pages": {
+    "title": "Duplicar páginas",
+    "description": "Insere cópias das páginas escolhidas na sequência."
+  },
+  "pdf-editor": {
+    "title": "Editor de PDF",
+    "description": "Organize páginas, insira texto, imagens e tarjas pretas."
+  },
+  "pdf-extract-odd-even": {
+    "title": "Páginas ímpares ou pares",
+    "description": "Gera um PDF só com páginas ímpares ou só pares."
+  },
+  "pdf-extract-pages": {
+    "title": "Extrair páginas",
+    "description": "Salva um intervalo escolhido em um novo arquivo."
+  },
+  "pdf-flatten": {
+    "title": "Achatar formulário",
+    "description": "Converte campos preenchíveis em conteúdo fixo não editável."
+  },
+  "pdf-fonts": {
+    "title": "Fontes do PDF",
+    "description": "Lista fontes embutidas e padrão referenciadas nas páginas."
+  },
+  "pdf-header-footer": {
+    "title": "Cabeçalho e rodapé",
+    "description": "Insere texto fixo no topo e na base de cada página."
+  },
+  "pdf-merge": {
+    "title": "Unir PDF",
+    "description": "Junta vários arquivos PDF na ordem que você definir."
+  },
+  "pdf-merge-scans": {
+    "title": "Unir frente e verso",
+    "description": "Intercala digitalizações de frente e verso na ordem correta."
+  },
+  "pdf-metadata": {
+    "title": "Metadados",
+    "description": "Visualize e edite título, autor e palavras-chave do documento."
+  },
+  "pdf-n-up": {
+    "title": "Várias páginas por folha",
+    "description": "Imprime várias páginas do PDF na mesma folha (N-up)."
+  },
+  "pdf-page-counter": {
+    "title": "Contador de páginas",
+    "description": "Informa quantas páginas o arquivo possui em segundos."
+  },
+  "pdf-page-numbers": {
+    "title": "Numerar páginas",
+    "description": "Coloca numeração no rodapé com formato configurável."
+  },
+  "pdf-page-organizer": {
+    "title": "Organizador de páginas",
+    "description": "Reordene miniaturas por arrastar e baixe o PDF reorganizado."
+  },
+  "pdf-page-size": {
+    "title": "Tamanho da página",
+    "description": "Mostra largura, altura e orientação de cada página em pontos."
+  },
+  "pdf-presentation": {
+    "title": "Apresentação",
+    "description": "Visualize o documento em tela cheia página a página."
+  },
+  "pdf-protect": {
+    "title": "Proteger com senha",
+    "description": "Define senha obrigatória para abrir o documento."
+  },
+  "pdf-redact": {
+    "title": "Tarjar PDF",
+    "description": "Cobre áreas sensíveis com retângulos opacos permanentes."
+  },
+  "pdf-remove-metadata": {
+    "title": "Remover metadados",
+    "description": "Limpa título, autor e demais metadados embutidos."
+  },
+  "pdf-remove-range": {
+    "title": "Remover intervalo",
+    "description": "Exclui páginas por intervalo numérico (ex.: 2-5)."
+  },
+  "pdf-reorder-pages": {
+    "title": "Reordenar páginas",
+    "description": "Define uma nova ordem numérica para as páginas exportadas."
+  },
+  "pdf-resize": {
+    "title": "Redimensionar páginas",
+    "description": "Ajusta páginas para A4, Letter e outros tamanhos padrão."
+  },
+  "pdf-restrict": {
+    "title": "Restringir permissões",
+    "description": "Aplica senha de proprietário limitando impressão e cópia."
+  },
+  "pdf-reverse-pages": {
+    "title": "Inverter ordem",
+    "description": "Inverte a sequência das páginas de trás para frente."
+  },
+  "pdf-rotate": {
+    "title": "Girar páginas",
+    "description": "Gira páginas selecionadas em 90°, 180° ou 270°."
+  },
+  "pdf-screenshot": {
+    "title": "Captura de página",
+    "description": "Exporta a página atual como imagem PNG de alta resolução."
+  },
+  "pdf-sign": {
+    "title": "Assinar PDF",
+    "description": "Posiciona imagem de assinatura nas páginas desejadas."
+  },
+  "pdf-size-analyzer": {
+    "title": "Analisador de tamanho",
+    "description": "Estima o peso de streams e objetos que mais ocupam espaço."
+  },
+  "pdf-split": {
+    "title": "Dividir PDF",
+    "description": "Separe páginas ou intervalos em novos arquivos independentes."
+  },
+  "pdf-structure": {
+    "title": "Estrutura do PDF",
+    "description": "Resumo técnico com versão, criptografia e contagem de objetos."
+  },
+  "pdf-studio": {
+    "title": "Estúdio PDF",
+    "description": "Organize, anote, assine e marque d'água em um só fluxo."
+  },
+  "pdf-to-html": {
+    "title": "PDF para HTML",
+    "description": "Extrai texto por página em HTML simples para edição."
+  },
+  "pdf-to-jpg": {
+    "title": "PDF para JPG",
+    "description": "Exporta cada página como JPEG com qualidade ajustável."
+  },
+  "pdf-to-png": {
+    "title": "PDF para PNG",
+    "description": "Gera PNG página a página preservando transparência quando houver."
+  },
+  "pdf-to-text": {
+    "title": "PDF para texto",
+    "description": "Extrai texto legível de todas as páginas em um arquivo .txt."
+  },
+  "pdf-to-webp": {
+    "title": "PDF para WebP",
+    "description": "Converte páginas em WebP compacto para web."
+  },
+  "pdf-unlock": {
+    "title": "Desbloquear PDF",
+    "description": "Remove a senha de abertura quando você conhece a senha atual."
+  },
+  "pdf-version": {
+    "title": "Versão do PDF",
+    "description": "Mostra a versão do formato PDF declarada no cabeçalho."
+  },
+  "pdf-viewer": {
+    "title": "Visualizador de PDF",
+    "description": "Abra, amplie e navegue pelas páginas sem plugin externo."
+  },
+  "pdf-watermark": {
+    "title": "Marca d'água",
+    "description": "Sobreponha texto semitransparente em todo o documento."
+  },
+  "pdf-word-counter": {
+    "title": "Contar palavras",
+    "description": "Conta palavras e caracteres do texto extraído do documento."
+  },
+  "powerpoint-to-pdf": {
+    "title": "PowerPoint para PDF",
+    "description": "Monta PDF a partir de slides exportados como imagens."
+  },
+  "text-to-pdf": {
+    "title": "Texto para PDF",
+    "description": "Cria um PDF legível a partir de texto colado ou digitado."
+  },
+  "word-to-pdf": {
+    "title": "Word para PDF",
+    "description": "Converte DOCX em PDF extraindo o texto formatado localmente."
+  }
+}

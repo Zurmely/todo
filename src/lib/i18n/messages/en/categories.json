@@ -1,0 +1,58 @@
+{
+  "brasil": {
+    "label": "Brazil",
+    "description": "CPF, CNPJ, PIX, boleto and other fictitious documents for tests."
+  },
+  "imagens": {
+    "label": "Images",
+    "description": "Compress, convert and edit photos and illustrations."
+  },
+  "pdf": {
+    "label": "PDF",
+    "description": "Merge, split, convert and review PDF documents."
+  },
+  "dados": {
+    "label": "Data",
+    "description": "Work with CSV, JSON, YAML and table statistics."
+  },
+  "desenvolvedor": {
+    "label": "Developer",
+    "description": "Encoders, formatters and utilities for people who ship code."
+  },
+  "texto": {
+    "label": "Text",
+    "description": "Count, convert and transform text."
+  },
+  "design": {
+    "label": "Design",
+    "description": "Colors, type and CSS snippets for interfaces."
+  },
+  "arquivos": {
+    "label": "Files",
+    "description": "Inspect, compress and compare files."
+  },
+  "utilidades": {
+    "label": "Utilities",
+    "description": "QR codes, timers and everyday shortcuts."
+  },
+  "negocios": {
+    "label": "Business",
+    "description": "Receipts, invoices and everyday Brazilian accounting."
+  },
+  "social": {
+    "label": "Social",
+    "description": "Format captions, images and character counters."
+  },
+  "seguranca": {
+    "label": "Security",
+    "description": "Passwords, tokens and hashes with parameters you control."
+  },
+  "midia": {
+    "label": "Media",
+    "description": "Trim and convert audio and video in the client."
+  },
+  "matematica": {
+    "label": "Math",
+    "description": "Calculators and conversions with Brazilian defaults."
+  }
+}

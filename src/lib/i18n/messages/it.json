@@ -1,0 +1,102 @@
+{
+  "siteName": "Ferramentas",
+  "tagline": "Strumenti online che funzionano nel browser.",
+  "localFirst": "Tutto funziona nel browser.",
+  "processedInBrowser": "Elaborato su questo dispositivo.",
+  "skipToContent": "Vai al contenuto",
+  "language": "Lingua",
+  "search": {
+    "placeholder": "Cerca strumenti…",
+    "shortcut": "Cerca",
+    "empty": "Nessuno strumento trovato.",
+    "groupCategories": "Categorie",
+    "open": "Apri ricerca"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Categorie",
+    "menu": "Apri menu",
+    "closeMenu": "Chiudi menu"
+  },
+  "theme": {
+    "toggle": "Cambia tema",
+    "light": "Chiaro",
+    "dark": "Scuro"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "about": "Informazioni",
+    "localNotice": "File e documenti generati restano su questo dispositivo."
+  },
+  "home": {
+    "title": "Strumenti nel browser",
+    "hero": "Trascina un file o cerca uno strumento. Il risultato appare qui, nel browser.",
+    "ctaPrivacy": "Come funziona la privacy",
+    "dropHint": "Trascina un file per vedere le categorie suggerite",
+    "mostUsed": "Più usati",
+    "mostUsedEmpty": "Gli strumenti più usati appaiono qui quando il catalogo è pubblicato.",
+    "brasilShortcuts": "Scorciatoie Brasile",
+    "categories": "Categorie",
+    "recent": "Recenti su questo dispositivo",
+    "recentEmpty": "I file aperti negli strumenti appaiono qui. Restano solo nome e miniatura in questo browser.",
+    "recentClear": "Cancella recenti",
+    "toolsCountOne": "1 strumento",
+    "toolsCountOther": "{n} strumenti"
+  },
+  "category": {
+    "empty": "Ancora nessuno strumento in questa categoria.",
+    "filter": "Filtra per nome",
+    "featured": "In evidenza",
+    "all": "Tutti"
+  },
+  "tool": {
+    "backToCategory": "Torna alla categoria",
+    "related": "Strumenti correlati",
+    "download": "Scarica",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "copyFailed": "Consenti gli appunti e riprova.",
+    "emptyInput": "Scegli un file per iniziare.",
+    "done": "Download avviato.",
+    "error": "Impossibile elaborare questo file.",
+    "localNotice": "Elaborato in questo browser.",
+    "loading": "Caricamento strumento…",
+    "missing": "Strumento non trovato.",
+    "loadFailed": "Impossibile caricare lo strumento.",
+    "featured": "In evidenza",
+    "limitationsTitle": "Limitazioni"
+  },
+  "files": {
+    "drop": "Trascina il file qui",
+    "orBrowse": "oppure scegli dal dispositivo",
+    "browse": "Scegli file",
+    "tooLarge": "Il file è troppo grande per l’elaborazione nel browser.",
+    "invalidType": "Questo tipo di file non è accettato qui.",
+    "readFailed": "Impossibile leggere il file."
+  },
+  "offline": {
+    "ready": "Disponibile offline sulle pagine già visitate."
+  },
+  "sponsors": {
+    "home": "Sponsor",
+    "tool": "Sponsor",
+    "placeholder": "Spazio per sponsor."
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "body": "Questo percorso non esiste. Torna alla home o cerca uno strumento.",
+    "home": "Vai alla home"
+  },
+  "legal": {
+    "privacyTitle": "Privacy",
+    "privacyDescription": "I file restano su questo dispositivo. L’elaborazione avviene nel browser.",
+    "termsTitle": "Termini di utilizzo",
+    "termsDescription": "Termini di utilizzo degli strumenti nel browser.",
+    "aboutTitle": "Informazioni"
+  },
+  "brasilLimitations": [
+    "Numeri e documenti generati sono casuali e servono per test software.",
+    "La convalida copre formato e cifre di controllo, non i registri civili."
+  ]
+}

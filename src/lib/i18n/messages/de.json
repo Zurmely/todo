@@ -1,0 +1,102 @@
+{
+  "siteName": "Ferramentas",
+  "tagline": "Online-Tools, die in Ihrem Browser laufen.",
+  "localFirst": "Alles läuft in Ihrem Browser.",
+  "processedInBrowser": "Verarbeitung auf diesem Gerät.",
+  "skipToContent": "Zum Inhalt springen",
+  "language": "Sprache",
+  "search": {
+    "placeholder": "Tools suchen…",
+    "shortcut": "Suchen",
+    "empty": "Keine Tools gefunden.",
+    "groupCategories": "Kategorien",
+    "open": "Suche öffnen"
+  },
+  "nav": {
+    "home": "Start",
+    "categories": "Kategorien",
+    "menu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "theme": {
+    "toggle": "Design umschalten",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "footer": {
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "about": "Über uns",
+    "localNotice": "Erzeugte Dateien und Dokumente bleiben auf diesem Gerät."
+  },
+  "home": {
+    "title": "Tools im Browser",
+    "hero": "Datei ablegen oder ein Tool suchen. Das Ergebnis erscheint hier im Browser.",
+    "ctaPrivacy": "So funktioniert der Datenschutz",
+    "dropHint": "Datei ablegen, um Kategorien vorzuschlagen",
+    "mostUsed": "Am häufigsten genutzt",
+    "mostUsedEmpty": "Beliebte Tools erscheinen hier, sobald der Katalog veröffentlicht ist.",
+    "brasilShortcuts": "Brasilien-Shortcuts",
+    "categories": "Kategorien",
+    "recent": "Zuletzt auf diesem Gerät",
+    "recentEmpty": "Dateien, die Sie in Tools öffnen, erscheinen hier. Nur Name und Miniatur bleiben in diesem Browser.",
+    "recentClear": "Verlauf leeren",
+    "toolsCountOne": "1 Tool",
+    "toolsCountOther": "{n} Tools"
+  },
+  "category": {
+    "empty": "In dieser Kategorie gibt es noch keine Tools.",
+    "filter": "Nach Namen filtern",
+    "featured": "Hervorgehoben",
+    "all": "Alle"
+  },
+  "tool": {
+    "backToCategory": "Zurück zur Kategorie",
+    "related": "Verwandte Tools",
+    "download": "Herunterladen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Zwischenablage erlauben und erneut versuchen.",
+    "emptyInput": "Wählen Sie eine Datei, um zu starten.",
+    "done": "Download gestartet.",
+    "error": "Diese Datei konnte nicht verarbeitet werden.",
+    "localNotice": "Im Browser verarbeitet.",
+    "loading": "Tool wird geladen…",
+    "missing": "Tool nicht gefunden.",
+    "loadFailed": "Das Tool konnte nicht geladen werden.",
+    "featured": "Hervorgehoben",
+    "limitationsTitle": "Hinweise"
+  },
+  "files": {
+    "drop": "Datei hier ablegen",
+    "orBrowse": "oder auf diesem Gerät wählen",
+    "browse": "Datei wählen",
+    "tooLarge": "Die Datei ist zu groß für die Verarbeitung im Browser.",
+    "invalidType": "Dieser Dateityp wird hier nicht akzeptiert.",
+    "readFailed": "Die Datei konnte nicht gelesen werden."
+  },
+  "offline": {
+    "ready": "Offline verfügbar auf bereits besuchten Seiten."
+  },
+  "sponsors": {
+    "home": "Sponsoren",
+    "tool": "Sponsor",
+    "placeholder": "Sponsorenplatz."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Diese Route gibt es nicht. Zur Startseite oder Toolsuche.",
+    "home": "Zur Startseite"
+  },
+  "legal": {
+    "privacyTitle": "Datenschutz",
+    "privacyDescription": "Dateien bleiben auf diesem Gerät. Die Verarbeitung erfolgt im Browser.",
+    "termsTitle": "Nutzungsbedingungen",
+    "termsDescription": "Nutzungsbedingungen der Browser-Tools.",
+    "aboutTitle": "Über uns"
+  },
+  "brasilLimitations": [
+    "Erzeugte Nummern und Dokumente sind zufällig und für Softwaretests gedacht.",
+    "Die Prüfung umfasst Format und Prüfziffern, nicht Personenstandsregister."
+  ]
+}

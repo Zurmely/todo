@@ -4,26 +4,42 @@ import Footer from "@/components/site/Footer.astro";
 import Header from "@/components/site/Header.astro";
 import { OfflineBanner } from "@/components/site/OfflineBanner";
 import { ToasterHost } from "@/components/site/ToasterHost";
-import { canonicalUrl, defaultOgImage, pageTitle, webAppJsonLd } from "@/lib/seo";
-import { ptBR } from "@/lib/i18n/pt-BR";
+import {
+  alternateLinks,
+  canonicalUrl,
+  defaultOgImage,
+  pageTitle,
+  webAppJsonLd,
+} from "@/lib/seo";
+import {
+  defaultLocale,
+  loadShared,
+  localeMeta,
+  type Locale,
+} from "@/lib/i18n";
 import "@/styles/global.css";
 
 interface Props {
   title: string;
   description: string;
   path: string;
+  locale?: Locale;
   jsonLd?: unknown;
 }
 
+const locale = Astro.props.locale ?? defaultLocale;
 const { title, description, path, jsonLd } = Astro.props;
+const messages = await loadShared(locale);
+const meta = localeMeta[locale];
 const canonical = canonicalUrl(path, Astro.site);
-const fullTitle = pageTitle(title);
-const json = jsonLd ?? webAppJsonLd(canonical);
+const fullTitle = pageTitle(title, messages.siteName);
+const json = jsonLd ?? webAppJsonLd(canonical, messages, meta.bcp47);
 const ogImage = defaultOgImage(Astro.site);
+const alternates = alternateLinks(path, Astro.site);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={meta.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,9 +47,27 @@ const ogImage = defaultOgImage(Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonical ? <link rel="canonical" href={canonical} /> : null}
+    {
+      alternates.map((entry) =>
+        entry.href ? (
+          <link rel="alternate" hreflang={localeMeta[entry.locale].htmlLang} href={entry.href} />
+        ) : null,
+      )
+    }
+    {
+      (() => {
+        const def = alternates.find((entry) => entry.locale === defaultLocale);
+        return def?.href ? <link rel="alternate" hreflang="x-default" href={def.href} /> : null;
+      })()
+    }
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      alternates
+        .filter((entry) => entry.locale !== locale)
+        .map((entry) => <meta property="og:locale:alternate" content={entry.ogLocale} />)
+    }
     <meta property="og:type" content="website" />
     {canonical ? <meta property="og:url" content={canonical} /> : null}
     {ogImage ? <meta property="og:image" content={ogImage} /> : null}
@@ -64,14 +98,14 @@ const ogImage = defaultOgImage(Astro.site);
       href="#conteudo"
       class="bg-primary text-primary-foreground sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-md focus:px-3 focus:py-2"
     >
-      {ptBR.skipToContent}
+      {messages.skipToContent}
     </a>
-    <OfflineBanner client:idle />
-    <Header />
+    <OfflineBanner client:idle message={messages.offline.ready} />
+    <Header locale={locale} path={path} />
     <main id="conteudo" class="mx-auto w-full max-w-6xl px-4 py-8">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
     <ToasterHost client:load />
     <script is:inline>
       if ("serviceWorker" in navigator) {

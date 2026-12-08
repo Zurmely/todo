@@ -1,0 +1,58 @@
+{
+  "brasil": {
+    "label": "Brasilien",
+    "description": "CPF, CNPJ, PIX, Boleto und andere fiktive Dokumente für Tests."
+  },
+  "imagens": {
+    "label": "Bilder",
+    "description": "Fotos und Illustrationen komprimieren, konvertieren und bearbeiten."
+  },
+  "pdf": {
+    "label": "PDF",
+    "description": "PDF-Dokumente zusammenführen, teilen, konvertieren und prüfen."
+  },
+  "dados": {
+    "label": "Daten",
+    "description": "CSV, JSON, YAML und Tabellenstatistiken bearbeiten."
+  },
+  "desenvolvedor": {
+    "label": "Entwickler",
+    "description": "Encoder, Formatter und Hilfen für alle, die Code schreiben."
+  },
+  "texto": {
+    "label": "Text",
+    "description": "Text zählen, konvertieren und umformen."
+  },
+  "design": {
+    "label": "Design",
+    "description": "Farben, Typografie und CSS-Snippets für Oberflächen."
+  },
+  "arquivos": {
+    "label": "Dateien",
+    "description": "Dateien prüfen, komprimieren und vergleichen."
+  },
+  "utilidades": {
+    "label": "Dienstprogramme",
+    "description": "QR-Codes, Timer und Alltagskürzel."
+  },
+  "negocios": {
+    "label": "Business",
+    "description": "Belege, Rechnungen und alltägliche brasilianische Abrechnung."
+  },
+  "social": {
+    "label": "Social",
+    "description": "Bildunterschriften, Bilder und Zeichenzähler formatieren."
+  },
+  "seguranca": {
+    "label": "Sicherheit",
+    "description": "Passwörter, Tokens und Hashes mit Parametern unter Ihrer Kontrolle."
+  },
+  "midia": {
+    "label": "Medien",
+    "description": "Audio und Video im Client schneiden und konvertieren."
+  },
+  "matematica": {
+    "label": "Mathematik",
+    "description": "Rechner und Umrechnungen mit brasilianischen Vorgaben."
+  }
+}

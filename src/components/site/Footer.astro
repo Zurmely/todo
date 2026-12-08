@@ -1,15 +1,34 @@
 ---
-import { ptBR } from "@/lib/i18n/pt-BR";
+import { defaultLocale, loadShared, localizePath, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? defaultLocale;
+const messages = await loadShared(locale);
 ---
 
 <footer class="border-border mt-16 border-t">
   <div class="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-    <p>{ptBR.footer.localNotice}</p>
+    <p>{messages.footer.localNotice}</p>
     <nav aria-label="Legal">
       <ul class="flex flex-wrap gap-4">
-        <li><a class="hover:text-foreground" href="/privacidade">{ptBR.footer.privacy}</a></li>
-        <li><a class="hover:text-foreground" href="/termos">{ptBR.footer.terms}</a></li>
-        <li><a class="hover:text-foreground" href="/sobre">{ptBR.footer.about}</a></li>
+        <li>
+          <a class="hover:text-foreground" href={localizePath("/privacidade", locale)}>
+            {messages.footer.privacy}
+          </a>
+        </li>
+        <li>
+          <a class="hover:text-foreground" href={localizePath("/termos", locale)}>
+            {messages.footer.terms}
+          </a>
+        </li>
+        <li>
+          <a class="hover:text-foreground" href={localizePath("/sobre", locale)}>
+            {messages.footer.about}
+          </a>
+        </li>
       </ul>
     </nav>
   </div>

@@ -1,0 +1,70 @@
+{
+  "caption-formatter": {
+    "title": "Formatar legenda",
+    "description": "Ajuste legendas para redes sociais com quebras e espaçamento legíveis."
+  },
+  "gerador-de-nicks": {
+    "title": "Gerador de nicks",
+    "description": "Sugira apelidos e nicks para jogos, fóruns e perfis online."
+  },
+  "hashtag-formatter": {
+    "title": "Formatar hashtags",
+    "description": "Padronize listas de hashtags com espaços, vírgulas ou quebras de linha."
+  },
+  "instagram-post-10801080": {
+    "title": "Post Instagram 1080×1080",
+    "description": "Encaixe arte no quadrado 1080×1080 recomendado para feed do Instagram."
+  },
+  "instagram-story-10801920": {
+    "title": "Story Instagram 1080×1920",
+    "description": "Dimensione criativos para story 1080×1920 em tela cheia vertical."
+  },
+  "line-break-formatter": {
+    "title": "Formatar quebras de linha",
+    "description": "Force quebras de linha em textos para plataformas que colapsam parágrafos."
+  },
+  "linkedin-banner-1584396": {
+    "title": "Banner LinkedIn 1584×396",
+    "description": "Monte banner 1584×396 para capa de perfil no LinkedIn."
+  },
+  "linkedin-post-1200627": {
+    "title": "Post LinkedIn 1200×627",
+    "description": "Prepare imagem 1200×627 otimizada para posts no LinkedIn."
+  },
+  "profile-picture-maker": {
+    "title": "Foto de perfil",
+    "description": "Recorte e enquadre foto de perfil com moldura circular ou quadrada."
+  },
+  "social-character-counter": {
+    "title": "Contador de caracteres",
+    "description": "Conte caracteres, palavras e linhas para respeitar limites de cada rede."
+  },
+  "social-image-maker": {
+    "title": "Criador de imagem para redes sociais",
+    "description": "Componha imagem com texto e fundo para publicar em redes sociais."
+  },
+  "social-image-resizer": {
+    "title": "Redimensionar imagem social",
+    "description": "Redimensione imagens para os formatos mais usados em redes."
+  },
+  "thread-splitter": {
+    "title": "Dividir thread",
+    "description": "Divida texto longo em sequência de posts numerados para threads."
+  },
+  "x-twitter-header-1500500": {
+    "title": "Capa X / Twitter 1500×500",
+    "description": "Ajuste capa 1500×500 para perfil no X (Twitter)."
+  },
+  "x-twitter-post-image-1600900": {
+    "title": "Imagem de post X / Twitter 1600×900",
+    "description": "Formate imagem 1600×900 para posts no X (Twitter)."
+  },
+  "youtube-banner-25601440": {
+    "title": "Banner YouTube 2560×1440",
+    "description": "Prepare arte de canal 2560×1440 com área segura para desktop e mobile."
+  },
+  "youtube-thumbnail-1280720": {
+    "title": "Miniatura YouTube 1280×720",
+    "description": "Dimensione miniatura 1280×720 para vídeos no YouTube."
+  }
+}

@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  isPrefixedLocale,
+  loadShared,
+  localizePath,
+  prefixedLocales,
+} from "@/lib/i18n";
+import Content from "@/content/legal/privacidade.md";
+
+export function getStaticPaths() {
+  return prefixedLocales.map((locale) => ({ params: { locale } }));
+}
+
+const localeParam = Astro.params.locale;
+if (!isPrefixedLocale(localeParam)) return Astro.redirect("/404");
+const locale = localeParam;
+const messages = await loadShared(locale);
+---
+
+<BaseLayout
+  title={messages.legal.privacyTitle}
+  description={messages.legal.privacyDescription}
+  path={localizePath("/privacidade", locale)}
+  locale={locale}
+>
+  <article class="prose prose-neutral dark:prose-invert max-w-2xl space-y-4 [&_h1]:text-3xl [&_h1]:font-semibold [&_h2]:mt-8 [&_h2]:text-xl [&_li]:ml-4 [&_li]:list-disc">
+    <Content />
+  </article>
+</BaseLayout>
