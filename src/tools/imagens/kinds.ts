@@ -93,4 +93,9 @@ export const imagensKinds: Record<string, ImagensKindEntry> = {
   "webcam-photo": { kind: "webcam" },
   "webp-to-jpg": { kind: "format-pair" },
   "webp-to-png": { kind: "format-pair" },
+  "hue-shift": { kind: "transform" },
+  "meme-generator": { kind: "watermark" },
+  "signature-extractor": { kind: "remove-bg" },
+  "sprite-sheet-generator": { kind: "contact-sheet" },
+  "svg-to-png": { kind: "convert" },
 };
