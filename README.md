@@ -27,10 +27,18 @@ npm run build   # gera dist/
 | Build output directory | `dist` |
 | Node version | `22` |
 
-Variáveis:
+Variáveis (Pages → **Settings** → **Environment variables**; marque **Production** e, se quiser métricas em previews, **Preview**):
 
 - `PUBLIC_SITE_URL` — URL canônica (sitemap, Open Graph).
-- `PUBLIC_CF_BEACON_TOKEN` — opcional; liga Cloudflare Web Analytics. Sem token, nenhum script de métricas entra no HTML.
+- `PUBLIC_CF_WEB_ANALYTICS_TOKEN` — opcional; token do beacon do [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/). Sem token, nenhum script de métricas entra no HTML. O beacon só entra em builds de produção (`npm run build`), não em `astro dev`.
+
+### Ativar Web Analytics
+
+1. No dashboard Cloudflare: **Analytics & Logs** → [**Web analytics**](https://dash.cloudflare.com/?to=/:account/web-analytics) → **Add a site** (hostname do site) ou use o atalho em **Workers & Pages** → seu projeto → **Metrics** → **Enable** sob Web Analytics.
+2. Em **Manage site**, copie o **token** do snippet (`data-cf-beacon` ou parâmetro `token=` na URL do script).
+3. No projeto Pages: **Settings** → **Environment variables** → adicione `PUBLIC_CF_WEB_ANALYTICS_TOKEN` com esse valor (Production; Preview opcional) → faça um novo deploy.
+
+O layout inclui o snippet manualmente (`src/components/site/Analytics.astro`); não é necessário injeção automática da edge. `public/_headers` já permite `static.cloudflareinsights.com` e `cloudflareinsights.com` na CSP.
 
 ## Como adicionar uma ferramenta
 

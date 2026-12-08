@@ -12,7 +12,7 @@ Você pode limpar recentes na página inicial. Limpar os dados do site no navega
 
 ## Métricas
 
-Se a variável de ambiente `PUBLIC_CF_BEACON_TOKEN` estiver definida no build, carregamos o [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) com `defer`. Ele registra pageviews agregados por rota (caminho da página), sem cookies de terceiros e **sem** nomes de arquivo, CPF, chave PIX ou texto colado.
+Em **builds de produção** (deploy no Cloudflare Pages), se `PUBLIC_CF_WEB_ANALYTICS_TOKEN` (ou o alias legado `PUBLIC_CF_BEACON_TOKEN`) estiver definido nas variáveis do projeto, carregamos o [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) — beacon oficial da Cloudflare, sem cookies de terceiros. Ele registra pageviews agregados por rota (caminho da página), **sem** nomes de arquivo, CPF, chave PIX ou texto colado. O script **não** é incluído em `astro dev` local.
 
 Para desligar: não defina o token, ou bloqueie `static.cloudflareinsights.com` no navegador. Sem o token, nenhum script de métricas é incluído.
 
