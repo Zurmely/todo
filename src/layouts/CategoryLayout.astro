@@ -1,8 +1,8 @@
 ---
 import Breadcrumbs from "@/components/site/Breadcrumbs.astro";
 import { CategoryIcon } from "@/components/site/CategoryIcon";
-import { Badge } from "@/components/ui/badge";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Separator } from "@/components/ui/separator";
 import type { Category } from "@/lib/categories";
 import { categoryCount } from "@/lib/categories";
 import { buildCategoryListingIntro } from "@/lib/copy";
@@ -45,7 +45,7 @@ const categoryUrl = canonicalUrl(path, Astro.site);
     localeMeta[locale].bcp47,
   )}
 >
-  <div class="space-y-4">
+  <header class="flex flex-col gap-6">
     <Breadcrumbs
       label={messages.breadcrumb}
       items={[
@@ -53,14 +53,17 @@ const categoryUrl = canonicalUrl(path, Astro.site);
         { label: category.label },
       ]}
     />
-    <div class="flex flex-wrap items-center gap-3">
-      <CategoryIcon category={category.id} variant="well" />
-      <h1 class="font-heading text-3xl font-semibold tracking-tight">{category.label}</h1>
-      <Badge variant="secondary">{countLabel}</Badge>
+    <div class="flex max-w-2xl flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <CategoryIcon category={category.id} variant="well" />
+        <h1 class="font-heading text-3xl font-semibold tracking-tight">{category.label}</h1>
+      </div>
+      <p class="text-muted-foreground text-pretty">{intro}</p>
+      <p class="text-muted-foreground text-sm">{countLabel}</p>
     </div>
-    <p class="text-muted-foreground max-w-2xl">{intro}</p>
-  </div>
-  <div class="mt-8">
+  </header>
+  <Separator className="my-10" />
+  <div>
     <slot />
   </div>
 </BaseLayout>
