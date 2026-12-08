@@ -35,7 +35,7 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "about": "About",
-    "localNotice": "Generated files and documents stay on this device."
+    "copyright": "© {year} {siteName}"
   },
   "home": {
     "title": "Tools in the browser",
@@ -53,9 +53,6 @@
     "toolsCountOther": "{n} tools",
     "ctaSearch": "Search tools",
     "searchHint": "Try CPF, PIX, boleto, or compress PDF",
-    "brasilFeatured": "Brazilian tools",
-    "brasilFeaturedLead": "CPF, CNPJ, PIX and boleto in the browser.",
-    "categoriesLead": "Pick a group or use search.",
     "catalogSizeOne": "1 tool on the site",
     "catalogSizeOther": "{n} tools on the site"
   },
@@ -96,9 +93,6 @@
     "tooLarge": "This file is too large to process in the browser.",
     "invalidType": "This file type is not accepted here.",
     "readFailed": "The file could not be read."
-  },
-  "offline": {
-    "ready": "Available offline on pages you have already visited."
   },
   "sponsors": {
     "home": "Sponsors",

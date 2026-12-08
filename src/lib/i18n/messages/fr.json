@@ -35,7 +35,7 @@
     "privacy": "Confidentialité",
     "terms": "Conditions",
     "about": "À propos",
-    "localNotice": "Les fichiers et documents générés restent sur cet appareil."
+    "copyright": "© {year} {siteName}"
   },
   "home": {
     "title": "Outils dans le navigateur",
@@ -53,9 +53,6 @@
     "toolsCountOther": "{n} outils",
     "ctaSearch": "Chercher un outil",
     "searchHint": "Essayez CPF, PIX, boleto ou compresser un PDF",
-    "brasilFeatured": "Outils brésiliens",
-    "brasilFeaturedLead": "CPF, CNPJ, PIX et boleto dans le navigateur.",
-    "categoriesLead": "Choisissez un groupe ou utilisez la recherche.",
     "catalogSizeOne": "1 outil sur le site",
     "catalogSizeOther": "{n} outils sur le site"
   },
@@ -96,9 +93,6 @@
     "tooLarge": "Ce fichier est trop volumineux pour être traité dans le navigateur.",
     "invalidType": "Ce type de fichier n’est pas accepté ici.",
     "readFailed": "Le fichier n’a pas pu être lu."
-  },
-  "offline": {
-    "ready": "Disponible hors ligne sur les pages déjà visitées."
   },
   "sponsors": {
     "home": "Sponsors",

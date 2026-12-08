@@ -170,3 +170,40 @@
     @apply font-sans;
     }
 }
+
+@keyframes home-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 1.25rem,
+    black calc(100% - 1.25rem),
+    transparent
+  );
+}
+
+.home-marquee[data-reduced="true"] {
+  overflow-x: auto;
+}
+
+.home-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-marquee-track[data-animate="true"] {
+    animation: home-marquee 48s linear infinite;
+  }
+
+  .home-marquee:hover .home-marquee-track[data-animate="true"],
+  .home-marquee:focus-within .home-marquee-track[data-animate="true"] {
+    animation-play-state: paused;
+  }
+}

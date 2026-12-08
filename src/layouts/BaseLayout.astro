@@ -2,7 +2,6 @@
 import Analytics from "@/components/site/Analytics.astro";
 import Footer from "@/components/site/Footer.astro";
 import Header from "@/components/site/Header.astro";
-import { OfflineBanner } from "@/components/site/OfflineBanner";
 import { ToasterHost } from "@/components/site/ToasterHost";
 import {
   alternateLinks,
@@ -101,7 +100,6 @@ const alternates = alternateLinks(path, Astro.site);
     >
       {messages.skipToContent}
     </a>
-    <OfflineBanner client:idle message={messages.offline.ready} />
     <Header locale={locale} path={path} />
     <main id="conteudo" class="mx-auto w-full max-w-6xl px-4 py-10 md:py-14">
       <slot />

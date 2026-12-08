@@ -1,36 +1,23 @@
 ---
-import { CategoryIcon } from "@/components/site/CategoryIcon";
 import { DropSuggest } from "@/components/site/DropSuggest";
-import { HomeSearch } from "@/components/site/HomeSearch";
+import { HomeCategoryBrowser } from "@/components/site/HomeCategoryBrowser";
+import { HomeMostUsed } from "@/components/site/HomeMostUsed";
+import type { HomeCardTool } from "@/components/site/HomeToolCard";
 import { RecentFiles } from "@/components/site/RecentFiles";
-import SponsorSlot from "@/components/site/SponsorSlot.astro";
-import ToolCard from "@/components/site/ToolCard.astro";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-} from "@/components/ui/empty";
-import { Separator } from "@/components/ui/separator";
-import {
-  BRASIL_FEATURED_SHORT,
-  brasilFeaturedTools,
-  homepageMostUsed,
-} from "@/lib/highlights";
+import { vitrineDescription } from "@/lib/copy";
+import { homepageMostUsed } from "@/lib/highlights";
 import {
   loadShared,
   localizePath,
   localizedCategories,
-  localizeToolFor,
+  localizedToolPath,
+  localizeTool,
+  toolCopyByCategory,
   type Locale,
 } from "@/lib/i18n";
+import { resolveToolCardMark } from "@/lib/tool-cards";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { tools } from "@/tools";
 
 interface Props {
   locale: Locale;
@@ -39,10 +26,26 @@ interface Props {
 const { locale } = Astro.props;
 const messages = await loadShared(locale);
 const cats = await localizedCategories(locale);
-const featuredBrasil = await Promise.all(
-  brasilFeaturedTools().map((tool) => localizeToolFor(tool, locale)),
+const copyByCategory = await toolCopyByCategory(locale);
+
+const catalog: HomeCardTool[] = tools.map((tool) => {
+  const localized = localizeTool(tool, copyByCategory[tool.category] ?? {});
+  return {
+    slug: localized.slug,
+    category: localized.category,
+    title: localized.title,
+    description: vitrineDescription(localized.title, localized.description, localized.category) ?? "",
+    href: localizedToolPath(localized, locale),
+    markId: resolveToolCardMark(localized),
+  };
+});
+
+const catalogByKey = new Map(
+  catalog.map((tool) => [`${tool.category}/${tool.slug}`, tool] as const),
 );
-const mostUsed = await Promise.all(homepageMostUsed().map((tool) => localizeToolFor(tool, locale)));
+const mostUsed = homepageMostUsed()
+  .map((tool) => catalogByKey.get(`${tool.category}/${tool.slug}`))
+  .filter((tool): tool is HomeCardTool => Boolean(tool));
 ---
 
 <BaseLayout
@@ -52,25 +55,14 @@ const mostUsed = await Promise.all(homepageMostUsed().map((tool) => localizeTool
   locale={locale}
 >
   <div class="flex flex-col gap-16">
-    <section class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
-      <div class="flex flex-col gap-6">
-        <div class="flex flex-col gap-3">
-          <h1 class="font-heading text-4xl font-semibold tracking-tight text-pretty sm:text-5xl">
-            {messages.home.title}
-          </h1>
-          <p class="text-muted-foreground max-w-xl text-lg text-pretty">{messages.home.hero}</p>
-        </div>
-        <HomeSearch
-          client:idle
-          openLabel={messages.search.open}
-          placeholder={messages.search.placeholder}
-        />
-        <Button variant="link" className="h-auto w-fit px-0" asChild>
-          <a href={localizePath("/privacidade", locale)}>{messages.home.ctaPrivacy}</a>
-        </Button>
+    <section class="flex flex-col gap-6">
+      <div class="flex flex-col gap-3">
+        <h1 class="font-heading text-4xl font-semibold tracking-tight text-pretty sm:text-5xl">
+          {messages.home.title}
+        </h1>
+        <p class="text-muted-foreground max-w-xl text-lg text-pretty">{messages.home.hero}</p>
       </div>
-      <div class="flex flex-col gap-4">
-        <SponsorSlot slot="home" locale={locale} />
+      <div class="max-w-xl">
         <DropSuggest
           client:idle
           locale={locale}
@@ -84,69 +76,23 @@ const mostUsed = await Promise.all(homepageMostUsed().map((tool) => localizeTool
       </div>
     </section>
 
-    <section class="flex flex-col gap-6">
-      <div class="flex flex-col gap-1.5">
-        <h2 class="font-heading text-2xl font-medium tracking-tight">{messages.home.brasilFeatured}</h2>
-        <p class="text-muted-foreground max-w-2xl text-sm">{messages.home.brasilFeaturedLead}</p>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-2">
-        {
-          featuredBrasil.map((tool) => (
-            <ToolCard
-              tool={tool}
-              locale={locale}
-              shortcut={BRASIL_FEATURED_SHORT[tool.slug as keyof typeof BRASIL_FEATURED_SHORT]}
-              sectioned={false}
-            />
-          ))
-        }
-      </div>
-    </section>
+    <HomeMostUsed
+      client:idle
+      title={messages.home.mostUsed}
+      empty={messages.home.mostUsedEmpty}
+      tools={mostUsed}
+    />
 
-    <Separator />
-
-    <section class="flex flex-col gap-6">
-      <h2 class="font-heading text-2xl font-medium tracking-tight">{messages.home.mostUsed}</h2>
-      {
-        mostUsed.length === 0 ? (
-          <Empty>
-            <EmptyHeader>
-              <EmptyTitle>{messages.home.mostUsedEmpty}</EmptyTitle>
-            </EmptyHeader>
-          </Empty>
-        ) : (
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {mostUsed.map((tool) => (
-              <ToolCard tool={tool} locale={locale} sectioned={false} />
-            ))}
-          </div>
-        )
-      }
-    </section>
-
-    <section class="flex flex-col gap-6">
-      <div class="flex flex-col gap-1.5">
-        <h2 class="font-heading text-2xl font-medium tracking-tight">{messages.home.categories}</h2>
-        <p class="text-muted-foreground max-w-2xl text-sm">{messages.home.categoriesLead}</p>
-      </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          cats.map((category) => (
-            <a href={localizePath(`/${category.slug}`, locale)} class="block h-full">
-              <Card className="h-full transition-colors hover:bg-muted/50">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2.5">
-                    <CategoryIcon category={category.id} variant="well" />
-                    {category.label}
-                  </CardTitle>
-                  <CardDescription className="line-clamp-2">{category.description}</CardDescription>
-                </CardHeader>
-              </Card>
-            </a>
-          ))
-        }
-      </div>
-    </section>
+    <HomeCategoryBrowser
+      client:idle
+      heading={messages.home.categories}
+      empty={messages.category.empty}
+      categories={cats.map((category) => ({
+        id: category.id,
+        label: category.label,
+      }))}
+      tools={catalog}
+    />
 
     <RecentFiles
       client:idle

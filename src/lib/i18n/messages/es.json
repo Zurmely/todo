@@ -35,7 +35,7 @@
     "privacy": "Privacidad",
     "terms": "Términos",
     "about": "Acerca de",
-    "localNotice": "Los archivos y documentos generados quedan en este dispositivo."
+    "copyright": "© {year} {siteName}"
   },
   "home": {
     "title": "Herramientas en el navegador",
@@ -53,9 +53,6 @@
     "toolsCountOther": "{n} herramientas",
     "ctaSearch": "Buscar herramienta",
     "searchHint": "Prueba CPF, PIX, boleto o comprimir PDF",
-    "brasilFeatured": "Herramientas brasileñas",
-    "brasilFeaturedLead": "CPF, CNPJ, PIX y boleto en el navegador.",
-    "categoriesLead": "Elige un grupo o usa la búsqueda.",
     "catalogSizeOne": "1 herramienta en el sitio",
     "catalogSizeOther": "{n} herramientas en el sitio"
   },
@@ -96,9 +93,6 @@
     "tooLarge": "El archivo es demasiado grande para procesarlo en el navegador.",
     "invalidType": "Este tipo de archivo no se acepta aquí.",
     "readFailed": "No se pudo leer el archivo."
-  },
-  "offline": {
-    "ready": "Disponible sin conexión en las páginas ya visitadas."
   },
   "sponsors": {
     "home": "Patrocinadores",

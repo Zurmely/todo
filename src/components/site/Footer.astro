@@ -1,5 +1,5 @@
 ---
-import { defaultLocale, loadShared, localizePath, type Locale } from "@/lib/i18n";
+import { defaultLocale, interpolate, loadShared, localizePath, type Locale } from "@/lib/i18n";
 
 interface Props {
   locale?: Locale;
@@ -7,11 +7,15 @@ interface Props {
 
 const locale = Astro.props.locale ?? defaultLocale;
 const messages = await loadShared(locale);
+const copyright = interpolate(messages.footer.copyright, {
+  year: new Date().getFullYear(),
+  siteName: messages.siteName,
+});
 ---
 
 <footer class="border-border mt-8 border-t">
   <div class="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm sm:flex-row sm:items-center sm:justify-between">
-    <p>{messages.footer.localNotice}</p>
+    <p>{copyright}</p>
     <nav aria-label="Legal">
       <ul class="flex flex-wrap gap-4">
         <li>

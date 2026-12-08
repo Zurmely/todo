@@ -35,7 +35,7 @@
     "privacy": "Privacidade",
     "terms": "Termos",
     "about": "Sobre",
-    "localNotice": "Arquivos e documentos gerados ficam neste dispositivo."
+    "copyright": "© {year} {siteName}"
   },
   "home": {
     "title": "Ferramentas no navegador",
@@ -53,9 +53,6 @@
     "toolsCountOther": "{n} ferramentas",
     "ctaSearch": "Buscar ferramenta",
     "searchHint": "Experimente CPF, PIX, boleto ou comprimir PDF",
-    "brasilFeatured": "Ferramentas brasileiras",
-    "brasilFeaturedLead": "CPF, CNPJ, PIX e boleto no navegador.",
-    "categoriesLead": "Escolha um grupo ou use a busca.",
     "catalogSizeOne": "1 ferramenta no site",
     "catalogSizeOther": "{n} ferramentas no site"
   },
@@ -96,9 +93,6 @@
     "tooLarge": "Arquivo grande demais para processar neste navegador.",
     "invalidType": "Tipo de arquivo não aceito nesta ferramenta.",
     "readFailed": "Não foi possível ler o arquivo."
-  },
-  "offline": {
-    "ready": "Disponível offline nas páginas já visitadas."
   },
   "sponsors": {
     "home": "Patrocinadores",

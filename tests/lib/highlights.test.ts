@@ -4,7 +4,6 @@ import {
   BRASIL_FEATURED_SLUGS,
   brasilFeaturedTools,
   homepageMostUsed,
-  isBrasilFeatured,
 } from "@/lib/highlights";
 
 describe("homepage highlights", () => {
@@ -14,15 +13,17 @@ describe("homepage highlights", () => {
     expect(featured.every((tool) => tool.category === "brasil")).toBe(true);
   });
 
-  it("keeps Brasil hero tools out of the most-used strip", () => {
-    const mostUsed = homepageMostUsed(6);
-    expect(mostUsed.length).toBeLessThanOrEqual(6);
-    expect(mostUsed.some(isBrasilFeatured)).toBe(false);
+  it("puts popular Brasil tools in the most-used strip with more than six cards", () => {
+    const mostUsed = homepageMostUsed();
+    expect(mostUsed.length).toBeGreaterThan(6);
+    expect(mostUsed.map((tool) => tool.slug)).toEqual(
+      expect.arrayContaining([...BRASIL_FEATURED_SLUGS]),
+    );
   });
 
-  it("diversifies most-used tools by category first", () => {
-    const mostUsed = homepageMostUsed(6);
+  it("spreads most-used tools across categories", () => {
+    const mostUsed = homepageMostUsed();
     const categories = mostUsed.map((tool) => tool.category);
-    expect(new Set(categories).size).toBe(categories.length);
+    expect(new Set(categories).size).toBeGreaterThanOrEqual(10);
   });
 });

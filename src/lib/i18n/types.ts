@@ -39,7 +39,7 @@ export type SharedMessages = {
     privacy: string;
     terms: string;
     about: string;
-    localNotice: string;
+    copyright: string;
   };
   home: {
     title: string;
@@ -51,10 +51,7 @@ export type SharedMessages = {
     mostUsed: string;
     mostUsedEmpty: string;
     brasilShortcuts: string;
-    brasilFeatured: string;
-    brasilFeaturedLead: string;
     categories: string;
-    categoriesLead: string;
     catalogSizeOne: string;
     catalogSizeOther: string;
     recent: string;
@@ -100,9 +97,6 @@ export type SharedMessages = {
     tooLarge: string;
     invalidType: string;
     readFailed: string;
-  };
-  offline: {
-    ready: string;
   };
   sponsors: {
     home: string;
