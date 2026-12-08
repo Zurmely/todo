@@ -13,20 +13,24 @@ import type { ToolDefinition } from "@/tools/types";
 interface Props {
   tool: ToolDefinition;
   locale?: Locale;
+  /** Single column under sponsor on tool pages. */
+  variant?: "sidebar" | "inline";
 }
 
 const locale = Astro.props.locale ?? defaultLocale;
-const { tool } = Astro.props;
+const { tool, variant = "inline" } = Astro.props;
 const messages = await loadShared(locale);
 const copy = await loadToolCopy(locale, tool.category);
 const related = relatedTools(tool).map((entry) => localizeTool(entry, copy));
+const listClass =
+  variant === "sidebar" ? "flex flex-col gap-3" : "grid gap-3 sm:grid-cols-2";
 ---
 
 {
   related.length > 0 ? (
     <section class="flex flex-col gap-4">
       <h2 class="font-heading text-lg font-medium">{messages.tool.related}</h2>
-      <div class="grid gap-3 sm:grid-cols-2">
+      <div class={listClass}>
         {related.map((entry) => (
           <ToolCard tool={entry} locale={locale} copy={copy[entry.slug]} sectioned={false} />
         ))}
