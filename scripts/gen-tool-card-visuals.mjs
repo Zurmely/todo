@@ -13,6 +13,16 @@ import { icons } from "lucide-react";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
+/** Authoritative slug → Lucide icon (homepage / Brasil highlights). */
+const SLUG_MARK_OVERRIDES = {
+  "pix-payload-qr": "QrCode",
+  "boleto-linha-digitavel": "Receipt",
+  "gerador-cpf": "Fingerprint",
+  "gerador-cnpj": "Building2",
+  "validador-cpf": "ScanLine",
+  "validador-cnpj": "Landmark",
+};
+
 const MATEMATICA_MARKS = {
   "area-circulo": "circle",
   "area-quadrado": "square",
@@ -417,7 +427,9 @@ function generate() {
     if (category === "matematica") continue;
     const usedInCategory = new Set();
     for (const slug of slugs.sort()) {
-      const icon = pickIcon(slug, category, usedInCategory);
+      const icon =
+        SLUG_MARK_OVERRIDES[slug] ??
+        pickIcon(slug, category, usedInCategory);
       usedInCategory.add(icon);
       usedIcons.add(icon);
       marksBySlug[slug] = icon;

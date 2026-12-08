@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { HomeToolCard, type HomeCardTool } from "@/components/site/HomeToolCard";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { CategoryId } from "@/tools/types";
 
 export function HomeCategoryBrowser({
@@ -23,23 +23,28 @@ export function HomeCategoryBrowser({
   return (
     <section className="flex flex-col gap-6">
       <h2 className="font-heading text-2xl font-medium tracking-tight">{heading}</h2>
-      <ToggleGroup
-        type="single"
-        variant="outline"
-        size="sm"
+      <Tabs
         value={selected}
         onValueChange={(value) => {
           if (value) setSelected(value as CategoryId);
         }}
-        className="flex w-full flex-wrap justify-start"
-        spacing={2}
+        className="gap-6"
       >
-        {categories.map((category) => (
-          <ToggleGroupItem key={category.id} value={category.id} aria-label={category.label}>
-            {category.label}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+        <TabsList
+          variant="line"
+          className="h-auto w-full flex-wrap justify-start gap-x-1 gap-y-0.5 bg-transparent p-0"
+        >
+          {categories.map((category) => (
+            <TabsTrigger
+              key={category.id}
+              value={category.id}
+              className="flex-none px-3 py-2 after:bottom-0"
+            >
+              {category.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
       {visible.length === 0 ? (
         <Empty>
           <EmptyHeader>

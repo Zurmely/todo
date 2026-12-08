@@ -77,18 +77,21 @@ export function HomeMostUsed({
           </EmptyHeader>
         </Empty>
       ) : (
-        <div
-          ref={scrollerRef}
-          className="home-most-used-scroller cursor-grab active:cursor-grabbing"
-          onPointerDown={onPointerDown}
-        >
-          {tools.map((tool) => (
-            <HomeToolCard
-              key={`${tool.category}-${tool.slug}`}
-              tool={tool}
-              className="w-80 shrink-0 snap-start"
-            />
-          ))}
+        <div className="home-most-used-bleed">
+          <div
+            ref={scrollerRef}
+            className="home-most-used-scroller cursor-grab active:cursor-grabbing"
+            onPointerDown={onPointerDown}
+          >
+            {tools.map((tool) => (
+              <HomeToolCard
+                key={`${tool.category}-${tool.slug}`}
+                tool={tool}
+                layout="vertical"
+                className="w-44 shrink-0 snap-start sm:w-48"
+              />
+            ))}
+          </div>
         </div>
       )}
     </section>

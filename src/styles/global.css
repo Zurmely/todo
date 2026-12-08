@@ -171,6 +171,11 @@
     }
 }
 
+.home-most-used-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
 .home-most-used-scroller {
   display: flex;
   align-items: stretch;
@@ -179,15 +184,5 @@
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   padding-block: 0.25rem;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 1.5rem,
-    black calc(100% - 1.5rem),
-    transparent
-  );
-}
-
-[data-home-card] {
-  background-color: color-mix(in oklch, var(--category-accent) 20%, transparent) !important;
+  padding-inline: max(1rem, calc((100vw - min(100vw, 72rem)) / 2 + 1rem));
 }

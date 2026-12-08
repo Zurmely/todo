@@ -16,10 +16,15 @@ export type HomeCardTool = {
 export function HomeToolCard({
   tool,
   className,
+  layout = "horizontal",
 }: {
   tool: HomeCardTool;
   className?: string;
+  layout?: "horizontal" | "vertical";
 }) {
+  const isVertical = layout === "vertical";
+  const categoryVar = `var(--category-${tool.category})`;
+
   return (
     <a
       href={tool.href}
@@ -30,21 +35,47 @@ export function HomeToolCard({
       <Card
         data-home-card=""
         data-category={tool.category}
-        className="h-full min-h-[11.25rem] w-full overflow-visible bg-transparent py-6"
+        data-home-card-layout={layout}
+        className={cn(
+          "h-full w-full overflow-visible border-0 text-white shadow-none",
+          isVertical ? "min-h-[13.5rem] py-8" : "min-h-[11.25rem] py-6",
+        )}
         style={
           {
-            "--category-accent": `var(--category-${tool.category})`,
-            background: `color-mix(in oklch, var(--category-${tool.category}) 20%, transparent)`,
+            "--category-accent": categoryVar,
+            background: categoryVar,
           } as React.CSSProperties
         }
       >
-        <CardHeader className="gap-3">
-          <div className="flex items-start gap-3">
-            <ToolCardMark markId={tool.markId} categoryId={tool.category} />
-            <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <CardTitle className="text-pretty leading-snug">{tool.title}</CardTitle>
-              {tool.description ? (
-                <CardDescription className="line-clamp-3 leading-relaxed">
+        <CardHeader
+          className={cn(
+            "gap-3",
+            isVertical && "flex h-full flex-col items-center justify-center text-center",
+          )}
+        >
+          <div
+            className={cn(
+              "flex w-full",
+              isVertical ? "flex-col items-center gap-4" : "items-start gap-3",
+            )}
+          >
+            <ToolCardMark markId={tool.markId} categoryId={tool.category} onSolid />
+            <div
+              className={cn(
+                "flex min-w-0 flex-col",
+                isVertical ? "items-center gap-0" : "flex-1 gap-2",
+              )}
+            >
+              <CardTitle
+                className={cn(
+                  "text-pretty leading-snug text-white",
+                  isVertical ? "text-base font-semibold" : "leading-snug",
+                )}
+              >
+                {tool.title}
+              </CardTitle>
+              {!isVertical && tool.description ? (
+                <CardDescription className="line-clamp-3 leading-relaxed text-white/85">
                   {tool.description}
                 </CardDescription>
               ) : null}

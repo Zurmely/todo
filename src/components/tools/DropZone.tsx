@@ -65,9 +65,21 @@ export function DropZone({
     [accept, errorMessages, maxBytes, messages.files.invalidType, multiple, onFiles],
   );
 
+  const browseLabel = label ?? messages.files.drop;
+  const showHint = hint !== undefined ? Boolean(hint) : !compact;
+
   return (
     <Dropzone
       isDragging={dragging}
+      className={cn(compact && "cursor-pointer")}
+      onClick={
+        compact
+          ? (event) => {
+              if ((event.target as HTMLElement).closest("button")) return;
+              inputRef.current?.click();
+            }
+          : undefined
+      }
       onDragEnter={(event) => {
         event.preventDefault();
         setDragging(true);
@@ -87,18 +99,24 @@ export function DropZone({
       }}
     >
       <CardContent
-        className={cn("flex flex-col items-center", compact ? "gap-2 py-4" : "gap-3 py-8")}
+        className={cn("flex flex-col items-center", compact ? "gap-0 py-4" : "gap-3 py-8")}
       >
-        <Label className={compact ? "text-sm" : "text-base"}>{label ?? messages.files.drop}</Label>
-        <p className="text-muted-foreground text-sm">{hint ?? messages.files.orBrowse}</p>
-        <Button
-          type="button"
-          variant="outline"
-          size={compact ? "sm" : "default"}
-          onClick={() => inputRef.current?.click()}
-        >
-          {messages.files.browse}
-        </Button>
+        <Label className={cn("text-center text-pretty", compact ? "text-sm font-medium" : "text-base")}>
+          {browseLabel}
+        </Label>
+        {showHint ? (
+          <p className="text-muted-foreground text-sm">{hint ?? messages.files.orBrowse}</p>
+        ) : null}
+        {!compact ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="default"
+            onClick={() => inputRef.current?.click()}
+          >
+            {messages.files.browse}
+          </Button>
+        ) : null}
         <input
           ref={inputRef}
           type="file"
