@@ -84,6 +84,7 @@ import { BarcodeGenerator } from "./utilidades/barcode-generator";
 import { Ean13Barcode } from "./utilidades/ean-13-barcode";
 import { ElectricityCostCalculator } from "./utilidades/electricity-cost-calculator";
 import { LetrasPersonalizadas } from "./texto/letras-personalizadas";
+import { LineNumbers } from "./texto/line-numbers";
 import { LoanCalculator } from "./utilidades/loan-calculator";
 import { LogarithmCalculator } from "./utilidades/logarithm-calculator";
 import { MarkdownFormatter } from "./texto/markdown-formatter";
@@ -95,6 +96,7 @@ import { MeuSistemaOperacional } from "./utilidades/meu-sistema-operacional";
 import { ModuloCalculator } from "./utilidades/modulo-calculator";
 import { MortgageCalculator } from "./utilidades/mortgage-calculator";
 import { PercentageChange } from "./utilidades/percentage-change";
+import { ParagraphCounter } from "./texto/paragraph-counter";
 import { PomodoroTimer } from "./utilidades/pomodoro-timer";
 import { PrimeChecker } from "./utilidades/prime-checker";
 import { ProportionCalculator } from "./utilidades/proportion-calculator";
@@ -116,6 +118,7 @@ import { RoiCalculator } from "./utilidades/roi-calculator";
 import { RuleOf72 } from "./utilidades/rule-of-72";
 import { RunningPace } from "./utilidades/running-pace";
 import { SavingsGoal } from "./utilidades/savings-goal";
+import { SentenceCounter } from "./texto/sentence-counter";
 import { ShuffleLines } from "./texto/shuffle-lines";
 import { SimbolosParaCopiar } from "./texto/simbolos-para-copiar";
 import { SipCalculator } from "./utilidades/sip-calculator";
@@ -233,6 +236,7 @@ export const textoUtilidadesTools: ToolDefinition[] = [
   Ean13Barcode,
   ElectricityCostCalculator,
   LetrasPersonalizadas,
+  LineNumbers,
   LoanCalculator,
   LogarithmCalculator,
   MarkdownFormatter,
@@ -244,6 +248,7 @@ export const textoUtilidadesTools: ToolDefinition[] = [
   ModuloCalculator,
   MortgageCalculator,
   PercentageChange,
+  ParagraphCounter,
   PomodoroTimer,
   PrimeChecker,
   ProportionCalculator,
@@ -265,6 +270,7 @@ export const textoUtilidadesTools: ToolDefinition[] = [
   RuleOf72,
   RunningPace,
   SavingsGoal,
+  SentenceCounter,
   ShuffleLines,
   SimbolosParaCopiar,
   SipCalculator,
