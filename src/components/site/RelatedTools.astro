@@ -24,11 +24,11 @@ const related = relatedTools(tool).map((entry) => localizeTool(entry, copy));
 
 {
   related.length > 0 ? (
-    <section class="mt-10 space-y-4">
+    <section class="flex flex-col gap-4">
       <h2 class="font-heading text-lg font-medium">{messages.tool.related}</h2>
       <div class="grid gap-3 sm:grid-cols-2">
         {related.map((entry) => (
-          <ToolCard tool={entry} locale={locale} copy={copy[entry.slug]} />
+          <ToolCard tool={entry} locale={locale} copy={copy[entry.slug]} sectioned={false} />
         ))}
       </div>
     </section>
