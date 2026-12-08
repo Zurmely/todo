@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const linkedinPost1200627Tool = defineTool({
   slug: "linkedin-post-1200627",
   category: "social",
-  title: "LinkedIn Post (1200×627)",
-  description: "LinkedIn Post (1200×627): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: "Post LinkedIn 1200×627",
+  description: "Prepare imagem 1200×627 otimizada para posts no LinkedIn.",
+  keywords: ["redes","legenda","imagem","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

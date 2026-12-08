@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const removeSilenceTool = defineTool({
   slug: "remove-silence",
   category: "midia",
-  title: "Remove Silence",
-  description: "Remove Silence: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Remover silêncio",
+  description: "Detecte e corte trechos silenciosos no início, meio ou fim do áudio.",
+  keywords: ["áudio","vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

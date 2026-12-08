@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const compressVideoTool = defineTool({
   slug: "compress-video",
   category: "midia",
-  title: "Compress Video",
-  description: "Compress Video: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Comprimir vídeo",
+  description: "Reduza o tamanho do vídeo ajustando resolução e taxa de bits.",
+  keywords: ["áudio","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

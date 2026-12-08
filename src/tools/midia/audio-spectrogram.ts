@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const audioSpectrogramTool = defineTool({
   slug: "audio-spectrogram",
   category: "midia",
-  title: "Audio Spectrogram",
-  description: "Audio Spectrogram: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Espectrograma de áudio",
+  description: "Visualize o espectrograma do áudio para analisar frequências ao longo do tempo.",
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

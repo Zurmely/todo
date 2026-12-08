@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const randomBase64KeyGeneratorTool = defineTool({
   slug: "random-base64-key-generator",
   category: "seguranca",
-  title: "Random Base64 / Key Generator",
-  description: "Random Base64 / Key Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["seguranca", "ferramenta", "pt-BR"],
+  title: "Gerador de chave Base64",
+  description: "Gere chaves aleatórias em Base64 para APIs e segredos de teste.",
+  keywords: ["senha","hash","token","metadados","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

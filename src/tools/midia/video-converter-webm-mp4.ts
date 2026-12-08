@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const videoConverterWebmMp4Tool = defineTool({
   slug: "video-converter-webm-mp4",
   category: "midia",
-  title: "Video Converter (WebM / MP4)",
-  description: "Video Converter (WebM / MP4): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Converter vídeo WebM / MP4",
+  description: "Converta vídeo entre WebM e MP4 conforme o destino de publicação.",
+  keywords: ["áudio","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

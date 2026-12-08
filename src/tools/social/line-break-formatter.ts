@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const lineBreakFormatterTool = defineTool({
   slug: "line-break-formatter",
   category: "social",
-  title: "Line Break Formatter",
-  description: "Line Break Formatter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: "Formatar quebras de linha",
+  description: "Force quebras de linha em textos para plataformas que colapsam parágrafos.",
+  keywords: ["redes","post","legenda","imagem","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

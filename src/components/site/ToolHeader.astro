@@ -25,11 +25,4 @@ const category = getCategory(tool.category);
     {tool.fileInput ? <Badge variant="outline">Local</Badge> : null}
   </div>
   <p class="text-muted-foreground max-w-2xl text-base">{tool.description}</p>
-  {
-    tool.fileInput ? (
-      <p class="text-sm">{ptBR.processedInBrowser}</p>
-    ) : (
-      <p class="text-muted-foreground text-sm">{ptBR.localFirst}</p>
-    )
-  }
 </header>

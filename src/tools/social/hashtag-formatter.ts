@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const hashtagFormatterTool = defineTool({
   slug: "hashtag-formatter",
   category: "social",
-  title: "Hashtag Formatter",
-  description: "Hashtag Formatter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: "Formatar hashtags",
+  description: "Padronize listas de hashtags com espaços, vírgulas ou quebras de linha.",
+  keywords: ["redes","post","legenda","imagem","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

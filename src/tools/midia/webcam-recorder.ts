@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const webcamRecorderTool = defineTool({
   slug: "webcam-recorder",
   category: "midia",
-  title: "Webcam Recorder",
-  description: "Webcam Recorder: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Gravador de webcam",
+  description: "Capture vídeo pela webcam e salve o arquivo gravado.",
+  keywords: ["áudio","vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

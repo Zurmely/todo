@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const conversionRateCalculatorTool = defineTool({
   slug: "conversion-rate-calculator",
   category: "negocios",
-  title: "Conversion Rate Calculator",
-  description: "Conversion Rate Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Calculadora de taxa de conversão",
+  description: "Converta visitas em vendas calculando taxa de conversão e funil básico.",
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

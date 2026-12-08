@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const changeAudioSpeedTool = defineTool({
   slug: "change-audio-speed",
   category: "midia",
-  title: "Change Audio Speed",
-  description: "Change Audio Speed: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Velocidade do áudio",
+  description: "Altere a velocidade de reprodução do áudio mantendo o tom ou não.",
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

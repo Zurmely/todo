@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const ctrCalculatorTool = defineTool({
   slug: "ctr-calculator",
   category: "negocios",
-  title: "CTR Calculator",
-  description: "CTR Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Calculadora de CTR",
+  description: "Meça cliques sobre impressões para acompanhar CTR de campanhas.",
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

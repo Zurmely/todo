@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const tokenInspectorTool = defineTool({
   slug: "token-inspector",
   category: "seguranca",
-  title: "Token Inspector",
-  description: "Token Inspector: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["seguranca", "ferramenta", "pt-BR"],
+  title: "Inspetor de token",
+  description: "Decodifique JWT ou token opaco e veja cabeçalho, payload e expiração.",
+  keywords: ["senha","hash","chave","metadados","jwt","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

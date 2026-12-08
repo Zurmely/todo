@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const audioTrimmerTool = defineTool({
   slug: "audio-trimmer",
   category: "midia",
-  title: "Audio Trimmer",
-  description: "Audio Trimmer: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Cortar áudio",
+  description: "Recorte início e fim de um áudio e baixe só o trecho necessário.",
+  keywords: ["vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p1",
   dependsOn: [

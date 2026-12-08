@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const frequencySweepTool = defineTool({
   slug: "frequency-sweep",
   category: "midia",
-  title: "Frequency Sweep",
-  description: "Frequency Sweep: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Varredura de frequência",
+  description: "Reproduza varreduras de frequência para testar alto-falantes e equipamentos.",
+  keywords: ["áudio","vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

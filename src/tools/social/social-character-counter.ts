@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const socialCharacterCounterTool = defineTool({
   slug: "social-character-counter",
   category: "social",
-  title: "Social Character Counter",
-  description: "Social Character Counter: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: "Contador de caracteres",
+  description: "Conte caracteres, palavras e linhas para respeitar limites de cada rede.",
+  keywords: ["redes","post","legenda","imagem","pt-BR"],
   source: "jellykit",
   priority: "p1",
   dependsOn: [

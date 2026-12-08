@@ -79,7 +79,7 @@ export const categories: Category[] = [
     id: "seguranca",
     label: "Segurança",
     slug: "seguranca",
-    description: "Senhas e hashes gerados só neste navegador.",
+    description: "Senhas, tokens e hashes com parâmetros sob seu controle.",
   },
   {
     id: "midia",

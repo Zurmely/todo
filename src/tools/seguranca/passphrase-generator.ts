@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const passphraseGeneratorTool = defineTool({
   slug: "passphrase-generator",
   category: "seguranca",
-  title: "Passphrase Generator",
-  description: "Passphrase Generator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["seguranca", "ferramenta", "pt-BR"],
+  title: "Gerador de frase-senha",
+  description: "Gere frases-senha longas com palavras aleatórias fáceis de memorizar.",
+  keywords: ["hash","token","chave","metadados","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

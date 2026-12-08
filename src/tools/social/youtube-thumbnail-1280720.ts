@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const youtubeThumbnail1280720Tool = defineTool({
   slug: "youtube-thumbnail-1280720",
   category: "social",
-  title: "YouTube Thumbnail (1280×720)",
-  description: "YouTube Thumbnail (1280×720): processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: "Miniatura YouTube 1280×720",
+  description: "Dimensione miniatura 1280×720 para vídeos no YouTube.",
+  keywords: ["redes","post","legenda","imagem","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

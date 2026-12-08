@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const stereoMonoTool = defineTool({
   slug: "stereo-mono",
   category: "midia",
-  title: "Stereo ↔ Mono",
-  description: "Stereo ↔ Mono: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Estéreo e mono",
+  description: "Converta áudio estéreo em mono ou duplique mono em dois canais.",
+  keywords: ["áudio","vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

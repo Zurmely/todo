@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const cpmCalculatorTool = defineTool({
   slug: "cpm-calculator",
   category: "negocios",
-  title: "CPM Calculator",
-  description: "CPM Calculator: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["negocios", "ferramenta", "pt-BR"],
+  title: "Calculadora de CPM",
+  description: "Calcule CPM com base em impressões e valor gasto em mídia.",
+  keywords: ["empresa","vendas","documento","financeiro","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

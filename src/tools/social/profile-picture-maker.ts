@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const profilePictureMakerTool = defineTool({
   slug: "profile-picture-maker",
   category: "social",
-  title: "Profile Picture Maker",
-  description: "Profile Picture Maker: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["social", "ferramenta", "pt-BR"],
+  title: "Foto de perfil",
+  description: "Recorte e enquadre foto de perfil com moldura circular ou quadrada.",
+  keywords: ["redes","post","legenda","imagem","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [

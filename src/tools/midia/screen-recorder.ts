@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const screenRecorderTool = defineTool({
   slug: "screen-recorder",
   category: "midia",
-  title: "Screen Recorder",
-  description: "Screen Recorder: processamento 100% no navegador, sem enviar dados a servidores.",
-  keywords: ["midia", "ferramenta", "pt-BR"],
+  title: "Gravador de tela",
+  description: "Grave a tela ou uma janela e salve a captura em arquivo de vídeo.",
+  keywords: ["áudio","vídeo","converter","editar","exportar","pt-BR"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [
