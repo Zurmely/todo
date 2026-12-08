@@ -26,7 +26,8 @@ describe("tool registry", () => {
 
   it("looks up tools by category and slug", () => {
     expect(getTool("brasil", "missing")).toBeUndefined();
-    expect(toolsIn("brasil")).toEqual([]);
+    expect(toolsIn("brasil").length).toBeGreaterThan(0);
+    expect(getTool("brasil", "gerador-cpf")?.slug).toBe("gerador-cpf");
   });
 
   it("only allows CategoryId slugs in the public map", () => {
