@@ -409,7 +409,7 @@ function Workspace({
       if (kind === "images-to-pdf") {
         const jpeg = await canvasToJpegBytes(out);
         const pdf = embedJpegInPdf(out.width, out.height, jpeg, file?.name ?? "imagem");
-        return new Blob([pdf], { type: "application/pdf" });
+        return new Blob([pdf.buffer as ArrayBuffer], { type: "application/pdf" });
       }
       if (kind === "split") {
         const cols = 2;
@@ -519,7 +519,7 @@ function Workspace({
             kind.startsWith("batch-") ||
             kind === "format-pair") && (
             <>
-              <motionField label="Formato de saída">
+              <MotionField label="Formato de saída">
                 <Select value={format} onValueChange={(v) => setFormat(v as ImageOutputFormat)}>
                   <SelectTrigger>
                     <SelectValue />
@@ -530,8 +530,8 @@ function Workspace({
                     <SelectItem value="image/webp">WebP</SelectItem>
                   </SelectContent>
                 </Select>
-              </motionField>
-              <motionField label={`Qualidade (${quality})`}>
+              </MotionField>
+              <MotionField label={`Qualidade (${quality})`}>
                 <Slider
                   value={[quality]}
                   min={1}
@@ -539,8 +539,8 @@ function Workspace({
                   step={1}
                   onValueChange={([v]) => setQuality(v ?? quality)}
                 />
-              </motionField>
-              <motionField label="Máx. lado (px)">
+              </MotionField>
+              <MotionField label="Máx. lado (px)">
                 <Select value={maxDim} onValueChange={setMaxDim}>
                   <SelectTrigger>
                     <SelectValue />
@@ -553,41 +553,41 @@ function Workspace({
                     <SelectItem value="4096">4096</SelectItem>
                   </SelectContent>
                 </Select>
-              </motionField>
+              </MotionField>
             </>
           )}
 
           {(kind === "resize" || kind === "batch-resize") && (
             <>
-              <motionField label="Largura (px)">
+              <MotionField label="Largura (px)">
                 <Input value={width} onChange={(e) => setWidth(e.target.value)} inputMode="numeric" />
-              </motionField>
-              <motionField label="Altura (px)">
+              </MotionField>
+              <MotionField label="Altura (px)">
                 <Input value={height} onChange={(e) => setHeight(e.target.value)} inputMode="numeric" />
-              </motionField>
+              </MotionField>
             </>
           )}
 
           {(kind === "rotate" || kind === "batch-rotate") && (
-            <motionField label="Graus">
+            <MotionField label="Graus">
               <Input value={rotateDeg} onChange={(e) => setRotateDeg(e.target.value)} inputMode="numeric" />
-            </motionField>
+            </MotionField>
           )}
 
           {(kind === "watermark" || kind === "add-text-to-image") && (
-            <motionField label="Texto">
+            <MotionField label="Texto">
               <Input value={watermark} onChange={(e) => setWatermark(e.target.value)} />
-            </motionField>
+            </MotionField>
           )}
 
           {(kind === "screenshot-studio" || kind.startsWith("mockup-")) && (
             <>
-              <motionField label="Margem (px)">
+              <MotionField label="Margem (px)">
                 <Slider value={[padding]} min={8} max={120} onValueChange={([v]) => setPadding(v ?? padding)} />
-              </motionField>
-              <motionField label="Fundo">
+              </MotionField>
+              <MotionField label="Fundo">
                 <Input type="color" value={bg} onChange={(e) => setBg(e.target.value)} />
-              </motionField>
+              </MotionField>
             </>
           )}
 
@@ -598,18 +598,18 @@ function Workspace({
                 <TabsTrigger value="exportar">Exportar</TabsTrigger>
               </TabsList>
               <TabsContent value="ajustes" className="grid gap-4 sm:grid-cols-3">
-                <motionField label={`Brilho (${brightness}%)`}>
+                <MotionField label={`Brilho (${brightness}%)`}>
                   <Slider value={[brightness]} min={0} max={200} onValueChange={([v]) => setBrightness(v ?? 100)} />
-                </motionField>
-                <motionField label={`Contraste (${contrast}%)`}>
+                </MotionField>
+                <MotionField label={`Contraste (${contrast}%)`}>
                   <Slider value={[contrast]} min={0} max={200} onValueChange={([v]) => setContrast(v ?? 100)} />
-                </motionField>
-                <motionField label={`Saturação (${saturation}%)`}>
+                </MotionField>
+                <MotionField label={`Saturação (${saturation}%)`}>
                   <Slider value={[saturation]} min={0} max={200} onValueChange={([v]) => setSaturation(v ?? 100)} />
-                </motionField>
+                </MotionField>
               </TabsContent>
               <TabsContent value="exportar">
-                <motionField label="Formato">
+                <MotionField label="Formato">
                   <Select value={format} onValueChange={(v) => setFormat(v as ImageOutputFormat)}>
                     <SelectTrigger>
                       <SelectValue />
@@ -620,33 +620,33 @@ function Workspace({
                       <SelectItem value="image/webp">WebP</SelectItem>
                     </SelectContent>
                   </Select>
-                </motionField>
+                </MotionField>
               </TabsContent>
             </Tabs>
           )}
 
           {kind === "effect" && (
-            <motionField label={`Intensidade (${effectAmount})`}>
+            <MotionField label={`Intensidade (${effectAmount})`}>
               <Slider
                 value={[effectAmount]}
                 min={1}
                 max={100}
                 onValueChange={([v]) => setEffectAmount(v ?? effectAmount)}
               />
-            </motionField>
+            </MotionField>
           )}
 
           {(kind === "placeholder" || kind === "background") && (
             <>
-              <motionField label="Largura">
+              <MotionField label="Largura">
                 <Input value={placeholderW} onChange={(e) => setPlaceholderW(e.target.value)} />
-              </motionField>
-              <motionField label="Altura">
+              </MotionField>
+              <MotionField label="Altura">
                 <Input value={placeholderH} onChange={(e) => setPlaceholderH(e.target.value)} />
-              </motionField>
-              <motionField label="Texto">
+              </MotionField>
+              <MotionField label="Texto">
                 <Input value={placeholderText} onChange={(e) => setPlaceholderText(e.target.value)} />
-              </motionField>
+              </MotionField>
             </>
           )}
         </CardContent>
@@ -671,7 +671,7 @@ function Workspace({
   );
 }
 
-function motionField({
+function MotionField({
   label,
   children,
 }: {

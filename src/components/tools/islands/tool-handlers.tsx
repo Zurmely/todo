@@ -118,11 +118,11 @@ function StatsTool() {
 function CaseConverterTool() {
   const [mode, setMode] = useState<Parameters<typeof convertCase>[1]>("upper");
   return (
-    <motionCase mode={mode} setMode={setMode} />
+    <MotionCase mode={mode} setMode={setMode} />
   );
 }
 
-function motionCase({
+function MotionCase({
   mode,
   setMode,
 }: {
@@ -716,7 +716,7 @@ function NamesGeneratorTool() {
   const [out, setOut] = useState("");
   return (
     <div className="space-y-4">
-      <motionNamesControls count={count} setCount={setCount} onGen={() => setOut(randomBrazilianNames(count).join("\n"))} />
+      <MotionNamesControls count={count} setCount={setCount} onGen={() => setOut(randomBrazilianNames(count).join("\n"))} />
       {out ? (
         <ResultPanel title="Nomes fictícios">
           <pre className="text-sm">{out}</pre>
@@ -728,7 +728,7 @@ function NamesGeneratorTool() {
   );
 }
 
-function motionNamesControls({
+function MotionNamesControls({
   count,
   setCount,
   onGen,
@@ -872,8 +872,8 @@ function BmiTool() {
   const v = bmi(w, h);
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <motionField label="Peso (kg)" value={w} onChange={setW} />
-      <motionField label="Altura (m)" value={h} onChange={setH} step="0.01" />
+      <MotionField label="Peso (kg)" value={w} onChange={setW} />
+      <MotionField label="Altura (m)" value={h} onChange={setH} step="0.01" />
       <p className="sm:col-span-2">IMC: {v.toFixed(1)}</p>
     </div>
   );
@@ -894,7 +894,7 @@ function AverageTool() {
   );
 }
 
-function motionField({
+function MotionField({
   label,
   value,
   onChange,
@@ -955,7 +955,7 @@ function EmiTool() {
   const [months, setMonths] = useState(360);
   const emi = emiMonthly(p, rate, months);
   return (
-    <motionThree p={p} setP={setP} rate={rate} setRate={setRate} months={months} setMonths={setMonths} result={`Parcela: R$ ${emi.toFixed(2)}`} labels={["Valor financiado", "Taxa % a.a.", "Meses"]} />
+    <MotionThree p={p} setP={setP} rate={rate} setRate={setRate} months={months} setMonths={setMonths} result={`Parcela: R$ ${emi.toFixed(2)}`} labels={["Valor financiado", "Taxa % a.a.", "Meses"]} />
   );
 }
 
@@ -980,11 +980,11 @@ function GcdLcmTool() {
   const [a, setA] = useState(12);
   const [b, setB] = useState(18);
   return (
-    <motionThree p={a} setP={setA} rate={b} setRate={setB} months={0} setMonths={() => {}} result={`MDC: ${gcd(a, b)} · MMC: ${lcm(a, b)}`} labels={["a", "b", ""]} hideThird />
+    <MotionThree p={a} setP={setA} rate={b} setRate={setB} months={0} setMonths={() => {}} result={`MDC: ${gcd(a, b)} · MMC: ${lcm(a, b)}`} labels={["a", "b", ""]} hideThird />
   );
 }
 
-function motionThree({
+function MotionThree({
   p,
   setP,
   rate,
@@ -1007,9 +1007,9 @@ function motionThree({
 }) {
   return (
     <div className="grid gap-4 sm:grid-cols-3">
-      <motionField label={labels[0]!} value={p} onChange={setP} />
-      <motionField label={labels[1]!} value={rate} onChange={setRate} />
-      {!hideThird ? <motionField label={labels[2]!} value={months} onChange={setMonths} /> : null}
+      <MotionField label={labels[0]!} value={p} onChange={setP} />
+      <MotionField label={labels[1]!} value={rate} onChange={setRate} />
+      {!hideThird ? <MotionField label={labels[2]!} value={months} onChange={setMonths} /> : null}
       <p className="sm:col-span-3 text-sm">{result}</p>
     </div>
   );
@@ -1058,9 +1058,9 @@ function CagrTool() {
   const rate = cagr(begin, end, years);
   return (
     <div className="grid gap-4 sm:grid-cols-3">
-      <motionField label="Valor inicial" value={begin} onChange={setBegin} />
-      <motionField label="Valor final" value={end} onChange={setEnd} />
-      <motionField label="Anos" value={years} onChange={setYears} />
+      <MotionField label="Valor inicial" value={begin} onChange={setBegin} />
+      <MotionField label="Valor final" value={end} onChange={setEnd} />
+      <MotionField label="Anos" value={years} onChange={setYears} />
       <p className="sm:col-span-3 text-sm">CAGR: {rate.toFixed(2)}% a.a.</p>
     </div>
   );
@@ -1075,9 +1075,9 @@ function TdeeTool() {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-3">
-        <motionField label="Peso (kg)" value={w} onChange={setW} />
-        <motionField label="Altura (cm)" value={h} onChange={setH} />
-        <motionField label="Idade" value={age} onChange={setAge} />
+        <MotionField label="Peso (kg)" value={w} onChange={setW} />
+        <MotionField label="Altura (cm)" value={h} onChange={setH} />
+        <MotionField label="Idade" value={age} onChange={setAge} />
       </div>
       <label className="flex items-center gap-2 text-sm">
         <Checkbox checked={male} onCheckedChange={(v) => setMale(v === true)} />
@@ -1150,10 +1150,10 @@ function FractionTool() {
   const line = addFractions(a, b, c, d);
   return (
     <div className="grid gap-4 sm:grid-cols-4">
-      <motionField label="a" value={a} onChange={setA} />
-      <motionField label="b" value={b} onChange={setB} />
-      <motionField label="c" value={c} onChange={setC} />
-      <motionField label="d" value={d} onChange={setD} />
+      <MotionField label="a" value={a} onChange={setA} />
+      <MotionField label="b" value={b} onChange={setB} />
+      <MotionField label="c" value={c} onChange={setC} />
+      <MotionField label="d" value={d} onChange={setD} />
       <p className="sm:col-span-4">
         {a}/{b} + {c}/{d} = {line}
       </p>
@@ -1166,7 +1166,7 @@ function FreelanceTool() {
   const [hours, setHours] = useState(128);
   const h = freelanceHourly(target, hours);
   return (
-    <motionThree
+    <MotionThree
       p={target}
       setP={setTarget}
       rate={hours}
@@ -1186,7 +1186,7 @@ function FuelCostTool() {
   const [price, setPrice] = useState(6);
   const cost = fuelCostBrl(km, cons, price);
   return (
-    <motionThree
+    <MotionThree
       p={km}
       setP={setKm}
       rate={cons}
@@ -1204,7 +1204,7 @@ function InflationTool() {
   const [pct, setPct] = useState(10);
   const v = inflationAdjusted(amount, pct);
   return (
-    <motionThree
+    <MotionThree
       p={amount}
       setP={setAmount}
       rate={pct}
@@ -1254,7 +1254,7 @@ function ElectricityTool() {
   const [rate, setRate] = useState(0.85);
   const cost = electricityCostKwh(kwh, rate);
   return (
-    <motionThree
+    <MotionThree
       p={kwh}
       setP={setKwh}
       rate={rate}
