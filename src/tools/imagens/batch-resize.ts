@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const batchResize = defineImagensTool({
   slug: "batch-resize",
   title: "Batch Resize",
-  description: "Batch Resize no navegador. Nada é enviado a um servidor.",
+  description: "Redimensione dezenas de arquivos para as mesmas dimensões.",
   priority: "p1",
   featured: true,
   fileInput: true,
-  keywords: ["batch", "resize"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["batch resize"],
   kind: "batch-resize",
   island: () => import("../../components/tools/imagens/BatchResize.tsx"),

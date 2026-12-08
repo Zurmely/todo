@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const FileTypeDetector = defineTool({
   slug: "file-type-detector",
   category: "arquivos",
-  title: "File Type Detector",
-  description: "File Type Detector no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["file","type","detector"],
+  title: "Detector de tipo",
+  description: "Identifica o formato real pelo conteúdo, não só pela extensão.",
+  keywords: ["mime","assinatura","extensão","formato"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 const tools = [
   ["pdf-compress", "Comprimir PDF", "P0 Launch", "Reduce o tamanho do PDF rasterizando páginas no navegador."],
-  ["pdf-merge", "Unir PDF", "P0 Launch", "Junta vários arquivos PDF em um só, sem enviar nada ao servidor."],
+  ["pdf-merge", "Unir PDF", "P0 Launch", "Junta vários arquivos PDF na ordem que você definir."],
   ["pdf-editor", "Editor de PDF", "P0 Launch", "Organize páginas, adicione texto, imagens e tarjas pretas localmente."],
   ["pdf-studio", "PDF Studio", "P0 Launch", "Organize, anote, assine e marque d'água em um único espaço de trabalho."],
   ["pdf-unlock", "Desbloquear PDF", "P0 Launch", "Remove a senha de abertura quando você conhece a senha atual."],
@@ -96,7 +96,7 @@ export const ${slug.replace(/-/g, "_")} = defineTool({
   slug: "${slug}",
   category: "pdf",
   title: "${title}",
-  description: "${description} Nada sai do seu dispositivo.",
+  description: "${description}",
   keywords: ["pdf", "${slug.replace("pdf-", "").replace(/-/g, " ")}"],
   source: "jellykit",
   priority: "${priorityMap[priorityLabel]}",

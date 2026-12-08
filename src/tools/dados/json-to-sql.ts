@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const JsonToSql = defineTool({
   slug: "json-to-sql",
   category: "dados",
-  title: "JSON to SQL INSERT",
-  description: "JSON to SQL INSERT no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["json","to","sql"],
+  title: "JSON para SQL INSERT",
+  description: "Cria INSERTs SQL a partir de objetos ou arrays JSON.",
+  keywords: ["sql","tabela","exportar"],
   source: "jellykit",
   priority: "p2",
   dependsOn: ["Foundation: Astro + TypeScript + Tailwind no Cloudflare Pages","Foundation: Design system","Foundation: shadcn/ui no Astro + React islands","Foundation: Primitivos shadcn (Button, Input, Textarea, Select, Dialog, Tabs, Card, Dropzone)","Foundation: i18n pt-BR","Platform: App shell","Platform: Tool registry","Platform: Template de página de ferramenta","Platform: Busca de ferramentas","Categoria: Dados"],

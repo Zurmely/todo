@@ -100,7 +100,7 @@ for (const row of inventory) {
   const fileInput = needsFile ? "\n  fileInput: true," : "";
   const depends = [...dependsOnBase, `Categoria: ${row.Category}`];
   if (needsFile) depends.push("Platform: Helpers de arquivo no cliente");
-  const desc = `${titlePt(row.Name)} no navegador. Seus arquivos não são enviados a um servidor.`;
+  const desc = `Use ${titlePt(row.Name)} com resultado imediato no painel abaixo.`;
   const registry = `import { defineTool } from "../define";
 
 export const ${constName} = defineTool({

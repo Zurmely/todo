@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const sepiaFilter = defineImagensTool({
   slug: "sepia-filter",
   title: "Sepia Filter",
-  description: "Sepia Filter no navegador. Nada é enviado a um servidor.",
+  description: "Tom sépia clássico para fotos com clima retrô.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["sepia", "filter"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["sepia filter"],
   kind: "effect",
   effect: "sepia",

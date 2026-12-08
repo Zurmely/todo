@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const imageViewer = defineImagensTool({
   slug: "image-viewer",
   title: "Image Viewer",
-  description: "Image Viewer no navegador. Nada é enviado a um servidor.",
+  description: "Abra e amplie imagens com zoom e fundo configurável.",
   priority: "p1",
   featured: true,
   fileInput: true,
-  keywords: ["image", "viewer"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["image viewer"],
   kind: "viewer",
   island: () => import("../../components/tools/imagens/ImageViewer.tsx"),

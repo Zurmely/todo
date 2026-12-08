@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const hueShift = defineImagensTool({
   slug: "hue-shift",
   title: "Hue Shift",
-  description: "Hue Shift no navegador. Nada é enviado a um servidor.",
+  description: "Ajuste matiz, saturação, brilho e correção gama.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["hue", "shift"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["hue shift"],
   kind: "transform",
   effect: "gamma",

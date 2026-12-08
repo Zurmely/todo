@@ -4,9 +4,9 @@ import { PDF_DEPENDS_ON } from "@/lib/pdf/constants";
 export const pdf_flatten = defineTool({
   slug: "pdf-flatten",
   category: "pdf",
-  title: "Achatar formulário PDF",
-  description: "Transforma campos preenchidos em conteúdo fixo. Nada sai do seu dispositivo.",
-  keywords: ["pdf", "flatten"],
+  title: "Achatar formulário",
+  description: "Converte campos preenchíveis em conteúdo fixo não editável.",
+  keywords: ["campos","fixo","ferramenta"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [...PDF_DEPENDS_ON],

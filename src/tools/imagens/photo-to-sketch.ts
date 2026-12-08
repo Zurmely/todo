@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const photoToSketch = defineImagensTool({
   slug: "photo-to-sketch",
   title: "Photo To Sketch",
-  description: "Photo To Sketch no navegador. Nada é enviado a um servidor.",
+  description: "Simula desenho a lápis a partir da foto.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["photo", "to", "sketch"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["photo to sketch"],
   kind: "effect",
   effect: "sketch",

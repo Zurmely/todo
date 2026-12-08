@@ -4,9 +4,9 @@ import { PDF_DEPENDS_ON } from "@/lib/pdf/constants";
 export const pdf_n_up = defineTool({
   slug: "pdf-n-up",
   category: "pdf",
-  title: "N-up (folhas por página)",
-  description: "Coloca várias páginas na mesma folha. Nada sai do seu dispositivo.",
-  keywords: ["pdf", "n up"],
+  title: "Várias páginas por folha",
+  description: "Imprime várias páginas do PDF na mesma folha (N-up).",
+  keywords: ["n-up","impressão","grade","economia"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [...PDF_DEPENDS_ON],

@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvToSql = defineTool({
   slug: "csv-to-sql",
   category: "dados",
-  title: "CSV to SQL INSERT",
-  description: "CSV to SQL INSERT no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","to","sql"],
+  title: "CSV para SQL INSERT",
+  description: "Gera comandos INSERT a partir das linhas importadas.",
+  keywords: ["sql","banco","exportar"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

@@ -3,9 +3,9 @@ import { defineTool } from "../define";
 export const CsvDelimiterConverter = defineTool({
   slug: "csv-delimiter-converter",
   category: "dados",
-  title: "CSV Delimiter Converter",
-  description: "CSV Delimiter Converter no navegador. Seus arquivos não são enviados a um servidor.",
-  keywords: ["csv","delimiter","converter"],
+  title: "Converter delimitador CSV",
+  description: "Troca vírgula, ponto e vírgula ou tabulação conforme o destino.",
+  keywords: ["vírgula","tab","separador"],
   source: "jellykit",
   priority: "p2",
   fileInput: true,

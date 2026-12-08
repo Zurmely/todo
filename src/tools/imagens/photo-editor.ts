@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const photoEditor = defineImagensTool({
   slug: "photo-editor",
   title: "Editor de fotos",
-  description: "Editor de fotos no navegador. Nada é enviado a um servidor.",
+  description: "Corte, gire, filtre e exporte fotos em um editor integrado.",
   priority: "p0",
   featured: true,
   fileInput: true,
-  keywords: ["photo", "editor"],
+  keywords: ["imagem","editar","exportar"],
   aliases: ["editor de fotos"],
   kind: "photo-editor",
   island: () => import("../../components/tools/imagens/PhotoEditor.tsx"),

@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const colorExtractor = defineImagensTool({
   slug: "color-extractor",
   title: "Color Extractor",
-  description: "Color Extractor no navegador. Nada é enviado a um servidor.",
+  description: "Extraia cores dominantes para montar paletas de design.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["color", "extractor"],
+  keywords: ["paleta","cores","extração","design"],
   aliases: ["color extractor"],
   kind: "palette",
   island: () => import("../../components/tools/imagens/ColorExtractor.tsx"),

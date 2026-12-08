@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const vignetteEffect = defineImagensTool({
   slug: "vignette-effect",
   title: "Vignette Effect",
-  description: "Vignette Effect no navegador. Nada é enviado a um servidor.",
+  description: "Escurece bordas para foco no centro.",
   priority: "p2",
   featured: false,
   fileInput: true,
-  keywords: ["vignette", "effect"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["vignette effect"],
   kind: "effect",
   effect: "vignette",

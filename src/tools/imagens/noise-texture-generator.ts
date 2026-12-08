@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const noiseTextureGenerator = defineImagensTool({
   slug: "noise-texture-generator",
   title: "Noise Texture Generator",
-  description: "Noise Texture Generator no navegador. Nada é enviado a um servidor.",
+  description: "Gere textura de ruído para fundos e máscaras.",
   priority: "p2",
   featured: false,
   fileInput: false,
-  keywords: ["noise", "texture", "generator"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["noise texture generator"],
   kind: "noise-texture",
   island: () => import("../../components/tools/imagens/NoiseTextureGenerator.tsx"),

@@ -3,11 +3,11 @@ import { defineImagensTool } from "./define";
 export const batchCompress = defineImagensTool({
   slug: "batch-compress",
   title: "Batch Compress",
-  description: "Batch Compress no navegador. Nada é enviado a um servidor.",
+  description: "Comprima várias imagens com as mesmas configurações de uma vez.",
   priority: "p1",
   featured: true,
   fileInput: true,
-  keywords: ["batch", "compress"],
+  keywords: ["imagem","editar","exportar","foto"],
   aliases: ["batch compress"],
   kind: "batch-compress",
   island: () => import("../../components/tools/imagens/BatchCompress.tsx"),

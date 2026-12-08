@@ -4,9 +4,9 @@ import { PDF_DEPENDS_ON } from "@/lib/pdf/constants";
 export const pdf_color_space = defineTool({
   slug: "pdf-color-space",
   category: "pdf",
-  title: "Inspetor de espaço de cor",
-  description: "Resumo de objetos de cor detectados no PDF. Nada sai do seu dispositivo.",
-  keywords: ["pdf", "color space"],
+  title: "Espaço de cor",
+  description: "Resume objetos e perfis de cor usados no arquivo.",
+  keywords: ["cor","cmyk","rgb","perfil"],
   source: "jellykit",
   priority: "p2",
   dependsOn: [...PDF_DEPENDS_ON],
