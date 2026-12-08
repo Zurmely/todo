@@ -4,9 +4,8 @@ export const tool_validador_cnh = defineTool({
   slug: "validador-cnh",
   category: "brasil",
   title: "Validador de CNH",
-  description:
-    "Validador de CNH no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Valide estrutura e checksum de número de CNH.",
+  keywords: ["cnh","validar","habilitação","checksum"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

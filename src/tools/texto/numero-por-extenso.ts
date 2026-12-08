@@ -6,7 +6,7 @@ export const NumeroPorExtenso: ToolDefinition = defineTool({
   slug: "numero-por-extenso",
   category: "texto",
   title: "Número por extenso",
-  description: "Escreva números inteiros em português (até 999.999) no cliente.",
+  description: "Escreva números inteiros em português até 999.999.",
   keywords: ["extenso","número","português"],
   source: "4devs",
   priority: "p1",

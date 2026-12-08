@@ -6,7 +6,7 @@ export const PrimeChecker: ToolDefinition = defineTool({
   slug: "prime-checker",
   category: "utilidades",
   title: "Número primo?",
-  description: "Verifique se um inteiro é primo. Processamento 100% no navegador.",
+  description: "Verifique se um inteiro é primo.",
   keywords: ["primo","matemática"],
   source: "jellykit",
   priority: "p2",

@@ -4,9 +4,8 @@ export const tool_area_pentagono = defineTool({
   slug: "area-pentagono",
   category: "matematica",
   title: "Área do pentágono",
-  description:
-    "Área do pentágono calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area pentagono"],
+  description: "Área de pentágono regular a partir do lado informado.",
+  keywords: ["pentágono","área","polígono","geometria"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

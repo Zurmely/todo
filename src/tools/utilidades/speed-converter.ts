@@ -6,7 +6,7 @@ export const SpeedConverter: ToolDefinition = defineTool({
   slug: "speed-converter",
   category: "utilidades",
   title: "Conversor de velocidade",
-  description: "km/h, m/s e mph localmente. Processamento 100% no navegador.",
+  description: "km/h, m/s e mph localmente.",
   keywords: ["velocidade","converter"],
   source: "jellykit",
   priority: "p2",

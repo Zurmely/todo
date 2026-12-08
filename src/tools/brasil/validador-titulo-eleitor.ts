@@ -4,9 +4,8 @@ export const tool_validador_titulo_eleitor = defineTool({
   slug: "validador-titulo-eleitor",
   category: "brasil",
   title: "Validador de Título de Eleitor",
-  description:
-    "Validador de Título de Eleitor no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Valide título de eleitor pelo checksum local.",
+  keywords: ["título de eleitor","validar","eleição","checksum"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

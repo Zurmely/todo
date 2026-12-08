@@ -4,9 +4,8 @@ export const tool_gerador_cartao_credito = defineTool({
   slug: "gerador-cartao-credito",
   category: "brasil",
   title: "Gerador de cartão de crédito",
-  description:
-    "Gerador de cartão de crédito no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere números de cartão de teste (Luhn) para gateways e checkout.",
+  keywords: ["cartão","luhn","teste","pagamento","checkout"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

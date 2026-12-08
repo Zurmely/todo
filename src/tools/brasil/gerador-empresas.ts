@@ -4,9 +4,8 @@ export const tool_gerador_empresas = defineTool({
   slug: "gerador-empresas",
   category: "brasil",
   title: "Gerador de empresas",
-  description:
-    "Gerador de empresas no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Monte perfis de empresa (razão, CNPJ e IE) para cenários de teste integrados.",
+  keywords: ["empresa","razão social","cnpj","massa de dados","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

@@ -4,9 +4,8 @@ export const tool_validador_rg = defineTool({
   slug: "validador-rg",
   category: "brasil",
   title: "Validador de RG",
-  description:
-    "Validador de RG no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Verifique formato e checksum de RG informado.",
+  keywords: ["rg","validar","identidade","checksum"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

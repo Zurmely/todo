@@ -4,9 +4,8 @@ export const tool_validador_cartao_credito = defineTool({
   slug: "validador-cartao-credito",
   category: "brasil",
   title: "Validador de cartão de crédito",
-  description:
-    "Validador de cartão de crédito no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Verifique número de cartão pelo algoritmo de Luhn.",
+  keywords: ["cartão","luhn","validar","pagamento","bandeira"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

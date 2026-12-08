@@ -4,9 +4,8 @@ export const tool_area_elipse = defineTool({
   slug: "area-elipse",
   category: "matematica",
   title: "Área da elipse",
-  description:
-    "Área da elipse calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area elipse"],
+  description: "Obtenha a área da elipse a partir dos semi-eixos maior e menor.",
+  keywords: ["elipse","área","semi-eixo","geometria"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

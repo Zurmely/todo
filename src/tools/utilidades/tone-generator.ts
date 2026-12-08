@@ -6,7 +6,7 @@ export const ToneGenerator: ToolDefinition = defineTool({
   slug: "tone-generator",
   category: "utilidades",
   title: "Gerador de tom",
-  description: "Onda senoidal audível no navegador. Processamento 100% no navegador.",
+  description: "Onda senoidal audível no navegador.",
   keywords: ["tom","frequência"],
   source: "jellykit",
   priority: "p2",

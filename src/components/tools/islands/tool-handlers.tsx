@@ -722,7 +722,7 @@ function NamesGeneratorTool() {
       {out ? (
         <ResultPanel title="Nomes fictícios">
           <pre className="text-sm">{out}</pre>
-          <p className="text-muted-foreground text-xs">Dados fictícios para testes. Não representam pessoas reais.</p>
+          <p className="text-muted-foreground text-xs">Dados fictícios para teste de software.</p>
           <CopyButton text={out} />
         </ResultPanel>
       ) : null}

@@ -6,7 +6,7 @@ export const MarkdownToHtml: ToolDefinition = defineTool({
   slug: "markdown-to-html",
   category: "texto",
   title: "Markdown para HTML",
-  description: "Converta Markdown em HTML seguro para visualização local. Processamento 100% no navegador.",
+  description: "Converta Markdown em HTML seguro para visualização local.",
   keywords: ["markdown","html"],
   source: "jellykit",
   priority: "p2",

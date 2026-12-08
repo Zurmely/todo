@@ -6,7 +6,7 @@ export const ResolutionCalculator: ToolDefinition = defineTool({
   slug: "resolution-calculator",
   category: "utilidades",
   title: "Calculadora de resolução",
-  description: "Megapixels e proporção largura × altura. Processamento 100% no navegador.",
+  description: "Megapixels e proporção largura × altura.",
   keywords: ["resolução","megapixel"],
   source: "jellykit",
   priority: "p2",

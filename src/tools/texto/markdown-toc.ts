@@ -6,7 +6,7 @@ export const MarkdownToc: ToolDefinition = defineTool({
   slug: "markdown-toc",
   category: "texto",
   title: "Sumário Markdown",
-  description: "Gere índice (TOC) a partir de títulos Markdown. Processamento 100% no navegador.",
+  description: "Gere índice (TOC) a partir de títulos Markdown.",
   keywords: ["markdown","sumário","toc"],
   source: "jellykit",
   priority: "p2",

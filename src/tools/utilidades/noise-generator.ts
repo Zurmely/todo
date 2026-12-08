@@ -6,7 +6,7 @@ export const NoiseGenerator: ToolDefinition = defineTool({
   slug: "noise-generator",
   category: "utilidades",
   title: "Ruído branco / rosa / marrom",
-  description: "Ruído gerado localmente via Web Audio. Processamento 100% no navegador.",
+  description: "Ruído gerado localmente via Web Audio.",
   keywords: ["ruído","audio"],
   source: "jellykit",
   priority: "p2",

@@ -6,7 +6,7 @@ export const SmallCapsText: ToolDefinition = defineTool({
   slug: "small-caps-text",
   category: "texto",
   title: "Texto em small caps",
-  description: "Aproxime small caps com letras unicode. Processamento 100% no navegador.",
+  description: "Aproxime small caps com letras unicode.",
   keywords: ["small caps","unicode"],
   source: "jellykit",
   priority: "p2",

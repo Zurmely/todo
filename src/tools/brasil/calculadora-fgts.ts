@@ -4,9 +4,8 @@ export const tool_calculadora_fgts = defineTool({
   slug: "calculadora-fgts",
   category: "brasil",
   title: "Calculadora FGTS",
-  description:
-    "Calculadora FGTS no navegador, sem enviar dados a um servidor.",
-  keywords: ["calculadora", "brasil", "calculadora"],
+  description: "Projete saldo e depósitos de FGTS com base no salário e tempo de serviço.",
+  keywords: ["fgts","salário","depósito","trabalhista","rh"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

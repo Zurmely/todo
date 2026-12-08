@@ -4,9 +4,8 @@ export const tool_simples_nacional = defineTool({
   slug: "simples-nacional",
   category: "brasil",
   title: "Simples Nacional (estimativa)",
-  description:
-    "Simples Nacional (estimativa) no navegador, sem enviar dados a um servidor.",
-  keywords: ["simples", "brasil", "simples"],
+  description: "Estime alíquota do Simples Nacional por faixa de receita bruta anual.",
+  keywords: ["simples nacional","das","alíquota","mei","fiscal"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

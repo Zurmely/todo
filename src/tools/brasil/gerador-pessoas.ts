@@ -4,9 +4,8 @@ export const tool_gerador_pessoas = defineTool({
   slug: "gerador-pessoas",
   category: "brasil",
   title: "Gerador de pessoas",
-  description:
-    "Gerador de pessoas no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Monte perfis de pessoa (nome, documentos e endereço) para massa de testes.",
+  keywords: ["pessoa","cadastro","massa de dados","cpf","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

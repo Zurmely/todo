@@ -4,9 +4,8 @@ export const tool_mdc = defineTool({
   slug: "mdc",
   category: "matematica",
   title: "MDC",
-  description:
-    "MDC calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "mdc"],
+  description: "Máximo divisor comum (MDC) de dois ou mais inteiros.",
+  keywords: ["mmc","divisor comum","aritmética"],
   source: "4devs",
   priority: "p1",
   dependsOn: [

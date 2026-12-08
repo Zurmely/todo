@@ -4,9 +4,8 @@ export const tool_consulta_numero_banco = defineTool({
   slug: "consulta-numero-banco",
   category: "brasil",
   title: "Consulta número do banco",
-  description:
-    "Consulta número do banco no navegador, sem enviar dados a um servidor.",
-  keywords: ["consulta", "brasil", "consulta"],
+  description: "Identifique o banco pelo código COMPE ou ISPB em tabela local.",
+  keywords: ["banco","compe","ispb","código","febraban"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

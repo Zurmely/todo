@@ -6,7 +6,7 @@ export const RatioCalculator: ToolDefinition = defineTool({
   slug: "ratio-calculator",
   category: "utilidades",
   title: "Razão entre números",
-  description: "Simplifique e compare razões a:b. Processamento 100% no navegador.",
+  description: "Simplifique e compare razões a:b.",
   keywords: ["razão","proporção"],
   source: "jellykit",
   priority: "p2",

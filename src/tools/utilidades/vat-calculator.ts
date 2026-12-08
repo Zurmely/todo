@@ -6,7 +6,7 @@ export const VatCalculator: ToolDefinition = defineTool({
   slug: "vat-calculator",
   category: "utilidades",
   title: "Imposto sobre valor",
-  description: "Acrescente ou remova percentual de imposto. Processamento 100% no navegador.",
+  description: "Acrescente ou remova percentual de imposto.",
   keywords: ["imposto","iva"],
   source: "jellykit",
   priority: "p2",

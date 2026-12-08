@@ -6,7 +6,7 @@ export const MeuIp: ToolDefinition = defineTool({
   slug: "meu-ip",
   category: "utilidades",
   title: "Meu IP (local)",
-  description: "Informações de rede locais; sem envio a servidores. Processamento 100% no navegador.",
+  description: "Veja dados de rede disponíveis neste navegador (interface e IP local quando exposto).",
   keywords: ["ip","rede"],
   source: "4devs",
   priority: "p2",

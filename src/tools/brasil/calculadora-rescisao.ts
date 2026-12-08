@@ -4,9 +4,8 @@ export const tool_calculadora_rescisao = defineTool({
   slug: "calculadora-rescisao",
   category: "brasil",
   title: "Calculadora de rescisão de contrato",
-  description:
-    "Calculadora de rescisão de contrato no navegador, sem enviar dados a um servidor.",
-  keywords: ["calculadora", "brasil", "calculadora"],
+  description: "Calcule verbas de rescisão CLT com base em salário, tempo e motivo.",
+  keywords: ["rescisão","demissão","clt","verbas","rh"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

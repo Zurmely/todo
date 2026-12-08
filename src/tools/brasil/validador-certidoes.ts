@@ -4,9 +4,8 @@ export const tool_validador_certidoes = defineTool({
   slug: "validador-certidoes",
   category: "brasil",
   title: "Validador de certidões",
-  description:
-    "Validador de certidões no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Verifique checksum de certidões civis informadas.",
+  keywords: ["certidão","validar","civil","checksum"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

@@ -4,9 +4,8 @@ export const tool_consulta_cep = defineTool({
   slug: "consulta-cep",
   category: "brasil",
   title: "Consulta CEP (mock + formatação)",
-  description:
-    "Consulta CEP (mock + formatação) no navegador, sem enviar dados a um servidor.",
-  keywords: ["consulta", "brasil", "consulta"],
+  description: "Formate CEP e consulte endereço de demonstração para protótipos de checkout.",
+  keywords: ["cep","endereço","logradouro","formatação","correios"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

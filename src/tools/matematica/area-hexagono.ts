@@ -4,9 +4,8 @@ export const tool_area_hexagono = defineTool({
   slug: "area-hexagono",
   category: "matematica",
   title: "Área do hexágono",
-  description:
-    "Área do hexágono calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area hexagono"],
+  description: "Calcule a área de hexágono regular pelo lado ou apótema.",
+  keywords: ["hexágono","área","polígono","geometria"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

@@ -4,9 +4,8 @@ export const tool_validador_conta_bancaria = defineTool({
   slug: "validador-conta-bancaria",
   category: "brasil",
   title: "Validador de conta bancária",
-  description:
-    "Validador de conta bancária no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Valide dígito verificador de conta bancária informada.",
+  keywords: ["conta bancária","validar","agência","dígito"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

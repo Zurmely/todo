@@ -4,9 +4,8 @@ export const tool_gerador_cnh = defineTool({
   slug: "gerador-cnh",
   category: "brasil",
   title: "Gerador de CNH",
-  description:
-    "Gerador de CNH no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere CNH fictícia com dígitos coerentes para testes de formulários de trânsito.",
+  keywords: ["cnh","habilitação","documento","teste","detran"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

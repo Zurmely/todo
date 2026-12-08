@@ -6,7 +6,7 @@ export const LetrasPersonalizadas: ToolDefinition = defineTool({
   slug: "letras-personalizadas",
   category: "texto",
   title: "Letras personalizadas",
-  description: "Estilos Unicode para redes sociais. Processamento 100% no navegador.",
+  description: "Estilos Unicode para redes sociais.",
   keywords: ["letras","unicode"],
   source: "4devs",
   priority: "p2",

@@ -4,9 +4,8 @@ export const tool_gerador_placa_veiculos = defineTool({
   slug: "gerador-placa-veiculos",
   category: "brasil",
   title: "Gerador de placa de veículos",
-  description:
-    "Gerador de placa de veículos no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere placas Mercosul e modelo antigo para testes de frota e estacionamento.",
+  keywords: ["placa","mercosul","veículo","detran","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

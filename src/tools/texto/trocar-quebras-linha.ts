@@ -6,7 +6,7 @@ export const TrocarQuebrasLinha: ToolDefinition = defineTool({
   slug: "trocar-quebras-linha",
   category: "texto",
   title: "Normalizar quebras de linha",
-  description: "Unifique CRLF/LF e troque quebras por espaço se desejar. Processamento 100% no navegador.",
+  description: "Unifique CRLF/LF e troque quebras por espaço se desejar.",
   keywords: ["quebra de linha","crlf"],
   source: "4devs",
   priority: "p2",

@@ -4,9 +4,8 @@ export const tool_gerador_certidoes = defineTool({
   slug: "gerador-certidoes",
   category: "brasil",
   title: "Gerador de certidões",
-  description:
-    "Gerador de certidões no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere números de certidão civil com formato válido para protótipos de cartório.",
+  keywords: ["certidão","civil","documento","teste","cartório"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

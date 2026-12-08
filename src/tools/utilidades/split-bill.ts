@@ -6,7 +6,7 @@ export const SplitBill: ToolDefinition = defineTool({
   slug: "split-bill",
   category: "utilidades",
   title: "Dividir conta",
-  description: "Valor por pessoa com gorjeta opcional. Processamento 100% no navegador.",
+  description: "Valor por pessoa com gorjeta opcional.",
   keywords: ["conta","gorjeta"],
   source: "jellykit",
   priority: "p2",

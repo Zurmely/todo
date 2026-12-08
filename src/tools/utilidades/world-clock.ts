@@ -6,7 +6,7 @@ export const WorldClock: ToolDefinition = defineTool({
   slug: "world-clock",
   category: "utilidades",
   title: "Relógio mundial",
-  description: "Hora atual em fusos escolhidos. Processamento 100% no navegador.",
+  description: "Hora atual em fusos escolhidos.",
   keywords: ["relógio","mundo"],
   source: "jellykit",
   priority: "p2",

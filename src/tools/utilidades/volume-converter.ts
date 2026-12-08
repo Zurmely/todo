@@ -6,7 +6,7 @@ export const VolumeConverter: ToolDefinition = defineTool({
   slug: "volume-converter",
   category: "utilidades",
   title: "Conversor de volume",
-  description: "Litros, ml, galões e m³. Processamento 100% no navegador.",
+  description: "Litros, ml, galões e m³.",
   keywords: ["volume","litros"],
   source: "jellykit",
   priority: "p2",

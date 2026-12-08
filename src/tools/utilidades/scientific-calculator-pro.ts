@@ -6,7 +6,7 @@ export const ScientificCalculatorPro: ToolDefinition = defineTool({
   slug: "scientific-calculator-pro",
   category: "utilidades",
   title: "Scientific Calculator Pro",
-  description: "Avalie expressões aritméticas com parênteses no cliente.",
+  description: "Avalie expressões aritméticas com parênteses",
   keywords: ["calculadora","expressão","matemática"],
   source: "jellykit",
   priority: "p2",

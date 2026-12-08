@@ -6,7 +6,7 @@ export const RuleOf72: ToolDefinition = defineTool({
   slug: "rule-of-72",
   category: "utilidades",
   title: "Regra dos 72",
-  description: "Tempo para dobrar capital a uma taxa anual. Processamento 100% no navegador.",
+  description: "Tempo para dobrar capital a uma taxa anual.",
   keywords: ["regra 72","juros"],
   source: "jellykit",
   priority: "p2",

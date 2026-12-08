@@ -4,9 +4,8 @@ export const tool_validador_cnpj = defineTool({
   slug: "validador-cnpj",
   category: "brasil",
   title: "Validador de CNPJ",
-  description:
-    "Validador de CNPJ no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Valide CNPJ pelo cálculo local dos dígitos verificadores.",
+  keywords: ["cnpj","validar","checksum","pj","cadastro"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

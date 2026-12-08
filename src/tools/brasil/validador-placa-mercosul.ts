@@ -4,9 +4,8 @@ export const tool_validador_placa_mercosul = defineTool({
   slug: "validador-placa-mercosul",
   category: "brasil",
   title: "Validador de placa Mercosul",
-  description:
-    "Validador de placa Mercosul no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Confira formato de placa Mercosul ou padrão antigo.",
+  keywords: ["placa","mercosul","validar","veículo"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

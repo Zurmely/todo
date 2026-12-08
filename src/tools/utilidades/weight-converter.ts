@@ -6,7 +6,7 @@ export const WeightConverter: ToolDefinition = defineTool({
   slug: "weight-converter",
   category: "utilidades",
   title: "Conversor de peso",
-  description: "kg, g, lb e oz. Processamento 100% no navegador.",
+  description: "kg, g, lb e oz.",
   keywords: ["peso","kg"],
   source: "jellykit",
   priority: "p2",

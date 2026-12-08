@@ -4,9 +4,8 @@ export const tool_gerador_inscricao_estadual = defineTool({
   slug: "gerador-inscricao-estadual",
   category: "brasil",
   title: "Gerador de Inscrição Estadual",
-  description:
-    "Gerador de Inscrição Estadual no navegador, sem enviar dados a um servidor.",
-  keywords: ["gerador", "brasil", "gerador"],
+  description: "Gere Inscrição Estadual (IE) por UF para testes de cadastro fiscal de empresas.",
+  keywords: ["inscrição estadual","ie","uf","fiscal","teste"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

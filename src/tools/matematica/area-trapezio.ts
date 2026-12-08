@@ -4,9 +4,8 @@ export const tool_area_trapezio = defineTool({
   slug: "area-trapezio",
   category: "matematica",
   title: "Área do trapézio",
-  description:
-    "Área do trapézio calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area trapezio"],
+  description: "Calcule a área do trapézio com bases paralelas e altura.",
+  keywords: ["trapézio","área","bases","altura"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

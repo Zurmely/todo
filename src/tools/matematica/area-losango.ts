@@ -4,9 +4,8 @@ export const tool_area_losango = defineTool({
   slug: "area-losango",
   category: "matematica",
   title: "Área do losango",
-  description:
-    "Área do losango calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area losango"],
+  description: "Informe diagonais do losango e veja a área resultante.",
+  keywords: ["losango","área","diagonal","geometria"],
   source: "4devs",
   priority: "p2",
   dependsOn: [

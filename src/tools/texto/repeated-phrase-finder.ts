@@ -6,7 +6,7 @@ export const RepeatedPhraseFinder: ToolDefinition = defineTool({
   slug: "repeated-phrase-finder",
   category: "texto",
   title: "Frases repetidas",
-  description: "Liste palavras que se repetem no texto. Processamento 100% no navegador.",
+  description: "Liste palavras que se repetem no texto.",
   keywords: ["repetição","palavras"],
   source: "jellykit",
   priority: "p2",

@@ -4,9 +4,8 @@ export const tool_validador_cpf = defineTool({
   slug: "validador-cpf",
   category: "brasil",
   title: "Validador de CPF",
-  description:
-    "Validador de CPF no navegador, sem enviar dados a um servidor.",
-  keywords: ["validador", "brasil", "validador"],
+  description: "Confira dígitos verificadores de CPF antes de gravar em formulários ou bases de teste.",
+  keywords: ["cpf","validar","checksum","dígito verificador","cadastro"],
   source: "4devs",
   priority: "p0",
   dependsOn: [

@@ -4,9 +4,8 @@ export const tool_boleto_linha_digitavel = defineTool({
   slug: "boleto-linha-digitavel",
   category: "brasil",
   title: "Boleto: linha digitável e código de barras",
-  description:
-    "Boleto: linha digitável e código de barras no navegador, sem enviar dados a um servidor.",
-  keywords: ["boleto", "brasil", "boleto:"],
+  description: "Gere linha digitável e código de barras de boleto a partir dos campos bancários.",
+  keywords: ["boleto","linha digitável","código de barras","ficha"],
   source: "brasil-extra",
   priority: "p0",
   dependsOn: [

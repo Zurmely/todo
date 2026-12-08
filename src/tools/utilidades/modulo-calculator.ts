@@ -6,7 +6,7 @@ export const ModuloCalculator: ToolDefinition = defineTool({
   slug: "modulo-calculator",
   category: "utilidades",
   title: "Resto da divisão (módulo)",
-  description: "a mod b para inteiros. Processamento 100% no navegador.",
+  description: "a mod b para inteiros.",
   keywords: ["módulo","resto"],
   source: "jellykit",
   priority: "p2",

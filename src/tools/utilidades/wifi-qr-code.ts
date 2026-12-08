@@ -6,7 +6,7 @@ export const WifiQrCode: ToolDefinition = defineTool({
   slug: "wifi-qr-code",
   category: "utilidades",
   title: "QR Code Wi-Fi",
-  description: "Monte string WIFI: para QR (use o gerador QR). Processamento 100% no navegador.",
+  description: "Monte string WIFI: para QR (use o gerador QR).",
   keywords: ["wifi","qr"],
   source: "jellykit",
   priority: "p2",

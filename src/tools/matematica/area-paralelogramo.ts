@@ -4,9 +4,8 @@ export const tool_area_paralelogramo = defineTool({
   slug: "area-paralelogramo",
   category: "matematica",
   title: "Área do paralelogramo",
-  description:
-    "Área do paralelogramo calculado localmente no navegador.",
-  keywords: ["matemática", "matematica", "area paralelogramo"],
+  description: "Calcule a área do paralelogramo com base e altura.",
+  keywords: ["paralelogramo","área","base","altura"],
   source: "4devs",
   priority: "p2",
   dependsOn: [
