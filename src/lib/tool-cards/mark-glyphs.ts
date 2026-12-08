@@ -1,7 +1,5 @@
-import type { ToolCardMarkId } from "./types";
-
-/** 24×24 viewBox paths (stroke-based silhouettes). */
-export const markGlyphs: Record<ToolCardMarkId, string> = {
+/** 24×24 viewBox paths (stroke-based silhouettes for Matemática Áreas). */
+export const geometricMarkGlyphs = {
   circle: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z",
   square: "M5 5h14v14H5z",
   rectangle: "M4 8h16v8H4z",
@@ -23,4 +21,9 @@ export const markGlyphs: Record<ToolCardMarkId, string> = {
   proportion: "M6 6h4v8H6zm8 4h4v8h-4z",
   remainder: "M8 7h8M8 12h5M8 17h8",
   generic: "M12 3v18M3 12h18",
-};
+} as const;
+
+export type GeometricMarkId = keyof typeof geometricMarkGlyphs;
+
+/** @deprecated Use markPaths() — kept for tests that import markGlyphs */
+export const markGlyphs: Record<GeometricMarkId, string> = geometricMarkGlyphs;

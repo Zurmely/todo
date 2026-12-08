@@ -1,28 +1,9 @@
 import type { CategoryId } from "@/tools/types";
 
-/** Stable ids for inline SVG / Lucide silhouettes on tool cards. */
-export type ToolCardMarkId =
-  | "circle"
-  | "square"
-  | "rectangle"
-  | "triangle"
-  | "trapezoid"
-  | "parallelogram"
-  | "rhombus"
-  | "ellipse"
-  | "hexagon"
-  | "pentagon"
-  | "polygon"
-  | "annulus"
-  | "sector"
-  | "percent"
-  | "roman"
-  | "factors"
-  | "gcd"
-  | "lcm"
-  | "proportion"
-  | "remainder"
-  | "generic";
+import type { GeometricMarkId } from "./mark-glyphs";
+
+/** Geometric silhouettes (Matemática) or Lucide icon keys (PascalCase). */
+export type ToolCardMarkId = GeometricMarkId | (string & {});
 
 export type ToolCardViewModel = {
   href: string;

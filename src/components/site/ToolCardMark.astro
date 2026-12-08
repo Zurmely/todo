@@ -1,5 +1,5 @@
 ---
-import { markGlyphs } from "@/lib/tool-cards/mark-glyphs";
+import { markPaths } from "@/lib/tool-cards/mark-render";
 import type { ToolCardMarkId } from "@/lib/tool-cards/types";
 import type { CategoryId } from "@/tools/types";
 
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { markId, categoryId } = Astro.props;
-const d = markGlyphs[markId] ?? markGlyphs.generic;
+const paths = markPaths(markId);
 const accent = `var(--category-${categoryId})`;
 ---
 
@@ -19,6 +19,10 @@ const accent = `var(--category-${categoryId})`;
   aria-hidden="true"
 >
   <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d={d} stroke-linecap="round" stroke-linejoin="round" />
+    {
+      paths.map((d) => (
+        <path d={d} stroke-linecap="round" stroke-linejoin="round" />
+      ))
+    }
   </svg>
 </div>

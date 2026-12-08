@@ -1,4 +1,4 @@
-import { markGlyphs } from "@/lib/tool-cards/mark-glyphs";
+import { markPaths } from "@/lib/tool-cards/mark-render";
 import type { ToolCardMarkId } from "@/lib/tool-cards/types";
 import type { CategoryId } from "@/tools/types";
 
@@ -9,7 +9,7 @@ export function ToolCardMark({
   markId: ToolCardMarkId;
   categoryId: CategoryId;
 }) {
-  const d = markGlyphs[markId] ?? markGlyphs.generic;
+  const paths = markPaths(markId);
   const accent = `var(--category-${categoryId})`;
 
   return (
@@ -28,7 +28,9 @@ export function ToolCardMark({
         stroke="currentColor"
         strokeWidth={1.75}
       >
-        <path d={d} strokeLinecap="round" strokeLinejoin="round" />
+        {paths.map((d) => (
+          <path key={d} d={d} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
       </svg>
     </div>
   );
