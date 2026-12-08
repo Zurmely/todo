@@ -1,10 +1,11 @@
 import type { CategoryId, ToolDefinition } from "./types";
+import { imagensTools } from "./imagens";
 import { textoUtilidadesTools } from "./texto-utilidades.generated";
 
 export type { CategoryId, Priority, ToolDefinition, ToolSource } from "./types";
 export { defineTool } from "./define";
 
-export const tools: ToolDefinition[] = [...textoUtilidadesTools];
+export const tools: ToolDefinition[] = [...textoUtilidadesTools, ...imagensTools];
 
 const seen = new Set<string>();
 for (const tool of tools) {

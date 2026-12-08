@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentType } from "react";
 
+import { ImagensToolApp } from "@/components/tools/imagens/ImagensToolApp";
 import { getTool } from "@/tools";
 import type { CategoryId } from "@/tools/types";
 
@@ -10,6 +11,10 @@ export default function ToolIslandHost({
   category: CategoryId;
   slug: string;
 }) {
+  if (category === "imagens") {
+    return <ImagensToolApp slug={slug} />;
+  }
+
   const [Island, setIsland] = useState<ComponentType | null>(null);
   const [error, setError] = useState<string | null>(null);
 
