@@ -56,6 +56,11 @@ export const ptBR = {
     copy: "Copiar",
     copied: "Copiado",
     copyFailed: "Não foi possível copiar. Permita a área de transferência e tente de novo.",
+    emptyInput: "Escolha um arquivo para começar.",
+    done: "Download iniciado.",
+    error: "Não foi possível processar esta imagem.",
+    localNotice:
+      "Processado neste navegador. O arquivo não sai do dispositivo.",
   },
   files: {
     drop: "Solte o arquivo aqui",
