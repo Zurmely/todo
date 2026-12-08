@@ -69,25 +69,53 @@ export function buildSearchIndex(): SearchItem[] {
   return [...toolItems, ...categoryItems];
 }
 
+function haystackFor(item: SearchItem): string {
+  return [item.title, item.description, item.href, item.categoryLabel, ...item.keywords]
+    .map(normalize)
+    .join(" ");
+}
+
+function scoreItem(item: SearchItem, tokens: string[]): number {
+  if (tokens.length === 0) return 0;
+  const haystack = haystackFor(item);
+  let score = 0;
+  for (const token of tokens) {
+    if (!haystack.includes(token)) return 0;
+    if (haystack.startsWith(token) || haystack.includes(` ${token}`)) {
+      score += 3;
+    } else {
+      score += 1;
+    }
+  }
+  if (item.kind === "tool") score += 1;
+  return score;
+}
+
+/** Default palette listing when the query is empty: categories first, then tools. */
+export function defaultSearchResults(items: SearchItem[], limit = 16): SearchItem[] {
+  const categories = items.filter((item) => item.kind === "category");
+  const tools = items.filter((item) => item.kind === "tool");
+  return [...categories, ...tools].slice(0, limit);
+}
+
 export function searchItems(query: string, items: SearchItem[]): SearchItem[] {
-  const needle = normalize(query);
-  if (!needle) return items.slice(0, 12);
+  const trimmed = query.trim();
+  if (!trimmed) return defaultSearchResults(items);
+
+  const tokens = normalize(trimmed)
+    .split(/\s+/)
+    .filter(Boolean);
 
   return items
-    .map((item) => {
-      const haystack = [item.title, item.description, item.href, ...item.keywords]
-        .map(normalize)
-        .join(" ");
-      const score = haystack.includes(needle)
-        ? item.kind === "tool"
-          ? 2
-          : 1
-        : 0;
-      return { item, score };
-    })
+    .map((item) => ({ item, score: scoreItem(item, tokens) }))
     .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title, "pt-BR"))
-    .map((entry) => entry.item);
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        a.item.title.localeCompare(b.item.title, "pt-BR", { sensitivity: "base" }),
+    )
+    .map((entry) => entry.item)
+    .slice(0, 24);
 }
 
 export function groupByCategory(items: SearchItem[]): { label: string; items: SearchItem[] }[] {

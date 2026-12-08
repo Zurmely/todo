@@ -43,4 +43,4 @@ Algoritmos brasileiros (CPF/CNPJ/RG/CNH) vivem em `src/lib/brasil/` e entram em 
 - `/` homepage
 - `/{categoria}` índice da categoria (`/brasil`, `/imagens`, …)
 - `/{categoria}/{slug}` página da ferramenta
-- `/privacidade` `/termos` `/sobre` `/sitemap.xml`
+- `/privacidade` `/termos` `/sobre` `/sitemap.xml` `/robots.txt` (dinâmico; inclui `Sitemap:` quando `PUBLIC_SITE_URL` está definida)
