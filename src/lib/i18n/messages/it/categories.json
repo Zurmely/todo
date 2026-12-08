@@ -1,15 +1,39 @@
 {
   "brasil": {
     "label": "Brasile",
-    "description": "CPF, CNPJ, PIX, boleto e altri documenti fittizi per i test."
+    "description": "CPF, CNPJ, PIX, boleto e altri documenti fittizi per i test.",
+    "sections": {
+      "geradores": "Generators",
+      "validadores": "Validators",
+      "calculadoras": "Payroll calculators",
+      "consultas": "Lookups and payments"
+    }
   },
   "imagens": {
     "label": "Immagini",
-    "description": "Comprimi, converti e modifica foto e illustrazioni."
+    "description": "Comprimi, converti e modifica foto e illustrazioni.",
+    "sections": {
+      "comprimir-imagens": "Compress",
+      "converter-imagens": "Convert",
+      "editar-imagens": "Edit",
+      "efeitos-imagens": "Effects",
+      "lote-imagens": "Batch",
+      "mockups-imagens": "Mockups",
+      "utilidades-imagens": "Utilities"
+    }
   },
   "pdf": {
     "label": "PDF",
-    "description": "Unisci, dividi, converti e rivedi documenti PDF."
+    "description": "Unisci, dividi, converti e rivedi documenti PDF.",
+    "sections": {
+      "converter-para-pdf": "Convert to PDF",
+      "converter-do-pdf": "Convert from PDF",
+      "paginas-pdf": "Pages and order",
+      "editar-pdf": "Edit and annotate",
+      "proteger-pdf": "Password and permissions",
+      "comprimir-pdf": "Compress",
+      "inspecionar-pdf": "Inspect and view"
+    }
   },
   "dados": {
     "label": "Dati",
@@ -17,7 +41,21 @@
   },
   "desenvolvedor": {
     "label": "Sviluppatore",
-    "description": "Encoder, formatter e utilità per chi programma."
+    "description": "Encoder, formatter e utilità per chi programma.",
+    "sections": {
+      "codificar-dev": "Encode and decode",
+      "hash-dev": "Hash and integrity",
+      "formatar-dev": "Format and diff",
+      "http-dev": "HTTP and URLs",
+      "regex-dev": "Regex",
+      "nomes-dev": "Naming and case",
+      "rede-dev": "Network and IP",
+      "git-dev": "Git",
+      "sql-dev": "SQL",
+      "css-html-dev": "CSS and HTML",
+      "geradores-dev": "Generators",
+      "geral-dev": "More tools"
+    }
   },
   "texto": {
     "label": "Testo",

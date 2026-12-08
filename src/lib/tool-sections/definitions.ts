@@ -1,26 +1,61 @@
 import type { CategoryId } from "@/tools/types";
 
-import type { CategorySectionPlan, ToolSectionDefinition } from "./types";
+import { resolveSectionId } from "./resolve-section";
+import type { CategorySectionPlan, ToolSectionDefinition, ToolSectionId } from "./types";
 
-const areaSlugPrefix = "area-";
+function section(
+  id: ToolSectionId,
+  categoryId: CategoryId,
+): ToolSectionDefinition {
+  return {
+    id,
+    titleKey: id,
+    matches: (slug) => resolveSectionId(categoryId, slug) === id,
+  };
+}
 
-const matematicaAreas: ToolSectionDefinition = {
-  id: "areas",
-  titleKey: "areas",
-  matches: (slug) => slug.startsWith(areaSlugPrefix),
-};
-
-const matematicaGeneral: ToolSectionDefinition = {
-  id: "general",
-  titleKey: "general",
-  matches: (slug) => !slug.startsWith(areaSlugPrefix),
-};
+function plan(categoryId: CategoryId, sectionIds: ToolSectionId[]): CategorySectionPlan {
+  return {
+    categoryId,
+    sections: sectionIds.map((id) => section(id, categoryId)),
+  };
+}
 
 const plans: Partial<Record<CategoryId, CategorySectionPlan>> = {
-  matematica: {
-    categoryId: "matematica",
-    sections: [matematicaAreas, matematicaGeneral],
-  },
+  matematica: plan("matematica", ["areas", "general"]),
+  brasil: plan("brasil", ["geradores", "validadores", "calculadoras", "consultas"]),
+  pdf: plan("pdf", [
+    "converter-para-pdf",
+    "converter-do-pdf",
+    "paginas-pdf",
+    "editar-pdf",
+    "proteger-pdf",
+    "comprimir-pdf",
+    "inspecionar-pdf",
+  ]),
+  imagens: plan("imagens", [
+    "comprimir-imagens",
+    "converter-imagens",
+    "editar-imagens",
+    "efeitos-imagens",
+    "lote-imagens",
+    "mockups-imagens",
+    "utilidades-imagens",
+  ]),
+  desenvolvedor: plan("desenvolvedor", [
+    "codificar-dev",
+    "hash-dev",
+    "formatar-dev",
+    "http-dev",
+    "regex-dev",
+    "nomes-dev",
+    "rede-dev",
+    "git-dev",
+    "sql-dev",
+    "css-html-dev",
+    "geradores-dev",
+    "geral-dev",
+  ]),
 };
 
 export function categorySectionPlan(categoryId: CategoryId): CategorySectionPlan | undefined {
@@ -31,7 +66,8 @@ export function sectionForSlug(
   categoryId: CategoryId,
   slug: string,
 ): ToolSectionDefinition | undefined {
-  const plan = categorySectionPlan(categoryId);
-  if (!plan) return undefined;
-  return plan.sections.find((section) => section.matches(slug));
+  const id = resolveSectionId(categoryId, slug);
+  if (!id) return undefined;
+  const planForCategory = plans[categoryId];
+  return planForCategory?.sections.find((s) => s.id === id);
 }

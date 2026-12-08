@@ -1,15 +1,39 @@
 {
   "brasil": {
     "label": "Brasil",
-    "description": "CPF, CNPJ, PIX, boleto e outros documentos fictícios para teste."
+    "description": "CPF, CNPJ, PIX, boleto e outros documentos fictícios para teste.",
+    "sections": {
+      "geradores": "Geradores",
+      "validadores": "Validadores",
+      "calculadoras": "Calculadoras e folha",
+      "consultas": "Consultas e pagamentos"
+    }
   },
   "imagens": {
     "label": "Imagens",
-    "description": "Comprimir, converter e editar fotos e ilustrações."
+    "description": "Comprimir, converter e editar fotos e ilustrações.",
+    "sections": {
+      "comprimir-imagens": "Comprimir",
+      "converter-imagens": "Converter",
+      "editar-imagens": "Editar",
+      "efeitos-imagens": "Efeitos",
+      "lote-imagens": "Em lote",
+      "mockups-imagens": "Mockups",
+      "utilidades-imagens": "Utilidades"
+    }
   },
   "pdf": {
     "label": "PDF",
-    "description": "Juntar, dividir, converter e revisar documentos PDF."
+    "description": "Juntar, dividir, converter e revisar documentos PDF.",
+    "sections": {
+      "converter-para-pdf": "Converter para PDF",
+      "converter-do-pdf": "Converter do PDF",
+      "paginas-pdf": "Páginas e ordem",
+      "editar-pdf": "Editar e anotar",
+      "proteger-pdf": "Senha e permissões",
+      "comprimir-pdf": "Comprimir",
+      "inspecionar-pdf": "Inspecionar e visualizar"
+    }
   },
   "dados": {
     "label": "Dados",
@@ -17,7 +41,21 @@
   },
   "desenvolvedor": {
     "label": "Desenvolvedor",
-    "description": "Encoders, formatadores e utilitários para quem programa."
+    "description": "Encoders, formatadores e utilitários para quem programa.",
+    "sections": {
+      "codificar-dev": "Codificar e decodificar",
+      "hash-dev": "Hash e integridade",
+      "formatar-dev": "Formatar e comparar",
+      "http-dev": "HTTP e URLs",
+      "regex-dev": "Regex",
+      "nomes-dev": "Nomes e capitalização",
+      "rede-dev": "Rede e IP",
+      "git-dev": "Git",
+      "sql-dev": "SQL",
+      "css-html-dev": "CSS e HTML",
+      "geradores-dev": "Geradores",
+      "geral-dev": "Outras ferramentas"
+    }
   },
   "texto": {
     "label": "Texto",

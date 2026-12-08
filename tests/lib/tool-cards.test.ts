@@ -47,3 +47,39 @@ describe("matematica sections", () => {
     expect(areas?.tools.length).toBe(13);
   });
 });
+
+const visualPassCategories = ["brasil", "pdf", "imagens", "desenvolvedor"] as const;
+
+describe("visual pass categories", () => {
+  for (const categoryId of visualPassCategories) {
+    it(`assigns unique marks to each ${categoryId} tool`, () => {
+      const tools = toolsIn(categoryId);
+      expect(tools.length).toBeGreaterThan(0);
+      const marks = tools.map((t) => resolveToolCardMark(t));
+      expect(new Set(marks).size).toBe(marks.length);
+    });
+
+    it(`groups ${categoryId} tools into sections`, () => {
+      const tools = toolsIn(categoryId);
+      const groups = groupToolsBySection(categoryId, tools);
+      expect(groups).not.toBeNull();
+      const grouped = groups!.reduce((sum, g) => sum + g.tools.length, 0);
+      expect(grouped).toBe(tools.length);
+    });
+  }
+
+  it("shortens brasil gerador card titles", () => {
+    expect(
+      resolveToolCardTitle({ title: "Gerador de CPF" }, undefined, "geradores"),
+    ).toBe("CPF");
+  });
+
+  it("shortens pdf convert card titles", () => {
+    expect(
+      resolveToolCardTitle({ title: "HTML para PDF" }, undefined, "converter-para-pdf"),
+    ).toBe("HTML");
+    expect(
+      resolveToolCardTitle({ title: "PDF para JPG" }, undefined, "converter-do-pdf"),
+    ).toBe("JPG");
+  });
+});
