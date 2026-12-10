@@ -38,7 +38,7 @@ Variáveis (Pages → **Settings** → **Environment variables**; marque **Produ
 2. Em **Manage site**, copie o **token** do snippet (`data-cf-beacon` ou parâmetro `token=` na URL do script).
 3. No projeto Pages: **Settings** → **Environment variables** → adicione `PUBLIC_CF_WEB_ANALYTICS_TOKEN` com esse valor (Production; Preview opcional) → faça um novo deploy.
 
-O layout inclui o snippet manualmente (`src/components/site/Analytics.astro`); não é necessário injeção automática da edge. `public/_headers` já permite `static.cloudflareinsights.com` e `cloudflareinsights.com` na CSP.
+O layout inclui o snippet manualmente (`src/components/site/Analytics.astro`); não é necessário injeção automática da edge. `public/_headers` permite `static.cloudflareinsights.com` e `cloudflareinsights.com` na CSP, e `'unsafe-inline'` em `script-src` porque o Astro hidrata ilhas com `<script>` inline. Sem isso, as ferramentas ficam em “Carregando ferramenta…” no Pages.
 
 ## Como adicionar uma ferramenta
 
