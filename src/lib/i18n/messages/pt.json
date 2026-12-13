@@ -116,6 +116,19 @@
     "Números e documentos gerados são aleatórios e servem para testes de software.",
     "A validação cobre formato e dígitos verificadores, não registros civis reais."
   ],
+  "audience": {
+    "chromeLabel": "Perfil",
+    "chromeDescription": "Organize a home para o seu dia a dia",
+    "chromeUnset": "Escolher perfil",
+    "onboardingTitle": "O que você faz no dia a dia?",
+    "onboardingSubtitle": "A gente destaca na home as ferramentas que combinam com você. Você pode mudar isso quando quiser.",
+    "skip": "Ver tudo (Brasil primeiro)",
+    "developer": "Desenvolvedor",
+    "designer": "Designer",
+    "student": "Estudante",
+    "business": "Trabalho e MEI",
+    "creator": "Conteúdo"
+  },
   "breadcrumb": "Navegação",
   "searchSuggestions": [
     {

@@ -171,6 +171,15 @@
     }
 }
 
+/* Homepage hero: inline boot sets html[data-audience] before paint when a choice exists */
+html:not([data-audience]) [data-hero-standard] {
+  display: none;
+}
+
+html[data-audience] [data-hero-onboarding] {
+  display: none;
+}
+
 .home-most-used-bleed {
   width: 100vw;
   margin-left: calc(50% - 50vw);
