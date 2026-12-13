@@ -2,16 +2,43 @@ import * as React from "react";
 
 import { HomeToolCard, type HomeCardTool } from "@/components/site/HomeToolCard";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { mostUsedFor } from "@/lib/audiences/rank";
+import { useAudience } from "@/lib/audiences/useAudience";
+
+function rankHomeTools(
+  audience: ReturnType<typeof useAudience>,
+  defaultTools: HomeCardTool[],
+  catalog: HomeCardTool[],
+): HomeCardTool[] {
+  if (audience === "general") return defaultTools;
+  try {
+    const ranked = mostUsedFor(audience);
+    const byKey = new Map(catalog.map((tool) => [`${tool.category}/${tool.slug}`, tool] as const));
+    const mapped = ranked
+      .map((tool) => byKey.get(`${tool.category}/${tool.slug}`))
+      .filter((tool): tool is HomeCardTool => Boolean(tool));
+    return mapped.length > 0 ? mapped : defaultTools;
+  } catch {
+    return defaultTools;
+  }
+}
 
 export function HomeMostUsed({
   title,
   empty,
-  tools,
+  tools: defaultTools,
+  catalog,
 }: {
   title: string;
   empty: string;
   tools: HomeCardTool[];
+  catalog: HomeCardTool[];
 }) {
+  const audience = useAudience();
+  const tools = React.useMemo(
+    () => rankHomeTools(audience, defaultTools, catalog),
+    [audience, defaultTools, catalog],
+  );
   const scrollerRef = React.useRef<HTMLDivElement>(null);
   const dragRef = React.useRef<{
     pointerId: number;

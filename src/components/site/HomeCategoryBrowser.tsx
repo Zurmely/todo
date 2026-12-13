@@ -3,12 +3,14 @@ import * as React from "react";
 import { HomeToolCard, type HomeCardTool } from "@/components/site/HomeToolCard";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AUDIENCE_CATEGORY_LABEL_OVERRIDES, orderedCategoryIds } from "@/lib/audiences/personas";
+import { useAudience } from "@/lib/audiences/useAudience";
 import type { CategoryId } from "@/tools/types";
 
 export function HomeCategoryBrowser({
   heading,
   empty,
-  categories,
+  categories: defaultCategories,
   tools,
 }: {
   heading: string;
@@ -16,8 +18,31 @@ export function HomeCategoryBrowser({
   categories: { id: CategoryId; label: string }[];
   tools: HomeCardTool[];
 }) {
+  const audience = useAudience();
+  const categories = React.useMemo(() => {
+    if (audience === "general") return defaultCategories;
+    try {
+      const order = orderedCategoryIds(audience);
+      const labels = Object.fromEntries(
+        defaultCategories.map((category) => [category.id, category.label]),
+      ) as Partial<Record<CategoryId, string>>;
+      const overrides = AUDIENCE_CATEGORY_LABEL_OVERRIDES[audience] ?? {};
+      return order.map((id) => ({
+        id,
+        label: overrides[id] ?? labels[id] ?? id,
+      }));
+    } catch {
+      return defaultCategories;
+    }
+  }, [audience, defaultCategories]);
+
   const defaultCategory = categories[0]?.id ?? "brasil";
   const [selected, setSelected] = React.useState<CategoryId>(defaultCategory);
+
+  React.useEffect(() => {
+    setSelected(categories[0]?.id ?? "brasil");
+  }, [audience, categories]);
+
   const visible = tools.filter((tool) => tool.category === selected);
 
   return (
