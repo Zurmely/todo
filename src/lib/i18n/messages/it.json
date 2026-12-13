@@ -116,6 +116,19 @@
     "Numeri e documenti generati sono casuali e servono per test software.",
     "La convalida copre formato e cifre di controllo, non i registri civili."
   ],
+  "audience": {
+    "chromeLabel": "Profilo",
+    "chromeDescription": "Adatta la home al tuo lavoro",
+    "chromeUnset": "Scegli profilo",
+    "onboardingTitle": "Cosa fai ogni giorno?",
+    "onboardingSubtitle": "In home mettiamo in evidenza gli strumenti più adatti a te. Puoi cambiare quando vuoi.",
+    "skip": "Vedi tutto (Brasile prima)",
+    "developer": "Sviluppatore",
+    "designer": "Designer",
+    "student": "Studente",
+    "business": "Lavoro e piccole imprese",
+    "creator": "Contenuti"
+  },
   "breadcrumb": "Percorso",
   "searchSuggestions": [
     {

@@ -116,6 +116,19 @@
     "Erzeugte Nummern und Dokumente sind zufällig und für Softwaretests gedacht.",
     "Die Prüfung umfasst Format und Prüfziffern, nicht Personenstandsregister."
   ],
+  "audience": {
+    "chromeLabel": "Profil",
+    "chromeDescription": "Startseite an Ihren Alltag anpassen",
+    "chromeUnset": "Profil wählen",
+    "onboardingTitle": "Was machen Sie im Alltag?",
+    "onboardingSubtitle": "Wir heben auf der Startseite passende Tools hervor. Jederzeit änderbar.",
+    "skip": "Alles anzeigen (Brasilien zuerst)",
+    "developer": "Entwickler",
+    "designer": "Designer",
+    "student": "Studierende",
+    "business": "Arbeit & Kleinstunternehmen",
+    "creator": "Content"
+  },
   "breadcrumb": "Brotkrumen",
   "searchSuggestions": [
     {

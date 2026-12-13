@@ -90,6 +90,17 @@ const alternates = alternateLinks(path, Astro.site);
         } catch {}
       })();
     </script>
+    <script is:inline>
+      (() => {
+        try {
+          const raw = localStorage.getItem("ferramentas:audience");
+          const allowed = ["developer", "designer", "student", "business", "creator", "general"];
+          if (raw && allowed.includes(raw)) {
+            document.documentElement.setAttribute("data-audience", raw);
+          }
+        } catch {}
+      })();
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(json)} />
     <Analytics />
   </head>

@@ -116,6 +116,19 @@
     "Les numéros et documents générés sont aléatoires et destinés aux tests logiciels.",
     "La validation porte sur le format et les clés de contrôle, pas sur l’état civil."
   ],
+  "audience": {
+    "chromeLabel": "Profil",
+    "chromeDescription": "Adaptez l’accueil à votre quotidien",
+    "chromeUnset": "Choisir un profil",
+    "onboardingTitle": "Que faites-vous au quotidien ?",
+    "onboardingSubtitle": "Nous mettons en avant sur l’accueil les outils qui vous correspondent. Modifiable à tout moment.",
+    "skip": "Tout voir (Brésil en premier)",
+    "developer": "Développeur",
+    "designer": "Designer",
+    "student": "Étudiant",
+    "business": "Travail et indépendants",
+    "creator": "Contenu"
+  },
   "breadcrumb": "Fil d’Ariane",
   "searchSuggestions": [
     {

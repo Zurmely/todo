@@ -117,6 +117,19 @@ export type SharedMessages = {
     aboutTitle: string;
   };
   brasilLimitations: string[];
+  audience: {
+    chromeLabel: string;
+    chromeDescription: string;
+    chromeUnset: string;
+    onboardingTitle: string;
+    onboardingSubtitle: string;
+    skip: string;
+    developer: string;
+    designer: string;
+    student: string;
+    business: string;
+    creator: string;
+  };
 };
 
 export type CategoryCopy = {

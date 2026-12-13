@@ -1,5 +1,6 @@
 ---
 import { DropSuggest } from "@/components/site/DropSuggest";
+import { OnboardingHero } from "@/components/site/OnboardingHero";
 import { HomeCategoryBrowser } from "@/components/site/HomeCategoryBrowser";
 import { HomeMostUsed } from "@/components/site/HomeMostUsed";
 import type { HomeCardTool } from "@/components/site/HomeToolCard";
@@ -57,10 +58,13 @@ const mostUsed = homepageMostUsed()
   <div class="flex flex-col gap-16">
     <section class="flex flex-col gap-6 md:flex-row md:items-center md:gap-8">
       <div class="flex min-w-0 flex-1 flex-col gap-2">
-        <h1 class="font-heading text-3xl font-semibold tracking-tight text-pretty sm:text-4xl">
-          {messages.home.title}
-        </h1>
-        <p class="text-muted-foreground max-w-xl text-base text-pretty sm:text-lg">{messages.home.hero}</p>
+        <OnboardingHero client:load messages={messages} />
+        <div data-hero-standard class="flex flex-col gap-2">
+          <h1 class="font-heading text-3xl font-semibold tracking-tight text-pretty sm:text-4xl">
+            {messages.home.title}
+          </h1>
+          <p class="text-muted-foreground max-w-xl text-base text-pretty sm:text-lg">{messages.home.hero}</p>
+        </div>
       </div>
       <div class="min-w-0 md:w-88 md:max-w-sm md:shrink-0">
         <DropSuggest

@@ -116,6 +116,19 @@
     "Generated numbers and documents are random and intended for software tests.",
     "Validation covers format and check digits, not civil registry records."
   ],
+  "audience": {
+    "chromeLabel": "Profile",
+    "chromeDescription": "Shape the homepage for how you work",
+    "chromeUnset": "Choose profile",
+    "onboardingTitle": "What do you do day to day?",
+    "onboardingSubtitle": "We highlight tools on the homepage that fit your work. You can change this anytime.",
+    "skip": "See everything (Brazil first)",
+    "developer": "Developer",
+    "designer": "Designer",
+    "student": "Student",
+    "business": "Work & small business",
+    "creator": "Content"
+  },
   "breadcrumb": "Breadcrumb",
   "searchSuggestions": [
     {
